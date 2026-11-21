@@ -1,0 +1,143 @@
+# Double-click Install.cmd. Finds Empyrion, downloads BepInEx, compiles
+# Hullwalker against that install, and turns the client EAC flag off.
+param([switch]$NoPause)
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$Here = $PSScriptRoot
+$Url = (Get-Content -Raw (Join-Path $Here 'installer\bepinex.url')).Trim()
+
+function Say($text) { Write-Host $text }
+
+function Find-Empyrion {
+    if ($env:EMPYRION_DIR -and (Test-Path (Join-Path $env:EMPYRION_DIR 'Empyrion.exe'))) {
+        return (Resolve-Path $env:EMPYRION_DIR).Path
+    }
+    $roots = New-Object System.Collections.Generic.List[string]
+    foreach ($reg in @(
+        'HKCU:\Software\Valve\Steam',
+        'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam',
+        'HKLM:\SOFTWARE\Valve\Steam'
+    )) {
+        try {
+            $prop = Get-ItemProperty $reg -ErrorAction Stop
+            foreach ($name in @('SteamPath', 'InstallPath')) {
+                $value = $prop.$name
+                if ($value) { $roots.Add($value) }
+            }
+        } catch {}
+    }
+    $libs = New-Object System.Collections.Generic.List[string]
+    foreach ($root in $roots) {
+        $libs.Add($root)
+        $vdf = Join-Path $root 'steamapps\libraryfolders.vdf'
+        if (-not (Test-Path $vdf)) { continue }
+        $text = Get-Content -Raw $vdf
+        foreach ($match in [regex]::Matches($text, '"path"\s+"([^"]+)"')) {
+            $libs.Add(($match.Groups[1].Value -replace '\\\\', '\'))
+        }
+    }
+    foreach ($lib in $libs) {
+        $game = Join-Path $lib 'steamapps\common\Empyrion - Galactic Survival'
+        if (Test-Path (Join-Path $game 'Empyrion.exe')) {
+            return (Resolve-Path $game).Path
+        }
+    }
+    Say 'Empyrion.exe was not found in a Steam library.'
+    $typed = Read-Host 'Paste the folder that contains Empyrion.exe'
+    if (-not (Test-Path (Join-Path $typed 'Empyrion.exe'))) {
+        throw "Empyrion.exe is not in $typed"
+    }
+    return (Resolve-Path $typed).Path
+}
+
+function Install-BepInEx($Game) {
+    $door = Join-Path $Game 'libdoorstop.so'
+    if (Test-Path $door) { Remove-Item -Force $door }
+    $winhttp = Join-Path $Game 'winhttp.dll'
+    $core = Join-Path $Game 'BepInEx\core\BepInEx.dll'
+    if ((Test-Path $winhttp) -and (Test-Path $core)) {
+        Say 'BepInEx     already installed'
+        return
+    }
+    Say 'Downloading BepInEx 5.4.23.2 (Windows x64)...'
+    $zip = Join-Path $env:TEMP 'BepInEx_win_x64_5.4.23.2.zip'
+    Invoke-WebRequest -Uri $Url -OutFile $zip -UseBasicParsing
+    Expand-Archive -Path $zip -DestinationPath $Game -Force
+    if (-not (Test-Path $winhttp)) { throw 'BepInEx zip did not contain winhttp.dll.' }
+    Say 'BepInEx     installed'
+}
+
+function Build-Plugin($Game) {
+    $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+    if (-not (Test-Path $csc)) {
+        $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
+    }
+    if (-not (Test-Path $csc)) {
+        throw 'The .NET Framework compiler (csc.exe) is missing. Enable ".NET Framework 4.8" in Windows Features and run this again.'
+    }
+    $managed = Join-Path $Game 'Empyrion_Data\Managed'
+    $required = @(
+        (Join-Path $Game 'BepInEx\core\BepInEx.dll'),
+        (Join-Path $managed 'UnityEngine.CoreModule.dll'),
+        (Join-Path $managed 'UnityEngine.PhysicsModule.dll'),
+        (Join-Path $managed 'UnityEngine.IMGUIModule.dll'),
+        (Join-Path $managed 'UnityEngine.InputLegacyModule.dll')
+    )
+    foreach ($file in $required) {
+        if (-not (Test-Path $file)) { throw "Missing $file" }
+    }
+    $optional = @(
+        (Join-Path $Game 'BepInEx\core\0Harmony.dll'),
+        (Join-Path $managed 'UnityEngine.TextRenderingModule.dll')
+    )
+    $cscArgs = New-Object System.Collections.Generic.List[string]
+    $cscArgs.Add('/nologo')
+    $cscArgs.Add('/target:library')
+    $cscArgs.Add('/optimize+')
+    $outDir = Join-Path $Here 'client\bin'
+    New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+    $out = Join-Path $outDir 'Hullwalker.Client.dll'
+    $cscArgs.Add("/out:$out")
+    foreach ($file in ($required + $optional)) {
+        if (Test-Path $file) { $cscArgs.Add("/reference:$file") }
+    }
+    $cscArgs.Add((Join-Path $Here 'client\HullwalkerPlugin.cs'))
+    & $csc $cscArgs.ToArray()
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) {
+        throw 'The plugin did not compile.'
+    }
+    $plugins = Join-Path $Game 'BepInEx\plugins'
+    New-Item -ItemType Directory -Force -Path $plugins | Out-Null
+    Copy-Item -Force $out (Join-Path $plugins 'Hullwalker.Client.dll')
+    Say "Plugin      $(Join-Path $plugins 'Hullwalker.Client.dll')"
+}
+
+function Disable-Eac {
+    $reg = 'HKCU:\Software\Eleon Game Studios\Empyrion - Galactic Survival'
+    New-Item -Path $reg -Force | Out-Null
+    New-ItemProperty -Path $reg -Name 'UseEAC_h2934528033' -PropertyType DWord -Value 0 -Force | Out-Null
+    Say 'EAC         off for this Windows user. Official servers that require EAC will refuse you until you turn it back on (Options, Misc, Start with EAC).'
+}
+
+try {
+    if (Get-Process -Name 'Empyrion' -ErrorAction SilentlyContinue) {
+        throw 'Empyrion is running. Quit it, then run this installer again.'
+    }
+    $game = Find-Empyrion
+    Say "Game        $game"
+    Install-BepInEx $game
+    Build-Plugin $game
+    Disable-Eac
+    Say ''
+    Say 'Done. Launch Empyrion from Steam, stand on a ship, F8 toggles the lock.'
+    Say 'This is a client plugin. A dedicated server does not get a copy.'
+    Say 'Windows loads winhttp.dll by itself. No Steam launch option is required.'
+} catch {
+    Write-Host $_.Exception.Message -ForegroundColor Red
+    if (-not $NoPause) { Read-Host 'Press Enter to close' }
+    exit 1
+}
+if (-not $NoPause) { Read-Host 'Press Enter to close' }

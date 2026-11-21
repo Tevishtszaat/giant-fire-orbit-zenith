@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Hullwalker">
+  <rect width="32" height="32" rx="6" fill="#07080c"/>
+  <rect x="3" y="19" width="26" height="8" fill="#9aa3b2"/>
+  <rect x="3" y="19" width="26" height="2" fill="#e3a008"/>
+  <rect x="24" y="22" width="3" height="3" fill="#ff5a3c"/>
+  <rect x="13" y="8" width="6" height="11" fill="#c5ccd6"/>
+  <rect x="14" y="9" width="4" height="3" fill="#3ddecb"/>
+</svg>

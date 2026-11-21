@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Hullwalker",
+      "hasCanvas": false,
+      "bodyTextLen": 224,
+      "bodyTextHash": "0b905942ad95405d0bbe2673a9447ba8a39a2a60a56f2162d70b51e8b1a15721",
+      "bodyTextPrefix": "HULLWALKER Boots stay on the hull while the CV moves. F drops th",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Hullwalker",
+      "hasCanvas": true,
+      "bodyTextLen": 224,
+      "bodyTextHash": "0b905942ad95405d0bbe2673a9447ba8a39a2a60a56f2162d70b51e8b1a15721",
+      "bodyTextPrefix": "HULLWALKER Boots stay on the hull while the CV moves. F drops th",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
