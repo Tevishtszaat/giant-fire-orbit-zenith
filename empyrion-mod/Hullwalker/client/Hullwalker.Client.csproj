@@ -8,8 +8,7 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/</OutputPath>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
-    <NoStdLib>true</NoStdLib>
+    <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
     <EmpyrionManaged Condition="'$(EmpyrionManaged)' == ''">$(EMPYRION_DIR)/Empyrion_Data/Managed</EmpyrionManaged>
     <BepInExCore Condition="'$(BepInExCore)' == ''">$(BEPINEX_DIR)</BepInExCore>
   </PropertyGroup>

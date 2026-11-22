@@ -91,8 +91,8 @@ function Build-Plugin($Game) {
     if (-not (Test-Path $csc)) {
         throw 'The .NET Framework compiler (csc.exe) is missing. Enable ".NET Framework 4.8" in Windows Features and run this again.'
     }
-    # Unity 2022 is a netstandard 2.1 game. The .NET Framework csc pulls in mscorlib
-    # instead, which is why MonoBehaviour and Attribute look "not referenced".
+    # Keep the Framework csc.rsp (it defines System.Object). Unity 2022 also needs its
+    # own netstandard.dll and UnityEngine.dll or MonoBehaviour and Attribute fail.
     $refs = New-Object System.Collections.Generic.List[string]
     foreach ($rel in @(
         'Empyrion_Data\Managed\netstandard.dll',
@@ -110,8 +110,6 @@ function Build-Plugin($Game) {
     }
     $cscArgs = New-Object System.Collections.Generic.List[string]
     $cscArgs.Add('/nologo')
-    $cscArgs.Add('/noconfig')
-    $cscArgs.Add('/nostdlib+')
     $cscArgs.Add('/target:library')
     $cscArgs.Add('/optimize+')
     $outDir = Join-Path $Here 'client\bin'
