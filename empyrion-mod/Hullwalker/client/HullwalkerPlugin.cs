@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.1")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.2")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -614,7 +614,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.4.1 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.4.2 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -703,12 +703,16 @@ namespace Hullwalker
             if (attached && ship != null)
             {
                 Camera cam = Camera.main;
-                Transform body = cam != null ? Ride(cam.transform) : player;
-                Quaternion shipDelta = ship.rotation * Quaternion.Inverse(prevShipRot);
-                if (body != null)
+                Transform view = cam != null ? cam.transform : player;
+                if (view != null && !OnShip(view))
                 {
-                    Carry(body, shipDelta);
-                    HoldDeck(body);
+                    Transform body = cam != null ? Ride(view) : player;
+                    Quaternion shipDelta = ship.rotation * Quaternion.Inverse(prevShipRot);
+                    if (body != null)
+                    {
+                        Carry(body, shipDelta);
+                        HoldDeck(body);
+                    }
                 }
             }
 
@@ -991,15 +995,26 @@ namespace Hullwalker
             return body;
         }
 
+        static bool OnShip(Transform view)
+        {
+            Transform t = view;
+            while (t != null)
+            {
+                if (t == ship) return true;
+                if (t == t.root) break;
+                t = t.parent;
+            }
+            return false;
+        }
+
         static void Carry(Transform body, Quaternion shipDelta)
         {
-            if (!haveLast || ship == null) return;
+            if (!haveLast || ship == null || body == ship) return;
+            if (ship.IsChildOf(body)) return;
             Vector3 carried = ship.position + shipDelta * (lastSet - prevShipPos);
             Vector3 shipMotion = carried - lastSet;
-            if (shipMotion.sqrMagnitude > 40000f) return;
-            bool turning = Quaternion.Angle(shipDelta, Quaternion.identity) > 0.5f;
-            if (turning) body.SetPositionAndRotation(body.position + shipMotion, shipDelta * body.rotation);
-            else if (shipMotion.sqrMagnitude > 0f) body.position += shipMotion;
+            if (shipMotion.sqrMagnitude <= 0f || shipMotion.sqrMagnitude > 40000f) return;
+            body.position += shipMotion;
         }
 
         static bool SameVessel(Transform root)
