@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.0")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.1")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -34,19 +34,19 @@ namespace Hullwalker
         static bool ScriptResolvePatched;
         static bool InRoslynGuard;
 
-        Transform player;
-        Transform ship;
-        Vector3 localPoint;
-        Quaternion prevShipRot = Quaternion.identity;
-        Vector3 lastSet = Vector3.zero;
-        bool attached;
-        bool haveLast;
-        int misses;
-        string status = "HULLWALKER idle";
-        string loggedStatus;
-        bool loggedMiss;
-        Text hudText;
-        readonly RaycastHit[] hits = new RaycastHit[16];
+        static Transform player;
+        static Transform ship;
+        static Vector3 localPoint;
+        static Quaternion prevShipRot = Quaternion.identity;
+        static Vector3 lastSet = Vector3.zero;
+        static bool attached;
+        static bool haveLast;
+        static int misses;
+        static string status = "HULLWALKER idle";
+        static string loggedStatus;
+        static bool loggedMiss;
+        static Text hudText;
+        static readonly RaycastHit[] hits = new RaycastHit[16];
 
         // Doorstop only searches the game and BepInEx directories. Empyrion's main-menu
         // mod scan then GetTypes()s EmpyrionScripting and EPDMod before those mods have
@@ -607,14 +607,46 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.0 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.1 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            // Empyrion deletes the BepInEx manager object when a playfield loads.
+            // Awake has already run by then, so Update never fires. A hidden object survives.
+            var runner = new GameObject("HullwalkerRunner");
+            runner.hideFlags = HideFlags.HideAndDontSave;
+            DontDestroyOnLoad(runner);
+            runner.AddComponent<Runner>();
+            Logger.LogInfo("Runner hidden from playfield cleanup.");
         }
 
-        void Update()
+        public class Runner : MonoBehaviour
+        {
+            bool announced;
+
+            void Update()
+            {
+                Tick();
+            }
+
+            void LateUpdate()
+            {
+                if (!announced)
+                {
+                    announced = true;
+                    LogEarly().LogInfo("Runner ticking.");
+                }
+                TickLate();
+            }
+
+            void OnGUI()
+            {
+                TickGui();
+            }
+        }
+
+        static void Tick()
         {
             if (!Pressed(ToggleKey.Value.MainKey)) return;
             Enabled.Value = !Enabled.Value;
-            Logger.LogInfo(Enabled.Value ? "Lock on" : "Lock off");
+            LogEarly().LogInfo(Enabled.Value ? "Lock on" : "Lock off");
             if (!Enabled.Value) Detach("toggled off");
         }
 
@@ -639,7 +671,7 @@ namespace Hullwalker
             catch { return false; }
         }
 
-        void LateUpdate()
+        static void TickLate()
         {
             if (!Enabled.Value)
             {
@@ -695,15 +727,15 @@ namespace Hullwalker
             Paint();
         }
 
-        void SetStatus(string next)
+        static void SetStatus(string next)
         {
             status = next;
             if (loggedStatus == next) return;
             loggedStatus = next;
-            Logger.LogInfo(next);
+            LogEarly().LogInfo(next);
         }
 
-        bool ResolvePlayer()
+        static bool ResolvePlayer()
         {
             Camera cam = Camera.main;
             CharacterController best = null;
@@ -731,7 +763,7 @@ namespace Hullwalker
                     player = cam.transform;
                     loggedMiss = false;
                     Detach("camera avatar");
-                    Logger.LogInfo("No CharacterController. Using the camera.");
+                    LogEarly().LogInfo("No CharacterController. Using the camera.");
                 }
                 return true;
             }
@@ -740,12 +772,12 @@ namespace Hullwalker
                 player = best.transform;
                 loggedMiss = false;
                 Detach("avatar lock");
-                Logger.LogInfo("Avatar " + player.name);
+                LogEarly().LogInfo("Avatar " + player.name);
             }
             return true;
         }
 
-        bool TrySampleHull()
+        static bool TrySampleHull()
         {
             CharacterController body = player.GetComponent<CharacterController>();
             float up = body != null ? body.height * 0.5f + 0.4f : 1.6f;
@@ -778,7 +810,7 @@ namespace Hullwalker
                         msg += " [" + hits[i].collider.name + " " + hits[i].collider.GetType().Name + "]";
                         shown++;
                     }
-                    Logger.LogInfo(msg);
+                    LogEarly().LogInfo(msg);
                 }
                 return false;
             }
@@ -791,12 +823,12 @@ namespace Hullwalker
                 lastSet = player.position;
                 haveLast = true;
                 attached = true;
-                Logger.LogInfo("Planted on " + ship.name);
+                LogEarly().LogInfo("Planted on " + ship.name);
             }
             return true;
         }
 
-        Transform HullRoot(Collider col)
+        static Transform HullRoot(Collider col)
         {
             if (col.GetType().Name == "TerrainCollider") return null;
             if (player != null && (col.transform == player || col.transform.IsChildOf(player))) return null;
@@ -814,7 +846,7 @@ namespace Hullwalker
             return rigid != null ? rigid : col.transform;
         }
 
-        void Warp(Vector3 position, Quaternion rotation)
+        static void Warp(Vector3 position, Quaternion rotation)
         {
             var cc = player.GetComponent<CharacterController>();
             if (cc != null && cc.enabled)
@@ -829,9 +861,9 @@ namespace Hullwalker
             }
         }
 
-        void Detach(string why)
+        static void Detach(string why)
         {
-            if (attached) Logger.LogInfo("Detached: " + why);
+            if (attached) LogEarly().LogInfo("Detached: " + why);
             attached = false;
             ship = null;
             haveLast = false;
@@ -839,20 +871,20 @@ namespace Hullwalker
             status = "HULLWALKER " + why;
         }
 
-        void Paint()
+        static void Paint()
         {
             if (ShowLabel == null || !ShowLabel.Value) return;
             if (hudText == null)
             {
                 try { BuildHud(); }
-                catch (Exception ex) { Logger.LogWarning("HUD: " + ex.Message); return; }
+                catch (Exception ex) { LogEarly().LogWarning("HUD: " + ex.Message); return; }
             }
             if (hudText == null) return;
             hudText.text = status;
             hudText.color = attached ? new Color(0.45f, 1f, 0.95f) : new Color(1f, 0.78f, 0.25f);
         }
 
-        void BuildHud()
+        static void BuildHud()
         {
             var canvasGo = new GameObject("HullwalkerHud");
             DontDestroyOnLoad(canvasGo);
@@ -889,7 +921,7 @@ namespace Hullwalker
             hudText.alignment = TextAnchor.MiddleCenter;
             hudText.color = new Color(1f, 0.78f, 0.25f);
             hudText.raycastTarget = false;
-            Logger.LogInfo(hudText.font == null ? "HUD bar created, no font" : "HUD bar created, font " + hudText.font.name);
+            LogEarly().LogInfo(hudText.font == null ? "HUD bar created, no font" : "HUD bar created, font " + hudText.font.name);
         }
 
         static Font HudFont()
@@ -905,7 +937,7 @@ namespace Hullwalker
             return null;
         }
 
-        void OnGUI()
+        static void TickGui()
         {
             if (ShowLabel == null || !ShowLabel.Value || string.IsNullOrEmpty(status)) return;
             if (GUI.skin == null) return;

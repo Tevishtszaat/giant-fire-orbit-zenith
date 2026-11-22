@@ -150,6 +150,17 @@ function Disable-Eac {
     Say 'EAC         off for this Windows user. Official servers that require EAC will refuse you until you turn it back on (Options, Misc, Start with EAC).'
 }
 
+function Hide-Manager($Game) {
+    $cfg = Join-Path $Game 'BepInEx\config\BepInEx.cfg'
+    if (-not (Test-Path $cfg)) { return }
+    $text = [IO.File]::ReadAllText($cfg)
+    if ($text -match 'HideManagerGameObject\s*=\s*false') {
+        $text = $text -replace 'HideManagerGameObject\s*=\s*false', 'HideManagerGameObject = true'
+        [IO.File]::WriteAllText($cfg, $text)
+        Say 'BepInEx     manager hidden so Empyrion cannot delete it'
+    }
+}
+
 try {
     if (Get-Process -Name 'Empyrion' -ErrorAction SilentlyContinue) {
         throw 'Empyrion is running. Quit it, then run this installer again.'
@@ -157,6 +168,7 @@ try {
     $game = Find-Empyrion
     Say "Game        $game"
     Install-BepInEx $game
+    Hide-Manager $game
     Build-Plugin $game
     Disable-Eac
     Say ''
