@@ -37,14 +37,14 @@ Launch the game, stand on a CV, SV, HV, or base, and walk. `F9` toggles the lock
 
 It does **not** parent you to the ship. Empyrion's player is a Unity `CharacterController`, and `Move()` is world-space, so a parented controller walks out of the hull.
 
-Each `LateUpdate` (script order 32000, after the game's own Update):
+Each frame, on the camera's pre-render hook (Empyrion does not call Update on the BepInEx object):
 
-1. Raycast down the current hull normal for a non-terrain collider whose root is not you.
-2. Remember your position in that root's local space.
-3. Next frame, move you to `ship.TransformPoint(local)` plus the step the game already applied, and rotate you by the ship's rotation delta.
-4. The CharacterController is toggled off around that write so its internal pose doesn't snap you back.
+1. Raycast down from the camera for a non-terrain collider. The deck block is the anchor, not the playfield root.
+2. Remember the camera position in that collider's local space.
+3. Next frame, move the camera by the ship's translation and rotation, and move the visible suit by the same amount when it is on screen.
+4. F9 turns the lock off and stops writing those poses. The suit stays where it is.
 
-No Eleon type names are referenced. The plugin does not call Win32, so the same DLL runs under Proton.
+No Eleon type names are referenced. The plugin does not call Win32. Proton runs this same DLL inside the Windows player. The Linux installer must compile against `UnityEngine.UI.dll`, `UnityEngine.UIModule.dll`, and `UnityEngine.TextRenderingModule.dll` or the HUD types do not resolve. The Windows installer already references every `UnityEngine*.dll`.
 
 Doorstop only lets Mono search the game directory and `BepInEx`. On v1.20 the exe lives in `Client\`, and `Content\Mods` is one level up, so a resolve that happens inside the main-menu scan loads `EmpyrionScripting.Interface` and `CsCompiler` with an empty `Location`. Empyrion's own Roslyn script domain (`Eleon.ModBridge.ScriptBridge.CreateDomain`) then throws, and `ActivatorService.Update` nullrefs every frame. Hullwalker 1.2.0 `LoadFrom`s those DLLs before the scan, and if Roslyn is still handed an assembly with no file it substitutes a file reference instead of aborting the domain.
 

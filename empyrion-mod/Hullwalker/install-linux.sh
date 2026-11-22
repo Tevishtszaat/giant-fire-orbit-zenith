@@ -100,6 +100,12 @@ mkdir -p "$GAME/BepInEx/plugins"
 cp -f "$dll" "$GAME/BepInEx/plugins/Hullwalker.Client.dll"
 say "Plugin      $GAME/BepInEx/plugins/Hullwalker.Client.dll"
 
+cfg="$GAME/BepInEx/config/BepInEx.cfg"
+if [ -f "$cfg" ] && grep -q 'HideManagerGameObject *= *false' "$cfg"; then
+  sed -i 's/HideManagerGameObject *= *false/HideManagerGameObject = true/' "$cfg"
+  say "BepInEx     manager hidden so Empyrion cannot delete it"
+fi
+
 launch_note='Launch option  add this in Steam → Properties → General → Launch Options: WINEDLLOVERRIDES="winhttp.dll=n,b" %command%'
 if ! command -v python3 >/dev/null 2>&1; then
   launch_note='Launch option  python3 is missing, so Steam was not edited. Add WINEDLLOVERRIDES="winhttp.dll=n,b" %command%'

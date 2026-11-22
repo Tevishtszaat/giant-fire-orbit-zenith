@@ -13,7 +13,7 @@ if [ -z "${BEPINEX_DIR:-}" ]; then
 fi
 
 managed="$EMPYRION_DIR/Empyrion_Data/Managed"
-for f in netstandard.dll UnityEngine.dll UnityEngine.CoreModule.dll UnityEngine.PhysicsModule.dll UnityEngine.IMGUIModule.dll UnityEngine.InputLegacyModule.dll UnityEngine.TerrainPhysicsModule.dll; do
+for f in netstandard.dll UnityEngine.dll UnityEngine.CoreModule.dll UnityEngine.PhysicsModule.dll UnityEngine.IMGUIModule.dll UnityEngine.InputLegacyModule.dll UnityEngine.UI.dll UnityEngine.UIModule.dll UnityEngine.TextRenderingModule.dll UnityEngine.TerrainPhysicsModule.dll; do
   if [ ! -f "$managed/$f" ]; then
     echo "Missing $managed/$f" >&2
     echo "That folder is Empyrion_Data/Managed inside the game, not the dedicated server." >&2
