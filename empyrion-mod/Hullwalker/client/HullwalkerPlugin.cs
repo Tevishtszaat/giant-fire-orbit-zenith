@@ -13,7 +13,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.3")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.4")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -492,7 +492,7 @@ namespace Hullwalker
             PreloadModDlls();
             try { TryPatchRoslyn(); }
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.3 loaded. Stand on a vessel. F8 toggles.");
+            Logger.LogInfo("Hullwalker 1.2.4 loaded. Stand on a vessel. F8 toggles.");
         }
 
         void Update()
@@ -647,9 +647,21 @@ namespace Hullwalker
         void OnGUI()
         {
             if (ShowLabel == null || !ShowLabel.Value) return;
-            var style = new GUIStyle(GUI.skin.label) { fontSize = 14 };
-            style.normal.textColor = attached ? new Color(0.24f, 0.87f, 0.80f) : new Color(0.89f, 0.63f, 0.03f);
-            GUI.Label(new Rect(16, 12, 640, 24), status, style);
+            // Empyrion paints its own version string over the top-left, and its GUI.skin
+            // label is invisible on the sky. A fresh style plus a dark bar sits above the hotbar.
+            var style = new GUIStyle();
+            style.fontSize = 18;
+            style.alignment = TextAnchor.MiddleLeft;
+            style.normal.textColor = attached ? new Color(0.45f, 1f, 0.95f) : new Color(1f, 0.78f, 0.25f);
+            float w = 560f;
+            float h = 32f;
+            float x = 18f;
+            float y = Screen.height - 168f;
+            Color prev = GUI.color;
+            GUI.color = new Color(0f, 0f, 0f, 0.72f);
+            GUI.DrawTexture(new Rect(x, y, w, h), Texture2D.whiteTexture);
+            GUI.color = prev;
+            GUI.Label(new Rect(x + 10f, y, w - 12f, h), status, style);
         }
     }
 }

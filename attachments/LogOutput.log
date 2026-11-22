@@ -1,0 +1,100 @@
+[Message:   BepInEx] BepInEx 5.4.23.6 - Empyrion (10/8/2025 10:52:02 PM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.6]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.2.3]
+[Info   :Hullwalker] Mod folders: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Preloaded CsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\CsCompiler.dll
+[Info   :Hullwalker] Preloaded EcfParser -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EcfParser.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApi.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiBroker -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiBroker.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiDefinitions -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiDefinitions.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiModBase -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiModBase.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiTools -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiTools.dll
+[Info   :Hullwalker] Preloaded EmpyrionScripting -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.dll
+[Info   :Hullwalker] Preloaded EmpyrionScripting.Interface -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.Interface.dll
+[Info   :Hullwalker] Preloaded Handlebars -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Handlebars.dll
+[Info   :Hullwalker] Preloaded Humanizer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Humanizer.dll
+[Info   :Hullwalker] Preloaded Microsoft.Bcl.AsyncInterfaces -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Bcl.AsyncInterfaces.dll
+[Info   :Hullwalker] Preloaded Microsoft.Data.Sqlite -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Data.Sqlite.dll
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Preloaded RoslynCsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\RoslynCsCompiler.dll
+[Info   :Hullwalker] Preloaded SQLitePCLRaw.core -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLitePCLRaw.core.dll
+[Info   :Hullwalker] Preloaded YamlDotNet -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\YamlDotNet.dll
+[Info   :Hullwalker] Hullwalker 1.2.3 loaded. Stand on a vessel. F8 toggles.
+[Message:   BepInEx] Chainloader startup complete
+[Info   :   Console] 22-03:27:08.848 22_27 -LOG- GameLoader.Awake Jobs: 5
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- *************************************************************************
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Empyrion - Galactic Survival
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Version: v1.20.1
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Build: 5232
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Platform: Win, 64 Bit
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- OS: Windows 10  (10.0.19045) 64bit
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- DRAM: 32710
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- CPU: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Freq: 3600
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Cores: 8
+[Info   :   Console] 22-03:27:08.859 22_27 -LOG- Gfx: AMD Radeon RX 580 2048SP
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- VRAM: 8135
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- SL: 5
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- Force DX9: False
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- Instancing: True
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- TimeZone: -05:00
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- Culture: en-US
+[Info   :   Console] 22-03:27:08.860 22_27 -LOG- Last build: 5232
+[Info   :   Console] 22-03:27:08.861 22_27 -LOG- Build: Release (messageLength)
+[Info   :   Console] 22-03:27:08.863 22_27 -LOG- MainThreadId: 12876
+[Info   :   Console] 22-03:27:08.863 22_27 -LOG- *************************************************************************
+[Info   :   Console] 22-03:27:08.906 22_27 -LOG- AppPath: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+[Info   :   Console] 22-03:27:09.600 22_27 -LOG- NwS-Ep: Init
+[Info   :   Console] 22-03:27:09.868 22_27 -LOG- Args: Client/Empyrion.exe -steam -popupwindow -logFile ../Logs/5232/Client_261121-222704-16.log
+[Info   :   Console] 22-03:27:12.855 22_27 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+[Info   :   Console] 22-03:27:13.164 22_27 -LOG- Local Steam player 76561198077703144/'Particlewave'
+[Info   :   Console] 22-03:27:14.858 22_27 -LOG- SVDO
+[Info   :   Console] 22-03:27:14.985 22_27 -LOG- Loaded Mod 'EmpyrionScripting': "EmpyrionScripting" (Version: 11.4.1) from folder EmpyrionScripting
+[Info   :Hullwalker] Resolved Network.dll
+[Info   :   Console] 22-03:27:14.995 22_27 -LOG- Loaded Mod 'EPDMod': "EPDMod" (Version: 2) from folder EPD
+[Info   :   Console] 22-03:27:14.999 22_27 -LOG- {EmpyrionScripting} EmpyrionScripting Mod started: IModApi Client
+[Info   :   Console] 22-03:27:15.006 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-03:27:15.007 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager file not found 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\Configuration.json' create defaults
+[Info   :   Console] 22-03:27:15.008 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-03:27:15.083 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-03:27:15.084 22_27 -LOG- {EmpyrionScripting} SaveGameScript: FileSystemWatcher: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\Scripts
+[Info   :   Console] 22-03:27:15.089 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-03:27:15.090 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager file not found 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\CsCompilerConfiguration.json' create defaults
+[Info   :   Console] 22-03:27:15.090 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-03:27:15.094 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_6\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-03:27:15.094 22_27 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\DefaultCsCompilerConfiguration.json'
+[Info   :   Console] 22-03:27:15.116 22_27 -LOG- {EmpyrionScripting} MainAssemblyLoad: Mif ()
+[Info   :   Console] 22-03:27:15.118 22_27 -LOG- {EmpyrionScripting} MainAssemblyLoad: ModApi ()
+[Info   :   Console] 22-03:27:15.120 22_27 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Core ()
+[Info   :   Console] 22-03:27:15.122 22_27 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Numerics ()
+[Info   :   Console] 22-03:27:15.124 22_27 -LOG- {EmpyrionScripting} MainAssemblyLoad: UnityEngine.CoreModule ()
+[Info   :   Console] 22-03:27:15.126 22_27 -LOG- {EmpyrionScripting} MainAssemblyLoad: Newtonsoft.Json ()
+[Info   :   Console] 22-03:27:15.128 22_27 -LOG- {EmpyrionScripting} GAC:False Mono:True
+[Info   :   Console] 22-03:27:15.129 22_27 -LOG- {EmpyrionScripting} StartAllScriptsForPlayfieldServer: InGame:1000ms SaveGame:10000ms 
+[Info   :   Console] 22-03:27:15.130 22_27 -LOG- {EmpyrionScripting} EmpyrionScripting Mod init finish
+[Info   :   Console] 22-03:27:15.131 22_27 -LOG- {EPDMod} EPD MOD initializing...
+[Info   :   Console] 22-03:27:15.132 22_27 -LOG- {EPDMod} EPD Mod IP: 127.0.0.1
+[Info   :   Console] 22-03:27:15.132 22_27 -LOG- {EPDMod} EPD Mod Port: 12350
+[Info   :   Console] 22-03:27:15.137 22_27 -LOG- {EPDMod} Now listening on port 12350
+[Info   :   Console] 22-03:27:15.137 22_27 -LOG- {EPDMod} EPD MOD started.
+[Info   :   Console] 22-03:27:17.155 22_27 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+[Info   :   Console] 22-03:27:19.478 22_27 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+[Info   :   Console] 22-03:27:19.479 22_27 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+[Info   :   Console] 22-03:27:21.900 22_27 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+[Info   :   Console] 22-03:27:21.901 22_27 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+[Info   :   Console] 22-03:27:24.095 22_27 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+[Info   :   Console] 22-03:27:24.096 22_27 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+[Info   :   Console] 22-03:27:26.451 22_27 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+[Info   :   Console] 22-03:27:26.452 22_27 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+[Info   :   Console] 22-03:27:27.138 22_27 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
