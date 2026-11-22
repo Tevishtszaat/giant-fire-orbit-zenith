@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.5")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.6")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -41,6 +41,8 @@ namespace Hullwalker
         static Vector3 lastSet = Vector3.zero;
         static bool attached;
         static bool haveLast;
+        static Vector3 lastSuitPos;
+        static bool haveSuitPos;
         static int misses;
         static string status = "HULLWALKER idle";
         static string loggedStatus;
@@ -607,7 +609,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.5 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.6 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -653,7 +655,11 @@ namespace Hullwalker
             if (!Pressed(ToggleKey.Value.MainKey)) return;
             Enabled.Value = !Enabled.Value;
             LogEarly().LogInfo(Enabled.Value ? "Lock on" : "Lock off");
-            if (!Enabled.Value) Detach("toggled off");
+            if (!Enabled.Value)
+            {
+                Detach("toggled off");
+                RestoreCamera();
+            }
         }
 
         static bool Pressed(KeyCode key)
@@ -697,14 +703,19 @@ namespace Hullwalker
             {
                 Quaternion shipDelta = ship.rotation * Quaternion.Inverse(prevShipRot);
                 Vector3 own = haveLast ? player.position - lastSet : Vector3.zero;
-                own = shipDelta * own;
-                if (own.sqrMagnitude > 64f)
+                Transform under = HullUnder(BodyPoint());
+                Transform suitNow = Suit();
+                bool suitJumped = suitNow != null && haveSuitPos && (suitNow.position - lastSuitPos).sqrMagnitude > 6.25f;
+                bool newFloor = under != null && under != ship;
+                if (own.sqrMagnitude > 6.25f || newFloor || suitJumped)
                 {
-                    Detach("step too large");
+                    Detach(newFloor ? "floor changed" : "elevator");
+                    RestoreCamera();
+                    haveSuitPos = false;
                 }
                 else
                 {
-                    Warp(ship.TransformPoint(localPoint) + own, shipDelta * player.rotation);
+                    Warp(ship.TransformPoint(localPoint) + (shipDelta * own), shipDelta * player.rotation);
                 }
             }
 
@@ -730,6 +741,13 @@ namespace Hullwalker
                 haveLast = true;
                 SetStatus("HULLWALKER planted  " + ship.name);
             }
+            Transform suitEnd = Suit();
+            if (suitEnd != null)
+            {
+                lastSuitPos = suitEnd.position;
+                haveSuitPos = true;
+            }
+            else haveSuitPos = false;
             Paint();
         }
 
@@ -753,6 +771,48 @@ namespace Hullwalker
                 LogEarly().LogInfo("Tracking the camera.");
             }
             return true;
+        }
+
+        static int suitFrame = -1;
+        static Transform suitCache;
+
+        static Transform Suit()
+        {
+            if (suitFrame == Time.frameCount) return suitCache;
+            suitFrame = Time.frameCount;
+            Camera cam = Camera.main;
+            suitCache = cam != null ? FindSuit(cam) : null;
+            return suitCache;
+        }
+
+        static Vector3 BodyPoint()
+        {
+            Camera cam = Camera.main;
+            Transform suit = Suit();
+            if (cam != null && suit != null && Vector3.Distance(suit.position, cam.transform.position) < 12f)
+                return suit.position;
+            if (cam != null) return cam.transform.position;
+            return player != null ? player.position : Vector3.zero;
+        }
+
+        static Transform HullUnder(Vector3 point)
+        {
+            Vector3 down = attached && ship != null ? -ship.up : Vector3.down;
+            Vector3 origin = point + (-down) * 1.6f;
+            float reach = Mathf.Max(StickDistance.Value, 12f);
+            int n = Physics.RaycastNonAlloc(origin, down, hits, reach, ~0, QueryTriggerInteraction.Collide);
+            float best = float.MaxValue;
+            Transform found = null;
+            for (int i = 0; i < n; i++)
+            {
+                if (hits[i].collider == null) continue;
+                if (hits[i].distance >= best) continue;
+                Transform root = HullRoot(hits[i].collider);
+                if (root == null) continue;
+                best = hits[i].distance;
+                found = root;
+            }
+            return found;
         }
 
         static Transform FindSuit(Camera cam)
@@ -795,7 +855,7 @@ namespace Hullwalker
             CharacterController body = player.GetComponent<CharacterController>();
             float up = body != null ? body.height * 0.5f + 0.4f : 1.6f;
             Vector3 down = attached && ship != null ? -ship.up : Vector3.down;
-            Vector3 origin = player.position + (-down) * up;
+            Vector3 origin = BodyPoint() + (-down) * up;
             float reach = Mathf.Max(StickDistance.Value, 12f);
             int n = Physics.RaycastNonAlloc(origin, down, hits, reach, ~0, QueryTriggerInteraction.Collide);
             float best = float.MaxValue;
@@ -868,6 +928,7 @@ namespace Hullwalker
         static void RestoreCamera()
         {
             if (!camSaved || savedCam == null) return;
+            if (savedCam.parent == null) return;
             savedCam.localPosition = savedCamPos;
             savedCam.localRotation = savedCamRot;
             LogEarly().LogInfo("Camera put back on the body.");
@@ -897,18 +958,22 @@ namespace Hullwalker
             if (cam == null) return;
             Transform view = cam.transform;
             Vector3 delta = position - view.position;
+            if (delta.sqrMagnitude > 6.25f) return;
             Quaternion turn = rotation * Quaternion.Inverse(view.rotation);
-            Transform suit = FindSuit(cam);
+            Transform suit = Suit();
+            if (suit != null && suit.GetComponentInChildren<CharacterController>() != null)
+            {
+                if (!view.IsChildOf(suit)) view.SetPositionAndRotation(position, rotation);
+                return;
+            }
             if (suit != null && view.IsChildOf(suit))
             {
-                var cc = suit.GetComponent<CharacterController>();
-                if (cc != null && cc.enabled) cc.enabled = false;
                 suit.SetPositionAndRotation(suit.position + delta, turn * suit.rotation);
-                if (cc != null) cc.enabled = true;
                 return;
             }
             view.SetPositionAndRotation(position, rotation);
             if (suit == null || suit == view) return;
+            if (Vector3.Distance(suit.position, view.position) > 6f) return;
             suit.SetPositionAndRotation(suit.position + delta, turn * suit.rotation);
         }
 
