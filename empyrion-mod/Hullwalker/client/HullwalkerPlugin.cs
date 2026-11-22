@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.4")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.5")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -607,7 +607,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.4 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.5 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -744,52 +744,29 @@ namespace Hullwalker
         static bool ResolvePlayer()
         {
             Camera cam = Camera.main;
-            if (cam == null) return player != null && !IsCamera(player);
-            Transform found = FindBody(cam);
-            if (found == null)
+            if (cam == null) return false;
+            if (player != cam.transform)
             {
-                if (player != null && !IsCamera(player)) return true;
-                if (Time.frameCount % 120 != 0) return false;
-                LogEarly().LogInfo("No suit near the camera yet.");
-                return false;
-            }
-            if (player != found)
-            {
-                player = found;
+                player = cam.transform;
                 loggedMiss = false;
-                Detach("avatar lock");
-                LogEarly().LogInfo("Avatar " + player.name);
+                Detach("camera");
+                LogEarly().LogInfo("Tracking the camera.");
             }
             return true;
         }
 
-        static Transform FindBody(Camera cam)
+        static Transform FindSuit(Camera cam)
         {
-            Vector3 focus = cam.transform.position + cam.transform.forward * 3.5f;
-            CharacterController[] bodies = FindObjectsOfType<CharacterController>();
-            Transform best = null;
-            float bestD = 12f;
-            for (int i = 0; i < bodies.Length; i++)
-            {
-                if (bodies[i] == null || IsCamera(bodies[i].transform)) continue;
-                float d = Vector3.Distance(bodies[i].transform.position, focus);
-                if (d < bestD)
-                {
-                    bestD = d;
-                    best = bodies[i].transform;
-                }
-            }
-            if (best != null) return best;
-
             SkinnedMeshRenderer[] meshes = FindObjectsOfType<SkinnedMeshRenderer>();
             Transform mesh = null;
-            float meshD = 6f;
+            float meshD = 8f;
+            Vector3 from = cam.transform.position;
             for (int i = 0; i < meshes.Length; i++)
             {
                 SkinnedMeshRenderer skin = meshes[i];
                 if (skin == null || !skin.enabled || !skin.gameObject.activeInHierarchy) continue;
                 if (skin.bounds.size.magnitude > 5f) continue;
-                float d = Vector3.Distance(skin.bounds.center, focus);
+                float d = Vector3.Distance(skin.bounds.center, from);
                 if (d < meshD)
                 {
                     meshD = d;
@@ -799,8 +776,17 @@ namespace Hullwalker
             if (mesh == null) return null;
             Transform top = mesh;
             while (top.parent != null && top.parent != top.root)
+            {
+                Renderer[] rs = top.parent.GetComponentsInChildren<Renderer>();
+                bool huge = false;
+                for (int i = 0; i < rs.Length; i++)
+                {
+                    if (rs[i] != null && rs[i].bounds.size.magnitude > 20f) { huge = true; break; }
+                }
+                if (huge) break;
                 top = top.parent;
-            if (IsCamera(top)) return mesh;
+            }
+            if (top == cam.transform) return null;
             return top;
         }
 
@@ -907,17 +893,23 @@ namespace Hullwalker
 
         static void Warp(Vector3 position, Quaternion rotation)
         {
-            if (player == null || IsCamera(player)) return;
-            Vector3 delta = position - player.position;
-            Quaternion turn = rotation * Quaternion.Inverse(player.rotation);
-            var cc = player.GetComponent<CharacterController>();
-            if (cc != null && cc.enabled) cc.enabled = false;
-            player.SetPositionAndRotation(position, rotation);
-            if (cc != null) cc.enabled = true;
             Camera cam = Camera.main;
             if (cam == null) return;
-            if (cam.transform == player || cam.transform.IsChildOf(player)) return;
-            cam.transform.SetPositionAndRotation(cam.transform.position + delta, turn * cam.transform.rotation);
+            Transform view = cam.transform;
+            Vector3 delta = position - view.position;
+            Quaternion turn = rotation * Quaternion.Inverse(view.rotation);
+            Transform suit = FindSuit(cam);
+            if (suit != null && view.IsChildOf(suit))
+            {
+                var cc = suit.GetComponent<CharacterController>();
+                if (cc != null && cc.enabled) cc.enabled = false;
+                suit.SetPositionAndRotation(suit.position + delta, turn * suit.rotation);
+                if (cc != null) cc.enabled = true;
+                return;
+            }
+            view.SetPositionAndRotation(position, rotation);
+            if (suit == null || suit == view) return;
+            suit.SetPositionAndRotation(suit.position + delta, turn * suit.rotation);
         }
 
         static void Detach(string why)
