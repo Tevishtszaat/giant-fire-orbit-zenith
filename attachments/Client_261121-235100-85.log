@@ -1,0 +1,608 @@
+Mono path[0] = 'F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/Managed'
+Mono config path = 'F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/MonoBleedingEdge/etc'
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-000001201D3250F0.dll
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000012023407040.dll
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Initialize engine version: 2022.3.62f2 (7670c08855a9)
+[Subsystems] Discovering subsystems at path F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon RX 580 2048SP (ID=0x6fdf)
+    Vendor:   ATI
+    VRAM:     8135 MB
+    Driver:   31.0.21924.61
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.208 seconds
+- Finished resetting the current domain, in  0.001 seconds
+Shader 'Nature/Terrain/Diffuse': dependency 'Tree0' shader 'Hidden/TerrainEngine/BillboardTree' not found
+Shader 'MicroSplat/Terrain': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Terrain_Base1657210656' not found
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+[Message:   BepInEx] BepInEx 5.4.23.6 - Empyrion (10/8/2025 10:52:02 PM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.6]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.3.3]
+[Info   :Hullwalker] Lock was saved off by F8. Turning it back on.
+[Info   :Hullwalker] Mod folders: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Preloaded CsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\CsCompiler.dll
+[Info   :Hullwalker] Preloaded EcfParser -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EcfParser.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApi.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiBroker -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiBroker.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiDefinitions -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiDefinitions.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiModBase -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiModBase.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiTools -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiTools.dll
+[Info   :Hullwalker] Resolved EmpyrionScripting.Interface.dll
+[Info   :Hullwalker] EmpyrionScripting resolve will use the already loaded assembly.
+[Info   :Hullwalker] Preloaded EmpyrionScripting -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.dll
+[Info   :Hullwalker] Preloaded Handlebars -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Handlebars.dll
+[Info   :Hullwalker] Preloaded Humanizer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Humanizer.dll
+[Info   :Hullwalker] Preloaded Microsoft.Bcl.AsyncInterfaces -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Bcl.AsyncInterfaces.dll
+[Info   :Hullwalker] Preloaded Microsoft.Data.Sqlite -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Data.Sqlite.dll
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Preloaded RoslynCsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\RoslynCsCompiler.dll
+[Info   :Hullwalker] Preloaded SQLitePCLRaw.core -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLitePCLRaw.core.dll
+[Info   :Hullwalker] Preloaded YamlDotNet -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\YamlDotNet.dll
+[Info   :Hullwalker] Hullwalker 1.3.3 loaded. Stand on a vessel. F9 toggles.
+[Info   :Hullwalker] Camera hook installed.
+[Message:   BepInEx] Chainloader startup complete
+[3D WebView] Using Vuplex 3D WebView for Windows v4.15 
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+UnloadTime: 3.973900 ms
+[3D WebView] System info (used by Vuplex support):
+Unity version: 2022.3.62f2
+Development build: False
+OS version: Windows 10  (10.0.19045) 64bit
+Device model: Aspire GX-785 (Acer)
+Graphics API: Direct3D11
+Rendering threading mode: LegacyJobified
+Render pipeline: default
+SRP Batcher: False
+22-04:51:05.481 23_51 -LOG- GameLoader.Awake Jobs: 5
+22-04:51:05.492 23_51 -LOG- *************************************************************************
+22-04:51:05.492 23_51 -LOG- Empyrion - Galactic Survival
+22-04:51:05.492 23_51 -LOG- Version: v1.20.1
+22-04:51:05.492 23_51 -LOG- Build: 5232
+22-04:51:05.492 23_51 -LOG- Platform: Win, 64 Bit
+22-04:51:05.492 23_51 -LOG- OS: Windows 10  (10.0.19045) 64bit
+22-04:51:05.492 23_51 -LOG- DRAM: 32710
+22-04:51:05.492 23_51 -LOG- CPU: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+22-04:51:05.492 23_51 -LOG- Freq: 3600
+22-04:51:05.492 23_51 -LOG- Cores: 8
+22-04:51:05.492 23_51 -LOG- Gfx: AMD Radeon RX 580 2048SP
+22-04:51:05.493 23_51 -LOG- VRAM: 8135
+22-04:51:05.493 23_51 -LOG- SL: 5
+22-04:51:05.493 23_51 -LOG- Force DX9: False
+22-04:51:05.493 23_51 -LOG- Instancing: True
+22-04:51:05.493 23_51 -LOG- TimeZone: -05:00
+22-04:51:05.493 23_51 -LOG- Culture: en-US
+22-04:51:05.493 23_51 -LOG- Last build: 0
+22-04:51:05.494 23_51 -LOG- Build: Release (messageLength)
+22-04:51:05.496 23_51 -LOG- MainThreadId: 5628
+22-04:51:05.496 23_51 -LOG- *************************************************************************
+22-04:51:05.499 23_51 -LOG- AppPath: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+22-04:51:05.499 23_51 -LOG- Clearing playfields cache folder F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache as build number changed from 0 to 5232
+22-04:51:05.499 23_51 -LOG-   Deleting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache\NewGame/Playfields
+[Info   :Hullwalker] Camera hook live.
+[Info   :Hullwalker] No body collider near the camera. Not moving the camera.
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+[Info   :Hullwalker] HUD bar created, font LegacyRuntime
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[PhysX] Initialized MultithreadedTaskDispatcher with 6 workers.
+UnloadTime: 5.700400 ms
+22-04:51:06.211 23_51 -LOG- NwS-Ep: Init
+22-04:51:06.479 23_51 -LOG- Args: Client/Empyrion.exe -steam -popupwindow -logFile ../Logs/5232/Client_261121-235100-85.log
+22-04:51:06.531 23_51 -LOG- Screen: Transferred resolution 1280x720
+22-04:51:06.531 23_51 -LOG- Screen: Set own FS mode Windowed
+Unloading 440 unused Assets to reduce memory usage. Loaded Objects now: 9206.
+Total: 9.150700 ms (FindLiveObjects: 0.383200 ms CreateObjectMapping: 0.291900 ms MarkObjects: 8.268100 ms  DeleteObjects: 0.207400 ms)
+
+[WdwJumpgateTransfer] Setup() called - Window registered with WindowManager
+[WdwJumpgateTransfer] Init() - Starting initialization...
+[WdwJumpgateTransfer] Looking for UI elements in transform: wdwJumpgateTransfer
+[WdwJumpgateTransfer] lblMessageText found: True
+[WdwJumpgateTransfer] WaitingAnimation found: True
+[WdwJumpgateTransfer] BackgroundScreenshot found: True
+[WdwJumpgateTransfer] Init() complete
+[WdwJumpgateTransfer] ✓ Found UIPanel - window will be visible
+22-04:51:09.490 23_51 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+22-04:51:09.735 23_51 -LOG- Local Steam player 76561198077703144/'Particlewave'
+Initializing with custom id: 76561198077703144
+22-04:51:11.471 23_51 -LOG- SVDO
+22-04:51:11.612 23_51 -LOG- Loaded Mod 'EmpyrionScripting': "EmpyrionScripting" (Version: 11.4.1) from folder EmpyrionScripting
+[Info   :Hullwalker] Resolved Network.dll
+22-04:51:11.623 23_51 -LOG- Loaded Mod 'EPDMod': "EPDMod" (Version: 2) from folder EPD
+22-04:51:11.627 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting Mod started: IModApi Client
+22-04:51:11.633 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:51:11.717 23_51 -LOG- {EmpyrionScripting} ConfigurationChanged/Loaded: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json
+22-04:51:11.724 23_51 -LOG- {EmpyrionScripting} DB ConnectionString:Data Source="F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\..\..\global.db";Mode=ReadOnly;Cache=Shared
+22-04:51:11.724 23_51 -LOG- {EmpyrionScripting} CheckAddOnAssemblies: #0
+22-04:51:11.727 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:51:11.742 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:51:11.742 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:51:11.743 23_51 -LOG- {EmpyrionScripting} SaveGameScript: FileSystemWatcher: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Scripts
+22-04:51:11.749 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-04:51:11.753 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-04:51:11.754 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-04:51:11.754 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-04:51:11.755 23_51 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\DefaultCsCompilerConfiguration.json'
+22-04:51:11.756 23_51 -LOG- {EmpyrionScripting} MainAssemblyLoad: Mif ()
+22-04:51:11.759 23_51 -LOG- {EmpyrionScripting} MainAssemblyLoad: ModApi ()
+22-04:51:11.761 23_51 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Core ()
+22-04:51:11.763 23_51 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Numerics ()
+22-04:51:11.765 23_51 -LOG- {EmpyrionScripting} MainAssemblyLoad: UnityEngine.CoreModule ()
+22-04:51:11.767 23_51 -LOG- {EmpyrionScripting} MainAssemblyLoad: Newtonsoft.Json ()
+22-04:51:11.769 23_51 -LOG- {EmpyrionScripting} GAC:False Mono:True
+22-04:51:11.770 23_51 -LOG- {EmpyrionScripting} StartAllScriptsForPlayfieldServer: InGame:1000ms SaveGame:10000ms 
+22-04:51:11.771 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting Mod init finish
+22-04:51:11.771 23_51 -LOG- {EPDMod} EPD MOD initializing...
+22-04:51:11.773 23_51 -LOG- {EPDMod} EPD Mod IP: 127.0.0.1
+22-04:51:11.773 23_51 -LOG- {EPDMod} EPD Mod Port: 12350
+22-04:51:11.780 23_51 -LOG- {EPDMod} Now listening on port 12350
+22-04:51:11.781 23_51 -LOG- {EPDMod} EPD MOD started.
+[Warning:Hullwalker] Unity.InputSystem is not loaded and not on disk. EmpyrionScripting's LoadFrom would throw.
+22-04:51:13.984 23_51 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+22-04:51:15.643 23_51 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+22-04:51:15.643 23_51 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+22-04:51:17.835 23_51 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+22-04:51:17.835 23_51 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+22-04:51:19.385 23_51 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+22-04:51:19.386 23_51 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+22-04:51:20.911 23_51 -LOG- NwS-St: Server started
+22-04:51:20.911 23_51 -LOG- NwS-Ep: Server started
+22-04:51:20.963 23_51 -LOG- Starting SP/MP game
+22-04:51:20.964 23_51 -LOG- Spreading: Instantiate (SAS)
+22-04:51:20.974 23_51 -LOG- Save game version v1.20.1, Build 5232
+22-04:51:20.982 23_51 -LOG- Playing scenario 'Ascension-Reborn'
+22-04:51:32.682 23_51 -LOG- Integrated 0 modded icons into atlas. Time=11660ms
+22-04:51:32.903 23_51 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+22-04:51:32.904 23_51 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-00000124A6F460B0.dll
+22-04:51:35.589 23_51 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-00000122AF0F4020.dll
+[Info   :     Trace] SQLite error (1): duplicate column name: pfid in "ALTER TABLE StructuresHistory ADD COLUMN pfid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: tpentityid in "ALTER TABLE TerrainPlaceables ADD COLUMN tpentityid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: travly in "ALTER TABLE PlayerStatistics ADD COLUMN travly REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: travau in "ALTER TABLE PlayerStatistics ADD COLUMN travau REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: fsize in "ALTER TABLE LoginLogoff ADD COLUMN fsize INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: valuestr in "ALTER TABLE DialogueVars ADD COLUMN valuestr TEXT"
+[Info   :     Trace] SQLite error (1): duplicate column name: hitasks in "ALTER TABLE PerformanceData ADD COLUMN hitasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: lotasks in "ALTER TABLE PerformanceData ADD COLUMN lotasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: dbtasks in "ALTER TABLE PerformanceData ADD COLUMN dbtasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue0 in "ALTER TABLE PerformanceData ADD COLUMN queue0 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue1 in "ALTER TABLE PerformanceData ADD COLUMN queue1 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue2 in "ALTER TABLE PerformanceData ADD COLUMN queue2 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue3 in "ALTER TABLE PerformanceData ADD COLUMN queue3 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: type in "ALTER TABLE PerformanceNWPackages ADD COLUMN type INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: maxtranscost in "ALTER TABLE Marketplace ADD COLUMN maxtranscost INTEGER DEFAULT 0"
+22-04:51:42.466 23_51 -LOG- Task Type=valuesSet ThreadId=13784 ManagedId=29
+22-04:51:42.594 23_51 -LOG- IdMapping: no name for id ContainerProgenitor01Large found in 'BAO_PRO_RELAY'! Skipping.
+22-04:51:42.594 23_51 -LOG- IdMapping: no name for id LeverProgenitorStand found in 'BAO_PRO_RELAY'! Skipping.
+22-04:51:42.594 23_51 -LOG- IdMapping: no name for id ContainerProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-04:51:42.594 23_51 -LOG- IdMapping: no name for id CommunicatorProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-04:51:42.985 23_51 -LOG- IdMapping: no name for id WeaponMSLaserFactionTalonar found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-04:51:42.985 23_51 -LOG- IdMapping: no name for id ThrusterJetMSRound1x3x1 found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-04:51:43.069 23_51 -LOG- IdMapping: no name for id InteriorBlock found in 'OPV_TraderLight'! Skipping.
+22-04:51:45.032 23_51 -LOG- Init: game=NewGame, mode=colorInitialized, global seed=678169, playfield=Abalon
+22-04:51:46.807 23_51 -LOG- Loading 8660 BP headers took 1774ms
+22-04:51:52.102 23_51 -LOG- Loaded sector file F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame/Sectors/Sectors.yaml with 1749 playfields, needed 5222ms
+22-04:51:53.009 23_51 -LOG- Generating stars=75405 took 894
+22-04:51:53.016 23_51 -LOG- Caching of BAI Behavior trees: 5 ms  Memory: 0.367 MB
+22-04:51:53.110 23_51 -LOG- Task Type=messageCollection ThreadId=4612 ManagedId=30
+22-04:51:53.122 23_51 -LOG- Thread 'SortMemory1' ThreadId=19400 ManagedId=31
+22-04:51:53.122 23_51 -LOG- Thread 'SortMemory2' ThreadId=21360 ManagedId=32
+22-04:51:53.122 23_51 -LOG- Thread 'SortMemory3' ThreadId=14052 ManagedId=33
+22-04:51:53.122 23_51 -LOG- Thread 'SortMemory4' ThreadId=9052 ManagedId=34
+22-04:51:53.122 23_51 -LOG- Thread 'SortMemory5' ThreadId=2276 ManagedId=35
+22-04:51:53.123 23_51 -LOG- Thread 'SortMemory6' ThreadId=14488 ManagedId=36
+22-04:51:53.123 23_51 -LOG- Thread 'SortMemory7' ThreadId=12692 ManagedId=37
+22-04:51:53.123 23_51 -LOG- Thread 'SortMemory8' ThreadId=17108 ManagedId=38
+22-04:51:53.124 23_51 -LOG- Thread 'SortMemory9' ThreadId=19408 ManagedId=39
+22-04:51:53.124 23_51 -LOG- Thread 'SortMemory10' ThreadId=1388 ManagedId=40
+22-04:51:53.147 23_51 -LOG- Loading playfield 'Abalon'
+22-04:51:56.413 23_51 -LOG- [PlanetGen] Total planet generation Abalon (TemperateStarter) size 4 took 3256ms !!! Stamp DB is included in loading time !!!
+22-04:51:57.022 23_51 -LOG- [PlanetGen] Total planet generation Abalon Moon (MoonStarter) size 2 took 401ms 
+22-04:51:57.393 23_51 -LOG- [PlanetGen] Total planet generation Abalon Moon 1 (Eerie Moon) size 2 took 282ms 
+22-04:51:57.658 23_51 -LOG- Create 'MEC HQ', 1001 took 6ms, spawn took 40ms. Total: 46ms
+22-04:51:57.704 23_51 -LOG- Create 'asc_AsgardDrone', 1284 took 35ms, spawn took 1ms. Total: 36ms
+22-04:51:57.725 23_51 -LOG- Create 'Drone Base', id=1003, cIdx=3 took 17ms, spawn took 1ms. Total: 18ms
+22-04:51:57.733 23_51 -LOG- Creating and spawning 273 structures took 121ms
+22-04:51:58.076 23_51 -LOG- Task Type=colorInitialized ThreadId=8896 ManagedId=43
+22-04:51:58.416 23_51 -LOG- Task Type=firstMessage ThreadId=20576 ManagedId=44
+Total Presets:0
+22-04:51:58.512 23_51 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:True
+22-04:51:58.513 23_51 -LOG- {EmpyrionScripting} InitGameDependedData [ForceInit:True]:
+AppFolder.Content:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content
+AppFolder.Mod:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Mods
+AppFolder.Root:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+AppFolder.SaveGame:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame
+AppFolder.Dedicated:
+AppFolder.Cache:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache
+AppFolder.ActiveScenario: -> CurrentScenario:
+22-04:51:58.513 23_51 -LOG- {EmpyrionScripting} LocalisationData from 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Extras\Localization.csv'
+22-04:51:58.763 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario:
+22-04:51:58.763 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario: -> 
+22-04:51:58.767 23_51 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping API:[5621]
+22-04:51:58.771 23_51 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping FileF:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat:[5621]
+22-04:51:58.773 23_51 -LOG- {EmpyrionScripting} ReadEcfFiles
+22-04:51:58.773 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: start
+22-04:51:58.798 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: #515
+22-04:51:58.798 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: start
+22-04:51:58.998 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: #2554
+22-04:51:58.998 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: start
+22-04:51:59.086 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: #701
+22-04:51:59.086 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: start
+22-04:51:59.088 23_51 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: #56
+22-04:51:59.088 23_51 -LOG- {EmpyrionScripting} MergeEcfFiles
+22-04:52:05.633 23_52 -LOG- {EmpyrionScripting} BuildIdAndNameAccess
+22-04:52:05.640 23_52 -LOG- {EmpyrionScripting} FlatEcfConfigData
+22-04:52:05.871 23_52 -LOG- {EmpyrionScripting} CalcBlockRessources
+22-04:52:05.908 23_52 -LOG- {EmpyrionScripting} GetHarvestBlockData
+22-04:52:05.920 23_52 -LOG- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: #3770 BlockById: #3211 BlockByName: #3255 ParentBlockNames: #1694 BlockIdMapping:[5621] F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat takes:00:00:07.1557264
+22-04:52:05.937 23_52 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:52:05.938 23_52 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:52:05.938 23_52 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-04:52:05.967 23_52 -LOG- {EmpyrionScripting} StartScripts for Abalon pending
+22-04:52:05.969 23_52 -LOG- Playfield 'Abalon' with type 'planet' class=4 and playfield seed 456846 loaded (12821 ms)
+22-04:52:06.485 23_52 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory) Unity Root Domain:System.Memory for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at (wrapper dynamic-method) EmpyrionScripting.CsCompiler.CsCompiler.DMD<EmpyrionScripting.CsCompiler.CsCompiler::CurrentDomain_AssemblyResolve>(EmpyrionScripting.CsCompiler.CsCompiler,object,System.ResolveEventArgs)
+22-04:52:06.788 23_52 -LOG- Loading PDA yaml data
+22-04:52:08.488 23_52 -LOG- {EmpyrionScripting} Application_GameEntered True
+22-04:52:08.488 23_52 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:False
+22-04:52:08.489 23_52 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+CTAA Standard Mode Enabled
+Shader 'MicroSplat/Planet': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Planet_Base1207366470' not found
+ThreadManager : Start...
+Unloading 6 Unused Serialized files (Serialized files now loaded: 98)
+Lakes:68, Shores:35449/6.202187
+Unloading 5490 unused Assets to reduce memory usage. Loaded Objects now: 250002.
+Total: 935.965500 ms (FindLiveObjects: 16.747600 ms CreateObjectMapping: 12.892000 ms MarkObjects: 898.129400 ms  DeleteObjects: 8.196300 ms)
+
+22-04:52:35.969 23_52 -LOG- {EmpyrionScripting} StartScripts for Abalon
+22-04:52:35.973 23_52 -LOG- {EmpyrionScripting} Player:Particlewave PlayerDriving: 1001:MEC HQ 1006:Elaras Capital Vessel 1007:Treasure 1010:Treasure 1011:Treasure 1012:Treasure 1013:Treasure 1014:Treasure 1016:Treasure 1017:Treasure 1019:Treasure 1022:Treasure 1023:Treasure 1024:Farr-Link Wireless 1025:Farr-Link Wireless 1026:Farr-Link Wireless 1027:Farr-Link Wireless 1028:Farr-Link Wireless 1029:Farr-Link Wireless 1030:Farr-Link Wireless 1031:Farr-Link Wireless 1033:Cindarian Camp 1035:Cindarian Camp 1036:Cindarian Camp 1037:Cindarian Camp 1038:Cindarian Camp 1039:Cindarian Camp 1040:Cindarian Camp 1041:Cindarian Camp 1042:Cindarian Camp 1043:Cindarian Camp 1044:Cindarian Camp 1045:Cindarian Camp 1065:Abandoned House 1067:Terran v3 1069:Terran v3 1082:Abandoned Depot 1083:Abandoned Mine 1084:Abandoned Factory 1085:Abandoned Drone Base 1086:Supermarket 1087:Listening Station 1088:Major Vehicle Port 1089:Battlement 1090:Weapons Bunker 1091:Temple 1093:Temple 1094:Battlement 1095:Open Hunting Lodge 1096:Open Hunting Lodge 1097:Open Hunting Lodge 1098:Open Hunting Lodge 1100:Open Hunting Lodge 1101:Open Hunting Lodge 1102:Open Hunting Lodge 1103:Open Hunting Lodge 1104:Open Hunting Lodge 1105:Open Hunting Lodge 1106:Open Hunting Lodge 1107:Open Hunting Lodge 1108:Open Hunting Lodge 1128:Bazaar 1129:Ziggurat 1130:Group Horde Night 1131:Gas Refinery 1132:Logistics Hub 1133:Trade Station 1134:Solar Power Plant 1135:Agri-Station 1136:Habitat 1137:Small Plaza 1138:Worker Residence 1139:Securibot Alpha 1140:Survey Tower 1141:Village 1142:Village 1143:Village 1144:Horde Mission 1145:Horde Mission 1146:Outpost 1147:Elder's Tomb 1148:Old Tank Station 1149:Destroyed Mining Towers 1150:Destroyed Mining Towers 1151:Junkyard 1152:Destroyed Mining Towers 1153:Old Tower 1154:Broken Radar 1155:Unknown Artifact 1156:Weapons Bunker 1157:Iron Survey 1158:Iron Survey 1159:Iron Survey 1160:Iron Survey 1161:Iron Survey 1162:Iron Survey 1163:Iron Survey 1164:Iron Survey 1165:Iron Survey 1166:Silicon Survey 1168:Silicon Survey 1169:Silicon Survey 1170:Silicon Survey 1171:Silicon Survey 1172:Silicon Survey 1173:Copper Survey 1174:Copper Survey 1176:Copper Survey 1177:Copper Survey 1178:Copper Survey 1179:Copper Survey 1180:Player Floating Island 1186:Floating_Island 1189:Floating_Island 1199:Makeshift Watchpost 1200:Makeshift Watchpost 1201:Makeshift Watchpost 1202:Unknown Structure 1203:Unknown Structure 1204:Unknown Structure 1205:Unknown Obelisk 1206:Unknown Obelisk 1207:Unknown Object 1208:Survivor Camp 1209:Survivor Camp 1210:Survivor Camp 1211:Survivor Camp 1212:Survivor Camp 1213:Survivor Camp 1214:Survivor Camp 1215:Survivor Camp 1216:Survivor Camp 1217:Survivor Camp 1218:Survivor Camp 1219:Survivor Camp 1221:Survivor Camp 1222:Survivor Camp 1223:Survivor Camp 1224:Survivor Camp 1225:Survivor Camp 1226:Survivor Camp 1227:Survivor Camp 1228:Survivor Camp 1229:Survivor Camp 1230:Survivor Camp 1232:Survivor Camp 1233:Survivor Camp 1235:Survivor Camp 1236:Survivor Camp 1237:Survivor Camp 1238:Survivor Camp 1239:Survivor Camp 1240:Survivor Camp 1241:Survivor Camp 1242:Survivor Camp 1243:Survivor Camp 1244:Survivor Camp 1245:Survivor Camp 1246:Survivor Camp 1247:Survivor Camp 1248:Survivor Camp 1249:Survivor Camp 1250:Survivor Camp 1251:Survivor Camp 1252:Survivor Camp 1253:Survivor Camp 1254:Survivor Camp 1255:Survivor Camp 1256:Survivor Camp 1257:Survivor Camp 1258:Survivor Camp 1259:Survivor Camp 1260:Survivor Camp 1261:Survivor Camp 1262:Survivor Camp 1263:Survivor Camp 1264:Old Farm 1265:Small Wreckage 1266:Ancient Tower 1267:Damaged Alien Tower 1268:Alien Watchtower 1284:asc_AsgardDrone 1288:asc_AsgardDrone 1283:asc_AsgardDrone 1289:asc_AsgardDrone 1002:Zero-G Hub 1003:Drone Base 1004:Broken Antenna 1005:Com-Link 1008:Treasure 1009:Treasure 1015:Treasure 1018:Treasure 1020:Treasure 1021:Treasure 1032:Cindarian Camp 1034:Cindarian Camp 1046:Makeshift Cabin 1047:Makeshift Cabin 1048:Makeshift Cabin 1049:Makeshift Cabin 1050:Makeshift Cabin 1051:Makeshift Cabin 1052:Makeshift Cabin 1053:Makeshift Cabin 1054:Makeshift Cabin 1055:Makeshift Cabin 1056:Mercy Hospital 1057:Mercy Hospital 1058:Mercy Hospital 1059:Wreckage 1060:Wreckage 1061:Terran v3 1062:Abandoned House 1063:Abandoned House 1064:Terran v3 1066:Terran v3 1068:Beach House-BA 1070:Abandoned House 1071:Beach House-BA 1072:Terran v3 1073:Beach House-BA 1074:Abandoned Hunting Lodge 1075:Abandoned Hunting Lodge 1076:Abandoned Hunting Lodge 1077:Abandoned Hunting Lodge 1078:Abandoned Hunting Lodge 1079:Abandoned Hunting Lodge 1080:Abandoned Hunting Lodge 1081:Abandoned Hunting Lodge 1092:AscXenuDroneBaseStarter 1099:Open Hunting Lodge 1109:Damaged Hoverbike 1110:Damaged Hoverbike 1111:Damaged Hoverbike 1112:Portal Hub 1113:Iron Survey 1114:Silicon Survey 1115:Copper Survey 1116:Origin Capital 1117:Damaged UCH Dart 1118:Damaged UCH Dart 1119:Damaged UCH Dart 1120:Iron Survey 1121:Silicon Survey 1122:Silicon Survey 1123:Copper Survey 1124:Peculiar nest 1125:Peculiar nest 1126:Peculiar nest 1127:AscXenuDroneBaseStarter 1167:Silicon Survey 1175:Copper Survey 1181:Floating_Island 1182:Floating_Island 1183:Floating_Island 1184:Player Floating Island 1185:Player Floating Island 1187:Floating_Island 1188:Player Floating Island 1190:Wreckage 1191:Wreckage 1192:Wreckage 1193:Wreckage 1194:Wreckage 1195:Wreckage 1196:Wreckage 1197:Wreckage 1198:Wreckage 1220:Survivor Camp 1231:Survivor Camp 1234:Survivor Camp 1280:Andromeda Carrier 1269:Particlewave 1286:Item 8231,1
+22-04:52:41.745 23_52 -LOG- Weather: Clear
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] HULLWALKER off (F9)
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+22-04:53:09.897 23_53 -WRN- Drone transform: [GlidingOverseer_1273] prefab doesnt of have its [Turret] component set correctly -> no weapon activated
+22-04:53:11.778 23_53 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-04:53:14.472 23_53 -LOG- Disconnect clicked by user
+22-04:53:14.522 23_53 -LOG- NwS-St: Server stopped
+22-04:53:14.523 23_53 -LOG- NwS-Ep: Server stopped
+22-04:53:14.649 23_53 -LOG- {EmpyrionScripting} Application_GameEntered False
+22-04:53:14.649 23_53 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+22-04:53:14.661 23_53 -LOG- Saving playfield 'Abalon'
+22-04:53:14.893 23_53 -LOG- Saving done (231 ms)
+22-04:53:14.895 23_53 -LOG- Cleanup playfield (loaded with 'Abalon')
+22-04:53:14.933 23_53 -LOG- Unloading playfield 'Abalon'
+22-04:53:14.935 23_53 -LOG- {EmpyrionScripting} PauseScripts for Abalon scripts running
+Unloading 3 Unused Serialized files (Serialized files now loaded: 116)
+ThreadManager : Stop...
+22-04:53:15.735 23_53 -LOG- Unloading playfield done (802ms)
+22-04:53:15.779 23_53 -LOG- Cleanup done (883 ms)
+22-04:53:16.322 23_53 -LOG- Spreading: Dispose
+Unloading 1988 unused Assets to reduce memory usage. Loaded Objects now: 172608.
+Total: 367.533900 ms (FindLiveObjects: 11.479100 ms CreateObjectMapping: 12.453100 ms MarkObjects: 332.068000 ms  DeleteObjects: 11.533400 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 8)
+Unloading 2 unused Assets to reduce memory usage. Loaded Objects now: 172368.
+Total: 320.692500 ms (FindLiveObjects: 13.372700 ms CreateObjectMapping: 11.278900 ms MarkObjects: 295.798500 ms  DeleteObjects: 0.242200 ms)
+
+22-04:53:26.778 23_53 -LOG- {EmpyrionScripting} Mod exited:Game_Exit
+22-04:53:26.779 23_53 -LOG- {EmpyrionScripting} Mod exited:Game_Exit finished
+22-04:53:26.779 23_53 -LOG- {EmpyrionScripting} Mod exited:Shutdown
+22-04:53:26.779 23_53 -LOG- {EmpyrionScripting} Mod exited:Shutdown finished
+22-04:53:26.779 23_53 -LOG- {EPDMod} EPD Mod is shutting down
+22-04:53:26.959 23_53 -LOG- OnApplicationQuit
+[3D WebView] [StandaloneWebView.TerminateBrowserProcess] Terminating the browser process.
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [0-1.0 KB]: 310 frames, [1.0 KB-2.0 KB]: 23 frames, [8.0 KB-16.0 KB]: 687 frames, [16.0 KB-32.0 KB]: 2 frames, [32.0 KB-64.0 KB]: 2 frames, [64.0 KB-128.0 KB]: 1 frames, [128.0 KB-256.0 KB]: 3 frames, [256.0 KB-0.5 MB]: 15 frames, [0.5 MB-1.0 MB]: 85 frames, [1.0 MB-2.0 MB]: 103 frames, [2.0 MB-4.0 MB]: 1271 frames, [4.0 MB-8.0 MB]: 7 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 7.8 MB
+      Peak Allocated Bytes 7.8 MB
+      Overflow Count 32
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 128.0 KB
+      Peak Allocated Bytes 128.0 KB
+      Overflow Count 2
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 0.5 MB
+      Peak Allocated Bytes 511.5 KB
+      Overflow Count 7926
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 424.0 KB
+      Peak Allocated Bytes 356.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 416.0 KB
+      Peak Allocated Bytes 349.2 KB
+      Overflow Count 0
+    [ALLOC_TEMP_ReadCacheIndex]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 424.0 KB
+      Peak Allocated Bytes 356.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 4
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_UnityGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 94.1 KB
+      Overflow Count 17
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 7
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 424.0 KB
+      Peak Allocated Bytes 356.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 328.0 KB
+      Peak Allocated Bytes 273.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 66574
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 119 Subsections = 121856 buckets. Failed count: 1578758
+        32B: 27 Subsections = 13824 buckets. Failed count: 790880
+        48B: 23 Subsections = 7850 buckets. Failed count: 1235399
+        64B: 25 Subsections = 6400 buckets. Failed count: 412262
+        80B: 55 Subsections = 11264 buckets. Failed count: 265866
+        96B: 3 Subsections = 512 buckets. Failed count: 334510
+        112B: 2 Subsections = 292 buckets. Failed count: 158027
+        128B: 2 Subsections = 256 buckets. Failed count: 331839
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 1 frames, [32.0 MB-64.0 MB]: 528 frames, [64.0 MB-128.0 MB]: 118 frames, [128.0 MB-256.0 MB]: 1 frames, [256.0 MB-0.50 GB]: 401 frames, [0.50 GB-1.00 GB]: 443 frames, [1.00 GB-2.00 GB]: 1017 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 36
+      Peak Allocated memory 1.02 GB
+      Peak Large allocation bytes 0.59 GB
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 1 frames, [32.0 MB-64.0 MB]: 1096 frames, [64.0 MB-128.0 MB]: 286 frames, [128.0 MB-256.0 MB]: 1126 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 13
+      Peak Allocated memory 195.1 MB
+      Peak Large allocation bytes 72.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 1
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 18
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 5949
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 119 Subsections = 121856 buckets. Failed count: 1578758
+        32B: 27 Subsections = 13824 buckets. Failed count: 790880
+        48B: 23 Subsections = 7850 buckets. Failed count: 1235399
+        64B: 25 Subsections = 6400 buckets. Failed count: 412262
+        80B: 55 Subsections = 11264 buckets. Failed count: 265866
+        96B: 3 Subsections = 512 buckets. Failed count: 334510
+        112B: 2 Subsections = 292 buckets. Failed count: 158027
+        128B: 2 Subsections = 256 buckets. Failed count: 331839
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 1 frames, [32.0 MB-64.0 MB]: 521 frames, [128.0 MB-256.0 MB]: 398 frames, [256.0 MB-0.50 GB]: 2 frames, [0.50 GB-1.00 GB]: 1586 frames, [2.00 GB-4.00 GB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 114
+      Peak Allocated memory 2.21 GB
+      Peak Large allocation bytes 458.5 MB
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 1 frames, [16.0 MB-32.0 MB]: 525 frames, [32.0 MB-64.0 MB]: 1983 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 51.3 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 53821
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 119 Subsections = 121856 buckets. Failed count: 1578758
+        32B: 27 Subsections = 13824 buckets. Failed count: 790880
+        48B: 23 Subsections = 7850 buckets. Failed count: 1235399
+        64B: 25 Subsections = 6400 buckets. Failed count: 412262
+        80B: 55 Subsections = 11264 buckets. Failed count: 265866
+        96B: 3 Subsections = 512 buckets. Failed count: 334510
+        112B: 2 Subsections = 292 buckets. Failed count: 158027
+        128B: 2 Subsections = 256 buckets. Failed count: 331839
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [0.50 GB-1.00 GB]: 526 frames, [1.00 GB-2.00 GB]: 1983 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 430
+      Peak Allocated memory 1.71 GB
+      Peak Large allocation bytes 403.8 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [32.0 MB-64.0 MB]: 2372 frames, [64.0 MB-128.0 MB]: 137 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 26
+      Peak Allocated memory 95.3 MB
+      Peak Large allocation bytes 36.6 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 1
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 119 Subsections = 121856 buckets. Failed count: 1578758
+        32B: 27 Subsections = 13824 buckets. Failed count: 790880
+        48B: 23 Subsections = 7850 buckets. Failed count: 1235399
+        64B: 25 Subsections = 6400 buckets. Failed count: 412262
+        80B: 55 Subsections = 11264 buckets. Failed count: 265866
+        96B: 3 Subsections = 512 buckets. Failed count: 334510
+        112B: 2 Subsections = 292 buckets. Failed count: 158027
+        128B: 2 Subsections = 256 buckets. Failed count: 331839
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 1 frames, [0.5 MB-1.0 MB]: 6 frames, [1.0 MB-2.0 MB]: 523 frames, [2.0 MB-4.0 MB]: 399 frames, [8.0 MB-16.0 MB]: 119 frames, [16.0 MB-32.0 MB]: 1461 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 11
+      Peak Allocated memory 21.3 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [8.0 KB-16.0 KB]: 1 frames, [256.0 KB-0.5 MB]: 2508 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 503.4 KB
+      Peak Large allocation bytes 0 B
