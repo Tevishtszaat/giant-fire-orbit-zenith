@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.1")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.2")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -607,35 +607,40 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.1 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
-            // Empyrion deletes the BepInEx manager object when a playfield loads.
-            // Awake has already run by then, so Update never fires. A hidden object survives.
-            var runner = new GameObject("HullwalkerRunner");
-            runner.hideFlags = HideFlags.HideAndDontSave;
-            DontDestroyOnLoad(runner);
-            runner.AddComponent<Runner>();
-            Logger.LogInfo("Runner hidden from playfield cleanup.");
+            Logger.LogInfo("Hullwalker 1.3.2 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            HookCamera();
+        }
+
+        static bool CameraHooked;
+        static bool HookAnnounced;
+        static int LastHookFrame;
+
+        // Empyrion does not call Update on the BepInEx object. The camera still renders.
+        static void HookCamera()
+        {
+            if (CameraHooked) return;
+            Camera.onPreRender += OnCamera;
+            CameraHooked = true;
+            LogEarly().LogInfo("Camera hook installed.");
+        }
+
+        static void OnCamera(Camera cam)
+        {
+            if (cam == null) return;
+            if (Camera.main != null && cam != Camera.main) return;
+            if (Time.frameCount == LastHookFrame) return;
+            LastHookFrame = Time.frameCount;
+            if (!HookAnnounced)
+            {
+                HookAnnounced = true;
+                LogEarly().LogInfo("Camera hook live.");
+            }
+            Tick();
+            TickLate();
         }
 
         public class Runner : MonoBehaviour
         {
-            bool announced;
-
-            void Update()
-            {
-                Tick();
-            }
-
-            void LateUpdate()
-            {
-                if (!announced)
-                {
-                    announced = true;
-                    LogEarly().LogInfo("Runner ticking.");
-                }
-                TickLate();
-            }
-
             void OnGUI()
             {
                 TickGui();
