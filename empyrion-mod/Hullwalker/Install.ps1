@@ -94,16 +94,31 @@ function Build-Plugin($Game) {
     # Keep the Framework csc.rsp (it defines System.Object). Unity 2022 also needs its
     # own netstandard.dll and UnityEngine.dll or MonoBehaviour and Attribute fail.
     $refs = New-Object System.Collections.Generic.List[string]
-    foreach ($rel in @(
-        'Empyrion_Data\Managed\netstandard.dll',
-        'Empyrion_Data\Managed\UnityEngine.dll',
-        'Empyrion_Data\Managed\UnityEngine.CoreModule.dll',
-        'Empyrion_Data\Managed\UnityEngine.PhysicsModule.dll',
-        'Empyrion_Data\Managed\UnityEngine.IMGUIModule.dll',
-        'Empyrion_Data\Managed\UnityEngine.InputLegacyModule.dll',
-        'BepInEx\core\BepInEx.dll',
-        'BepInEx\core\0Harmony.dll'
+    $seen = @{}
+    $managed = Join-Path $Game 'Empyrion_Data\Managed'
+    foreach ($name in @(
+        'netstandard.dll',
+        'UnityEngine.dll',
+        'UnityEngine.CoreModule.dll',
+        'UnityEngine.PhysicsModule.dll',
+        'UnityEngine.IMGUIModule.dll',
+        'UnityEngine.InputLegacyModule.dll'
     )) {
+        $path = Join-Path $managed $name
+        if (-not (Test-Path $path)) { throw "Missing $path" }
+        $full = (Resolve-Path $path).Path
+        $seen[$full.ToLowerInvariant()] = $true
+        $refs.Add($full)
+    }
+    # UnityEngine.dll forwards types into modules. Reference every module so the
+    # next one (TerrainPhysics, Terrain, ...) does not fail the compile.
+    Get-ChildItem -Path $managed -Filter 'UnityEngine*.dll' | ForEach-Object {
+        $key = $_.FullName.ToLowerInvariant()
+        if ($seen.ContainsKey($key)) { return }
+        $seen[$key] = $true
+        $refs.Add($_.FullName)
+    }
+    foreach ($rel in @('BepInEx\core\BepInEx.dll', 'BepInEx\core\0Harmony.dll')) {
         $path = Join-Path $Game $rel
         if (-not (Test-Path $path)) { throw "Missing $path" }
         $refs.Add((Resolve-Path $path).Path)

@@ -458,7 +458,7 @@ namespace Hullwalker
 
         Transform HullRoot(Collider col)
         {
-            if (col is TerrainCollider) return null;
+            if (col.GetType().Name == "TerrainCollider") return null;
             if (player != null && col.transform.IsChildOf(player)) return null;
             var root = col.transform.root;
             if (root == null || (player != null && root == player.root)) return null;
