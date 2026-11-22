@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Download, Eye, RotateCcw } from "lucide-react";
-import { qRot, v, type Quat } from "./carry.ts";
+import { qRot, v, DECK, shipToWorld, type Quat, type V3 } from "./carry.ts";
 import { DeckSim, type CamMode, type LockMode } from "./sim.ts";
 
 type Hud = {
@@ -184,10 +184,181 @@ function buildRock() {
   );
 }
 
+function openRenderer(): THREE.WebGLRenderer | null {
+  const tries: WebGLContextAttributes[] = [
+    { alpha: false, antialias: true, depth: true, failIfMajorPerformanceCaveat: false, powerPreference: "default" },
+    { alpha: false, antialias: false, depth: true, failIfMajorPerformanceCaveat: false, powerPreference: "low-power" },
+  ];
+  for (const attrs of tries) {
+    const canvas = document.createElement("canvas");
+    const gl =
+      (canvas.getContext("webgl2", attrs) as WebGL2RenderingContext | null) ||
+      (canvas.getContext("webgl", attrs) as WebGLRenderingContext | null);
+    if (!gl) continue;
+    try {
+      return new THREE.WebGLRenderer({ canvas, context: gl, antialias: !!attrs.antialias, alpha: false });
+    } catch {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+  }
+  return null;
+}
+
+function runSoftwareView(
+  host: HTMLDivElement,
+  sim: DeckSim,
+  stick: { current: { x: number; y: number; active: boolean } },
+  setHud: (hud: Hud) => void,
+) {
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "width:100%;height:100%;display:block;";
+  host.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const keys = new Set<string>();
+  const applyKeys = () => {
+    if (stick.current.active) {
+      if (stick.current.y > 0.35) keys.add("KeyW");
+      else keys.delete("KeyW");
+      if (stick.current.y < -0.35) keys.add("KeyS");
+      else keys.delete("KeyS");
+      if (stick.current.x < -0.35) keys.add("KeyA");
+      else keys.delete("KeyA");
+      if (stick.current.x > 0.35) keys.add("KeyD");
+      else keys.delete("KeyD");
+    }
+    sim.setKeys([...keys]);
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.repeat) return;
+    if (e.code === "KeyF") {
+      sim.toggleMode();
+      return;
+    }
+    if (e.code === "KeyC") {
+      sim.cam = sim.cam === "chase" ? "deck" : "chase";
+      return;
+    }
+    if (e.code === "KeyR") {
+      sim.reset();
+      return;
+    }
+    keys.add(e.code);
+    if (e.code === "Space") e.preventDefault();
+    applyKeys();
+  };
+  const onKeyUp = (e: KeyboardEvent) => {
+    keys.delete(e.code);
+    applyKeys();
+  };
+  const onBlur = () => {
+    keys.clear();
+    sim.setKeys([]);
+  };
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onBlur);
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(host.clientWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(host.clientHeight * dpr));
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  window.__controlsTest = {
+    getYaw: () => sim.getYaw(),
+    getSpeed: () => sim.getSpeed(),
+    getLocalX: () => sim.getLocalX(),
+    getPlanted: () => sim.planted,
+    setKeys: (codes: string[]) => {
+      keys.clear();
+      for (const c of codes) keys.add(c);
+      sim.setKeys(codes);
+    },
+    freezeShip: (on: boolean) => {
+      sim.qaFreeze = on;
+    },
+  };
+  let raf = 0;
+  let last = performance.now();
+  let hudAcc = 0;
+  const loop = (now: number) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    applyKeys();
+    sim.step(dt);
+    if (ctx) drawFlat(ctx, canvas.width, canvas.height, sim);
+    hudAcc += dt;
+    if (hudAcc > 0.15) {
+      hudAcc = 0;
+      setHud({
+        mode: sim.mode,
+        cam: sim.cam,
+        planted: sim.planted,
+        shipSpeed: sim.shipSpeed,
+        walkSpeed: sim.walkSpeed,
+      });
+    }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  return () => {
+    cancelAnimationFrame(raf);
+    window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("keyup", onKeyUp);
+    window.removeEventListener("blur", onBlur);
+    window.removeEventListener("resize", resize);
+    delete window.__controlsTest;
+    if (canvas.parentNode === host) host.removeChild(canvas);
+  };
+}
+
+function drawFlat(ctx: CanvasRenderingContext2D, w: number, h: number, sim: DeckSim) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#07080c";
+  ctx.fillRect(0, 0, w, h);
+  const scale = Math.min(w, h) / 78;
+  const origin = sim.ship.p;
+  const to = (p: V3) => ({
+    x: w / 2 + (p.x - origin.x) * scale,
+    y: h / 2 + (p.z - origin.z) * scale,
+  });
+  const deck = [
+    v(-DECK.halfX, DECK.y, DECK.halfZ),
+    v(DECK.halfX, DECK.y, DECK.halfZ),
+    v(DECK.halfX, DECK.y, -DECK.halfZ),
+    v(-DECK.halfX, DECK.y, -DECK.halfZ),
+  ].map((p) => to(shipToWorld(sim.ship, p)));
+  ctx.beginPath();
+  ctx.moveTo(deck[0].x, deck[0].y);
+  for (let i = 1; i < deck.length; i++) ctx.lineTo(deck[i].x, deck[i].y);
+  ctx.closePath();
+  ctx.fillStyle = "#3a4452";
+  ctx.fill();
+  ctx.strokeStyle = "#e3a008";
+  ctx.lineWidth = Math.max(2, scale * 0.15);
+  ctx.stroke();
+  const nose = to(shipToWorld(sim.ship, v(0, DECK.y, -DECK.halfZ)));
+  const mid = to(shipToWorld(sim.ship, v(0, DECK.y, 0)));
+  ctx.beginPath();
+  ctx.moveTo(mid.x, mid.y);
+  ctx.lineTo(nose.x, nose.y);
+  ctx.strokeStyle = "#3ddecb";
+  ctx.stroke();
+  const feet = to(sim.feet);
+  ctx.beginPath();
+  ctx.arc(feet.x, feet.y, Math.max(6, scale * 0.7), 0, Math.PI * 2);
+  ctx.fillStyle = sim.planted && sim.mode === "hull" ? "#3ddecb" : "#e23b3b";
+  ctx.fill();
+  const rock = to(sim.asteroid);
+  ctx.fillStyle = "#6b6258";
+  ctx.fillRect(rock.x - 10, rock.y - 10, 20, 20);
+}
+
 export function HullView() {
   const mount = useRef<HTMLDivElement>(null);
   const simRef = useRef<DeckSim | null>(null);
   const stick = useRef({ x: 0, y: 0, active: false });
+  const [software, setSoftware] = useState(false);
   const [hud, setHud] = useState<Hud>({
     mode: "hull",
     cam: "chase",
@@ -203,8 +374,18 @@ export function HullView() {
     sim.reset();
     simRef.current = sim;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    const renderer = openRenderer();
+    if (!renderer) {
+      setSoftware(true);
+      const stop = runSoftwareView(host, sim, stick, setHud);
+      return () => {
+        stop();
+        simRef.current = null;
+      };
+    }
+    setSoftware(false);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.setClearColor(0x07080c, 1);
     host.appendChild(renderer.domElement);
@@ -453,6 +634,11 @@ export function HullView() {
             <p className="mt-1 max-w-xs font-mono text-xs text-muted">
               Boots stay on the hull while the CV moves. F drops the lock.
             </p>
+            {software && (
+              <p className="mt-1 max-w-xs font-mono text-xs text-amber">
+                2D view. This browser could not create a WebGL context.
+              </p>
+            )}
           </div>
           <div className="pointer-events-auto flex flex-col items-end gap-2">
             <span
