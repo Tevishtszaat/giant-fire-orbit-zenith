@@ -46,6 +46,8 @@ Each `LateUpdate` (script order 32000, after the game's own Update):
 
 No Eleon type names are referenced. The plugin does not call Win32, so the same DLL runs under Proton.
 
+Doorstop, which BepInEx uses to inject, only lets Mono search the game directory and `BepInEx`. Empyrion's main-menu mod scan then reflects `EmpyrionScripting` and `EPDMod` before those mods have registered their own folders, and the console fills with `EmpyrionScripting.Interface` / `CsCompiler` missing even though the DLLs are sitting next to the main assembly. Hullwalker subscribes to `AssemblyResolve` first and loads those siblings from `Content/Mods` and `Saves/Games/*/Mods`. Unity, System, and BepInEx names are left alone. The BepInEx log should say `Resolved EmpyrionScripting.Interface.dll` instead of the red wall.
+
 ## Limits
 
 - Your own screen is what this fixes. Other players still see the server's idea of where you are.
