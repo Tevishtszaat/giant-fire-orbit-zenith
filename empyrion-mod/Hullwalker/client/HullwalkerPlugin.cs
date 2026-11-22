@@ -281,7 +281,7 @@ namespace Hullwalker
                 ScriptResolvePatched = true;
                 return;
             }
-            new Harmony("dev.hullwalker.resolve").Patch(target, prefix: new HarmonyMethod(typeof(HullwalkerPlugin), nameof(SupplyScriptAssembly)));
+            new Harmony("dev.hullwalker.resolve").Patch(target, prefix: new HarmonyMethod(typeof(HullwalkerPlugin), "SupplyScriptAssembly"));
             ScriptResolvePatched = true;
             LogEarly().LogInfo("EmpyrionScripting resolve will use the already loaded assembly.");
         }
