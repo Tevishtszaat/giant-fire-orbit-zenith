@@ -13,7 +13,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.2")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.3")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -354,7 +354,7 @@ namespace Hullwalker
                         return null;
                     }
                 }
-                LogEarly().LogWarning("Roslyn skipped " + simple + " (no file).");
+                LogEarly().LogWarning("Roslyn skipped " + simple + " (no AssemblyReference).");
             }
             catch (Exception ex)
             {
@@ -369,33 +369,38 @@ namespace Hullwalker
             if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
             Type wrapper = FindRoslynType("RoslynCSharp.Compiler.AssemblyReference");
             if (wrapper == null) return null;
-            object direct = InvokeStringCtor(wrapper, path);
-            if (direct != null) return direct;
 
             Type fileType = FindRoslynType("RoslynCSharp.Compiler.AssemblyReferenceFromFile");
             if (fileType == null) fileType = FindRoslynTypeEnding(wrapper.Assembly, "FromFile");
-            if (fileType == null)
+            object inner = fileType == null ? null : InvokeStringCtor(fileType, path);
+            if (inner != null)
             {
-                NoteRoslynShape(wrapper, "no FromFile type");
-                return null;
-            }
-            object inner = InvokeStringCtor(fileType, path);
-            if (inner == null)
-            {
-                NoteRoslynShape(wrapper, "FromFile ctor rejected the path");
-                return null;
+                object bare = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(wrapper);
+                FieldInfo[] fields = wrapper.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                bool set = false;
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    if (!fields[i].FieldType.IsInstanceOfType(inner)) continue;
+                    fields[i].SetValue(bare, inner);
+                    set = true;
+                }
+                if (set) return bare;
             }
 
+            // Last resort. A real path takes the file branch and does not read Assembly.Location.
             ConstructorInfo[] ctors = wrapper.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             for (int i = 0; i < ctors.Length; i++)
             {
                 ParameterInfo[] parameters = ctors[i].GetParameters();
-                if (parameters.Length != 1) continue;
-                if (!parameters[0].ParameterType.IsInstanceOfType(inner)) continue;
-                try { return ctors[i].Invoke(new object[] { inner }); }
-                catch { }
+                if (parameters.Length != 2 || parameters[0].ParameterType != typeof(string)) continue;
+                if (!typeof(AppDomain).IsAssignableFrom(parameters[1].ParameterType)) continue;
+                try { return ctors[i].Invoke(new object[] { path, AppDomain.CurrentDomain }); }
+                catch (Exception ex)
+                {
+                    try { LogEarly().LogWarning("Roslyn path ctor: " + (ex.InnerException != null ? ex.InnerException.Message : ex.Message)); }
+                    catch { }
+                }
             }
-            NoteRoslynShape(wrapper, "could not wrap " + fileType.Name);
             return null;
         }
 
@@ -487,7 +492,7 @@ namespace Hullwalker
             PreloadModDlls();
             try { TryPatchRoslyn(); }
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.2 loaded. Stand on a vessel. F8 toggles.");
+            Logger.LogInfo("Hullwalker 1.2.3 loaded. Stand on a vessel. F8 toggles.");
         }
 
         void Update()
