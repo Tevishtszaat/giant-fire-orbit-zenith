@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.0")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.1")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -614,7 +614,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.4.0 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.4.1 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -842,43 +842,16 @@ namespace Hullwalker
 
         static bool TrySampleHull()
         {
-            CharacterController body = player.GetComponent<CharacterController>();
-            float up = body != null ? body.height * 0.5f + 0.4f : 1.6f;
-            Vector3 down = attached && ship != null ? -ship.up : Vector3.down;
-            Vector3 origin = BodyPoint() + (-down) * up;
-            float reach = Mathf.Max(StickDistance.Value, 12f);
-            int n = Physics.RaycastNonAlloc(origin, down, hits, reach, ~0, QueryTriggerInteraction.Collide);
-            float best = float.MaxValue;
-            Transform found = null;
+            Vector3 origin = BodyPoint();
             Vector3 foundPoint = Vector3.zero;
             Vector3 foundNormal = Vector3.up;
-            for (int i = 0; i < n; i++)
-            {
-                RaycastHit hit = hits[i];
-                if (hit.collider == null) continue;
-                if (IsMeshHull(hit.collider)) continue;
-                if (hit.distance >= best) continue;
-                Transform root = HullRoot(hit.collider);
-                if (root == null) continue;
-                best = hit.distance;
-                found = root;
-                foundPoint = hit.point;
-                foundNormal = hit.normal;
-            }
-            if (found == null)
+            Transform found = null;
+            if (!CastDeck(origin, ref found, ref foundPoint, ref foundNormal))
             {
                 if (!loggedMiss)
                 {
                     loggedMiss = true;
-                    string msg = "No hull under avatar. ray hits=" + n;
-                    int shown = 0;
-                    for (int i = 0; i < n && shown < 4; i++)
-                    {
-                        if (hits[i].collider == null) continue;
-                        msg += " [" + hits[i].collider.name + " " + hits[i].collider.GetType().Name + "]";
-                        shown++;
-                    }
-                    LogEarly().LogInfo(msg);
+                    LogEarly().LogInfo("No hull under avatar.");
                 }
                 return false;
             }
@@ -887,22 +860,60 @@ namespace Hullwalker
             {
                 ship = found;
                 Vector3 nrm = foundNormal;
-                if (Vector3.Dot(player.position - foundPoint, nrm) < 0f) nrm = -nrm;
+                if (Vector3.Dot(origin - foundPoint, nrm) < 0f) nrm = -nrm;
                 deckNormalLocal = ship.InverseTransformDirection(nrm);
                 if (deckNormalLocal.sqrMagnitude < 0.01f) deckNormalLocal = Vector3.up;
-                bootHeight = Mathf.Clamp(Vector3.Dot(player.position - foundPoint, nrm), 0.9f, 2.2f);
+                bootHeight = Mathf.Clamp(Vector3.Dot(origin - foundPoint, nrm), 0.9f, 2.2f);
                 deckLocal = ship.InverseTransformPoint(foundPoint);
                 haveDeck = true;
-                localPoint = ship.InverseTransformPoint(player.position);
+                localPoint = ship.InverseTransformPoint(origin);
                 prevShipRot = ship.rotation;
                 prevShipPos = ship.position;
-                lastSet = player.position;
+                lastSet = origin;
                 haveLast = true;
                 attached = true;
                 misses = 0;
                 LogEarly().LogInfo("Boots locked to " + ship.name);
             }
             return true;
+        }
+
+        static bool CastDeck(Vector3 origin, ref Transform found, ref Vector3 foundPoint, ref Vector3 foundNormal)
+        {
+            Camera cam = Camera.main;
+            Transform suit = Suit();
+            Vector3[] dirs = new Vector3[4];
+            int n = 0;
+            if (cam != null) dirs[n++] = -cam.transform.up;
+            if (suit != null) dirs[n++] = -suit.up;
+            dirs[n++] = Vector3.down;
+            if (ship != null) dirs[n++] = -ship.up;
+            float reach = Mathf.Max(StickDistance.Value, 24f);
+            float best = float.MaxValue;
+            bool any = false;
+            for (int d = 0; d < n; d++)
+            {
+                Vector3 down = dirs[d];
+                if (down.sqrMagnitude < 0.01f) continue;
+                down.Normalize();
+                Vector3 from = origin - down * 2f;
+                int hitsN = Physics.RaycastNonAlloc(from, down, hits, reach, ~0, QueryTriggerInteraction.Collide);
+                for (int i = 0; i < hitsN; i++)
+                {
+                    RaycastHit hit = hits[i];
+                    if (hit.collider == null || IsMeshHull(hit.collider)) continue;
+                    if (hit.distance >= best) continue;
+                    Transform root = HullRoot(hit.collider);
+                    if (root == null) continue;
+                    if (attached && ship != null && !SameVessel(root)) continue;
+                    best = hit.distance;
+                    found = root;
+                    foundPoint = hit.point;
+                    foundNormal = hit.normal;
+                    any = true;
+                }
+            }
+            return any;
         }
 
         static bool IsCamera(Transform t)
@@ -1003,35 +1014,17 @@ namespace Hullwalker
             if (ship == null) return;
             Camera cam = Camera.main;
             Vector3 probe = cam != null ? cam.transform.position : body.position;
-            Vector3 up = ship.TransformDirection(deckNormalLocal);
-            if (up.sqrMagnitude < 0.01f) up = ship.up.sqrMagnitude > 0.01f ? ship.up : Vector3.up;
-            up.Normalize();
-            Vector3 origin = probe + up * 8f;
-            int n = Physics.RaycastNonAlloc(origin, -up, hits, 16f, ~0, QueryTriggerInteraction.Ignore);
-            float best = float.MaxValue;
+            Transform found = null;
             Vector3 point = Vector3.zero;
-            bool found = false;
-            for (int i = 0; i < n; i++)
-            {
-                RaycastHit hit = hits[i];
-                if (hit.collider == null || IsMeshHull(hit.collider)) continue;
-                if (Vector3.Dot(hit.normal, up) < 0.35f) continue;
-                Transform root = HullRoot(hit.collider);
-                if (root == null || !SameVessel(root)) continue;
-                if (hit.distance >= best) continue;
-                best = hit.distance;
-                point = hit.point;
-                found = true;
-            }
-            if (!found)
-            {
-                misses++;
-                if (misses >= 90) Detach("left the hull");
-                return;
-            }
-            misses = 0;
+            Vector3 normal = Vector3.up;
+            if (!CastDeck(BodyPoint(), ref found, ref point, ref normal)) return;
+            Vector3 up = normal;
+            if (Vector3.Dot(probe - point, up) < 0f) up = -up;
+            if (up.sqrMagnitude < 0.01f) return;
+            up.Normalize();
             float above = Vector3.Dot(probe - point, up);
             float fix = bootHeight - above;
+            if (fix < -1.2f || fix > 2.5f) return;
             if (Mathf.Abs(fix) < 0.03f) return;
             body.position += up * fix;
         }

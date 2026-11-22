@@ -1,0 +1,266 @@
+[Message:   BepInEx] BepInEx 5.4.23.6 - Empyrion (10/8/2025 10:52:02 PM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.6]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.4.0]
+[Info   :Hullwalker] Mod folders: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Preloaded CsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\CsCompiler.dll
+[Info   :Hullwalker] Preloaded EcfParser -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EcfParser.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApi.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiBroker -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiBroker.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiDefinitions -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiDefinitions.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiModBase -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiModBase.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiTools -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiTools.dll
+[Info   :Hullwalker] Resolved EmpyrionScripting.Interface.dll
+[Info   :Hullwalker] EmpyrionScripting resolve will use the already loaded assembly.
+[Info   :Hullwalker] Preloaded EmpyrionScripting -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.dll
+[Info   :Hullwalker] Preloaded Handlebars -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Handlebars.dll
+[Info   :Hullwalker] Preloaded Humanizer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Humanizer.dll
+[Info   :Hullwalker] Preloaded Microsoft.Bcl.AsyncInterfaces -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Bcl.AsyncInterfaces.dll
+[Info   :Hullwalker] Preloaded Microsoft.Data.Sqlite -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Data.Sqlite.dll
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Preloaded RoslynCsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\RoslynCsCompiler.dll
+[Info   :Hullwalker] Preloaded SQLitePCLRaw.core -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLitePCLRaw.core.dll
+[Info   :Hullwalker] Preloaded YamlDotNet -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\YamlDotNet.dll
+[Info   :Hullwalker] Hullwalker 1.4.0 loaded. Stand on a vessel. F9 toggles.
+[Info   :Hullwalker] Camera hook installed.
+[Message:   BepInEx] Chainloader startup complete
+[Info   :   Console] 22-06:59:55.294 01_59 -LOG- GameLoader.Awake Jobs: 5
+[Info   :   Console] 22-06:59:55.303 01_59 -LOG- *************************************************************************
+[Info   :   Console] 22-06:59:55.303 01_59 -LOG- Empyrion - Galactic Survival
+[Info   :   Console] 22-06:59:55.303 01_59 -LOG- Version: v1.20.1
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Build: 5232
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Platform: Win, 64 Bit
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- OS: Windows 10  (10.0.19045) 64bit
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- DRAM: 32710
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- CPU: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Freq: 3600
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Cores: 8
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Gfx: AMD Radeon RX 580 2048SP
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- VRAM: 8135
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- SL: 5
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Force DX9: False
+[Info   :   Console] 22-06:59:55.304 01_59 -LOG- Instancing: True
+[Info   :   Console] 22-06:59:55.305 01_59 -LOG- TimeZone: -05:00
+[Info   :   Console] 22-06:59:55.305 01_59 -LOG- Culture: en-US
+[Info   :   Console] 22-06:59:55.305 01_59 -LOG- Last build: 0
+[Info   :   Console] 22-06:59:55.305 01_59 -LOG- Build: Release (messageLength)
+[Info   :   Console] 22-06:59:55.307 01_59 -LOG- MainThreadId: 10616
+[Info   :   Console] 22-06:59:55.307 01_59 -LOG- *************************************************************************
+[Info   :   Console] 22-06:59:55.313 01_59 -LOG- AppPath: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+[Info   :   Console] 22-06:59:55.313 01_59 -LOG- Clearing playfields cache folder F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache as build number changed from 0 to 5232
+[Info   :   Console] 22-06:59:55.314 01_59 -LOG-   Deleting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache\NewGame/Playfields
+[Info   :Hullwalker] Camera hook live.
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] HUD bar created, font LegacyRuntime
+[Info   :   Console] 22-06:59:56.073 01_59 -LOG- NwS-Ep: Init
+[Info   :   Console] 22-06:59:56.369 01_59 -LOG- Args: Client/Empyrion.exe -steam -popupwindow -logFile ../Logs/5232/Client_261122-015950-52.log
+[Info   :   Console] 22-06:59:56.406 01_59 -LOG- Screen: Transferred resolution 1280x720
+[Info   :   Console] 22-06:59:56.406 01_59 -LOG- Screen: Set own FS mode Windowed
+[Info   :   Console] 22-06:59:59.410 01_59 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+[Info   :   Console] 22-06:59:59.655 01_59 -LOG- Local Steam player 76561198077703144/'Particlewave'
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+[Info   :   Console] 22-07:00:01.438 02_00 -LOG- SVDO
+[Info   :   Console] 22-07:00:01.568 02_00 -LOG- Loaded Mod 'EmpyrionScripting': "EmpyrionScripting" (Version: 11.4.1) from folder EmpyrionScripting
+[Info   :Hullwalker] Resolved Network.dll
+[Info   :   Console] 22-07:00:01.578 02_00 -LOG- Loaded Mod 'EPDMod': "EPDMod" (Version: 2) from folder EPD
+[Info   :   Console] 22-07:00:01.582 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting Mod started: IModApi Client
+[Info   :   Console] 22-07:00:01.589 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:01.672 02_00 -LOG- {EmpyrionScripting} ConfigurationChanged/Loaded: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json
+[Info   :   Console] 22-07:00:01.678 02_00 -LOG- {EmpyrionScripting} DB ConnectionString:Data Source="F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\..\..\global.db";Mode=ReadOnly;Cache=Shared
+[Info   :   Console] 22-07:00:01.679 02_00 -LOG- {EmpyrionScripting} CheckAddOnAssemblies: #0
+[Info   :   Console] 22-07:00:01.682 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:01.698 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:01.698 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:01.699 02_00 -LOG- {EmpyrionScripting} SaveGameScript: FileSystemWatcher: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Scripts
+[Info   :   Console] 22-07:00:01.705 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-07:00:01.710 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-07:00:01.711 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-07:00:01.711 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 22-07:00:01.711 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\DefaultCsCompilerConfiguration.json'
+[Info   :   Console] 22-07:00:01.713 02_00 -LOG- {EmpyrionScripting} MainAssemblyLoad: Mif ()
+[Info   :   Console] 22-07:00:01.715 02_00 -LOG- {EmpyrionScripting} MainAssemblyLoad: ModApi ()
+[Info   :   Console] 22-07:00:01.717 02_00 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Core ()
+[Info   :   Console] 22-07:00:01.720 02_00 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Numerics ()
+[Info   :   Console] 22-07:00:01.721 02_00 -LOG- {EmpyrionScripting} MainAssemblyLoad: UnityEngine.CoreModule ()
+[Info   :   Console] 22-07:00:01.723 02_00 -LOG- {EmpyrionScripting} MainAssemblyLoad: Newtonsoft.Json ()
+[Info   :   Console] 22-07:00:01.726 02_00 -LOG- {EmpyrionScripting} GAC:False Mono:True
+[Info   :   Console] 22-07:00:01.726 02_00 -LOG- {EmpyrionScripting} StartAllScriptsForPlayfieldServer: InGame:1000ms SaveGame:10000ms 
+[Info   :   Console] 22-07:00:01.728 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting Mod init finish
+[Info   :   Console] 22-07:00:01.728 02_00 -LOG- {EPDMod} EPD MOD initializing...
+[Info   :   Console] 22-07:00:01.729 02_00 -LOG- {EPDMod} EPD Mod IP: 127.0.0.1
+[Info   :   Console] 22-07:00:01.729 02_00 -LOG- {EPDMod} EPD Mod Port: 12350
+[Info   :   Console] 22-07:00:01.736 02_00 -LOG- {EPDMod} Now listening on port 12350
+[Info   :   Console] 22-07:00:01.736 02_00 -LOG- {EPDMod} EPD MOD started.
+[Warning:Hullwalker] Unity.InputSystem is not loaded and not on disk. EmpyrionScripting's LoadFrom would throw.
+[Info   :   Console] 22-07:00:03.505 02_00 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+[Info   :   Console] 22-07:00:05.866 02_00 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+[Info   :   Console] 22-07:00:05.867 02_00 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+[Info   :   Console] 22-07:00:08.508 02_00 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+[Info   :   Console] 22-07:00:08.509 02_00 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+[Info   :   Console] 22-07:00:09.998 02_00 -LOG- NwS-St: Server started
+[Info   :   Console] 22-07:00:09.998 02_00 -LOG- NwS-Ep: Server started
+[Info   :   Console] 22-07:00:10.051 02_00 -LOG- Starting SP/MP game
+[Info   :   Console] 22-07:00:10.052 02_00 -LOG- Spreading: Instantiate (SAS)
+[Info   :   Console] 22-07:00:10.062 02_00 -LOG- Save game version v1.20.1, Build 5232
+[Info   :   Console] 22-07:00:10.071 02_00 -LOG- Playing scenario 'Ascension-Reborn'
+[Info   :   Console] 22-07:00:21.764 02_00 -LOG- Integrated 0 modded icons into atlas. Time=11655ms
+[Info   :   Console] 22-07:00:21.991 02_00 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+[Info   :   Console] 22-07:00:21.991 02_00 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+[Info   :   Console] 22-07:00:24.762 02_00 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+[Info   :   Console] 22-07:00:24.763 02_00 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+[Info   :   Console] 22-07:00:26.174 02_00 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+[Info   :     Trace] SQLite error (1): duplicate column name: pfid in "ALTER TABLE StructuresHistory ADD COLUMN pfid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: tpentityid in "ALTER TABLE TerrainPlaceables ADD COLUMN tpentityid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: travly in "ALTER TABLE PlayerStatistics ADD COLUMN travly REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: travau in "ALTER TABLE PlayerStatistics ADD COLUMN travau REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: fsize in "ALTER TABLE LoginLogoff ADD COLUMN fsize INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: valuestr in "ALTER TABLE DialogueVars ADD COLUMN valuestr TEXT"
+[Info   :     Trace] SQLite error (1): duplicate column name: hitasks in "ALTER TABLE PerformanceData ADD COLUMN hitasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: lotasks in "ALTER TABLE PerformanceData ADD COLUMN lotasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: dbtasks in "ALTER TABLE PerformanceData ADD COLUMN dbtasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue0 in "ALTER TABLE PerformanceData ADD COLUMN queue0 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue1 in "ALTER TABLE PerformanceData ADD COLUMN queue1 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue2 in "ALTER TABLE PerformanceData ADD COLUMN queue2 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue3 in "ALTER TABLE PerformanceData ADD COLUMN queue3 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: type in "ALTER TABLE PerformanceNWPackages ADD COLUMN type INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: maxtranscost in "ALTER TABLE Marketplace ADD COLUMN maxtranscost INTEGER DEFAULT 0"
+[Info   :   Console] 22-07:00:31.597 02_00 -LOG- Task Type=valuesSet ThreadId=16416 ManagedId=27
+[Info   :   Console] 22-07:00:31.727 02_00 -LOG- IdMapping: no name for id ContainerProgenitor01Large found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-07:00:31.727 02_00 -LOG- IdMapping: no name for id LeverProgenitorStand found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-07:00:31.727 02_00 -LOG- IdMapping: no name for id ContainerProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-07:00:31.727 02_00 -LOG- IdMapping: no name for id CommunicatorProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-07:00:32.105 02_00 -LOG- IdMapping: no name for id WeaponMSLaserFactionTalonar found in 'CV_TalonarModScoutPlayer'! Skipping.
+[Info   :   Console] 22-07:00:32.106 02_00 -LOG- IdMapping: no name for id ThrusterJetMSRound1x3x1 found in 'CV_TalonarModScoutPlayer'! Skipping.
+[Info   :   Console] 22-07:00:32.186 02_00 -LOG- IdMapping: no name for id InteriorBlock found in 'OPV_TraderLight'! Skipping.
+[Info   :   Console] 22-07:00:34.161 02_00 -LOG- Init: game=NewGame, mode=colorInitialized, global seed=678169, playfield=Abalon Sector
+[Info   :   Console] 22-07:00:35.934 02_00 -LOG- Loading 8660 BP headers took 1772ms
+[Info   :   Console] 22-07:00:41.359 02_00 -LOG- Loaded sector file F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame/Sectors/Sectors.yaml with 1749 playfields, needed 5341ms
+[Info   :   Console] 22-07:00:42.251 02_00 -LOG- Generating stars=75405 took 876
+[Info   :   Console] 22-07:00:42.258 02_00 -LOG- Caching of BAI Behavior trees: 5 ms  Memory: 0.250 MB
+[Info   :   Console] 22-07:00:42.344 02_00 -LOG- Task Type=messageCollection ThreadId=14520 ManagedId=28
+[Info   :   Console] 22-07:00:42.356 02_00 -LOG- Thread 'SortMemory2' ThreadId=9112 ManagedId=30
+[Info   :   Console] 22-07:00:42.356 02_00 -LOG- Thread 'SortMemory1' ThreadId=1796 ManagedId=29
+[Info   :   Console] 22-07:00:42.356 02_00 -LOG- Thread 'SortMemory3' ThreadId=3532 ManagedId=31
+[Info   :   Console] 22-07:00:42.356 02_00 -LOG- Thread 'SortMemory4' ThreadId=20644 ManagedId=32
+[Info   :   Console] 22-07:00:42.357 02_00 -LOG- Thread 'SortMemory5' ThreadId=11668 ManagedId=33
+[Info   :   Console] 22-07:00:42.357 02_00 -LOG- Thread 'SortMemory6' ThreadId=3276 ManagedId=34
+[Info   :   Console] 22-07:00:42.357 02_00 -LOG- Thread 'SortMemory7' ThreadId=4108 ManagedId=35
+[Info   :   Console] 22-07:00:42.357 02_00 -LOG- Thread 'SortMemory8' ThreadId=18452 ManagedId=36
+[Info   :   Console] 22-07:00:42.358 02_00 -LOG- Thread 'SortMemory9' ThreadId=11604 ManagedId=37
+[Info   :   Console] 22-07:00:42.358 02_00 -LOG- Thread 'SortMemory10' ThreadId=10536 ManagedId=38
+[Info   :   Console] 22-07:00:42.382 02_00 -LOG- Loading playfield 'Abalon Sector'
+[Info   :   Console] 22-07:00:45.671 02_00 -LOG- [PlanetGen] Total planet generation Abalon (TemperateStarter) size 4 took 3277ms !!! Stamp DB is included in loading time !!!
+[Info   :   Console] 22-07:00:46.279 02_00 -LOG- [PlanetGen] Total planet generation Abalon Moon (MoonStarter) size 2 took 407ms 
+[Info   :   Console] 22-07:00:46.648 02_00 -LOG- [PlanetGen] Total planet generation Abalon Moon 1 (Eerie Moon) size 2 took 279ms 
+[Info   :   Console] 22-07:00:47.014 02_00 -LOG- Create '', 1296 took 149ms, spawn took 7ms. Total: 156ms
+[Info   :   Console] 22-07:00:47.020 02_00 -LOG- Creating and spawning 84 structures took 163ms
+[Info   :   Console] 22-07:00:47.034 02_00 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:True
+[Info   :   Console] 22-07:00:47.034 02_00 -LOG- {EmpyrionScripting} InitGameDependedData [ForceInit:True]:
+AppFolder.Content:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content
+AppFolder.Mod:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Mods
+AppFolder.Root:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+AppFolder.SaveGame:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame
+AppFolder.Dedicated:
+AppFolder.Cache:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache
+AppFolder.ActiveScenario: -> CurrentScenario:
+[Info   :   Console] 22-07:00:47.035 02_00 -LOG- {EmpyrionScripting} LocalisationData from 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Extras\Localization.csv'
+[Info   :   Console] 22-07:00:47.201 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario:
+[Info   :   Console] 22-07:00:47.201 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario: -> 
+[Info   :   Console] 22-07:00:47.203 02_00 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping API:[5621]
+[Info   :   Console] 22-07:00:47.207 02_00 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping FileF:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat:[5621]
+[Info   :   Console] 22-07:00:47.208 02_00 -LOG- {EmpyrionScripting} ReadEcfFiles
+[Info   :   Console] 22-07:00:47.209 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: start
+[Info   :   Console] 22-07:00:47.228 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: #515
+[Info   :   Console] 22-07:00:47.228 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: start
+[Info   :   Console] 22-07:00:47.360 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: #2554
+[Info   :   Console] 22-07:00:47.361 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: start
+[Info   :   Console] 22-07:00:47.418 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: #701
+[Info   :   Console] 22-07:00:47.418 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: start
+[Info   :   Console] 22-07:00:47.419 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: #56
+[Info   :   Console] 22-07:00:47.420 02_00 -LOG- {EmpyrionScripting} MergeEcfFiles
+[Info   :   Console] 22-07:00:54.739 02_00 -LOG- {EmpyrionScripting} BuildIdAndNameAccess
+[Info   :   Console] 22-07:00:54.745 02_00 -LOG- {EmpyrionScripting} FlatEcfConfigData
+[Info   :   Console] 22-07:00:54.999 02_00 -LOG- {EmpyrionScripting} CalcBlockRessources
+[Info   :   Console] 22-07:00:55.051 02_00 -LOG- {EmpyrionScripting} GetHarvestBlockData
+[Info   :   Console] 22-07:00:55.071 02_00 -LOG- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: #3770 BlockById: #3211 BlockByName: #3255 ParentBlockNames: #1694 BlockIdMapping:[5621] F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat takes:00:00:07.8606375
+[Info   :   Console] 22-07:00:55.093 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:55.094 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:55.094 02_00 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 22-07:00:55.126 02_00 -LOG- {EmpyrionScripting} StartScripts for Abalon Sector pending
+[Info   :   Console] 22-07:00:55.128 02_00 -LOG- Playfield 'Abalon Sector' with type 'space' and playfield seed 678169 loaded (12746 ms)
+[Info   :   Console] 22-07:00:55.690 02_00 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory) Unity Root Domain:System.Memory for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at (wrapper dynamic-method) EmpyrionScripting.CsCompiler.CsCompiler.DMD<EmpyrionScripting.CsCompiler.CsCompiler::CurrentDomain_AssemblyResolve>(EmpyrionScripting.CsCompiler.CsCompiler,object,System.ResolveEventArgs)
+[Info   :   Console] 22-07:00:55.972 02_00 -LOG- Loading PDA yaml data
+[Info   :   Console] 22-07:00:57.621 02_00 -LOG- {EmpyrionScripting} Application_GameEntered True
+[Info   :   Console] 22-07:00:57.621 02_00 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:False
+[Info   :   Console] 22-07:00:57.622 02_00 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :   Console] 22-07:00:58.119 02_00 -LOG- Task Type=colorInitialized ThreadId=19716 ManagedId=44
+[Info   :   Console] 22-07:01:07.905 02_01 -LOG- Task Type=firstMessage ThreadId=10376 ManagedId=66
+[Info   :Hullwalker] Boots locked to Physics
+[Info   :Hullwalker] HULLWALKER boots  Physics
+[Info   :   Console] 22-07:01:17.660 02_01 -LOG- PDA: Playfield POI 'Transponder' not found (we'll check again after changing pf)
+[Info   :   Console] 22-07:01:25.127 02_01 -LOG- {EmpyrionScripting} StartScripts for Abalon Sector
+[Info   :   Console] 22-07:01:25.130 02_01 -LOG- {EmpyrionScripting} Player:Particlewave PlayerDriving: 1296: 1297:Iron Asteroid 1298:Iron Asteroid 1299:Iron Asteroid 1300:Silicon Asteroid 1301:Silicon Asteroid 1302:Silicon Asteroid 1303:Copper Asteroid 1304:Copper Asteroid 1305:Cobalt Asteroid 1306:Cobalt Asteroid 1307:Promethium Asteroid 1308:Promethium Asteroid 1309:Promethium Asteroid 1310:Magnesium Asteroid 1311:Magnesium Asteroid 1312:Iridium Asteroid 1313:Terbium Asteroid 1314:Ruthenium Asteroid 1315:Ruthenium Asteroid 1316:Rhenium Asteroid 1317:Rhenium Asteroid 1318:Osmium Asteroid 1319:Osmium Asteroid 1320:Palladium Asteroid 1321:Palladium Asteroid 1324:Terbium Asteroid 1325:Terbium Asteroid 1328:Indium Asteroid 1329:Rhodium Asteroid 1330:Rhodium Asteroid 1331:Iridium Asteroid 1332:Palladium Asteroid 1333:Palladium Asteroid 1334:Ruthenium Asteroid 1335:Prospected Osmium Asteroid 1336:Prospected Osmium Asteroid 1337:Tesch Terbium Miningsite 1338:Tesch Terbium Miningsite 1339:Tesch Rhenium Miningsite 1340:Tesch Rhenium Miningsite 1341:Tesch Indium Miningsite 1342:Tesch Rhodium Miningsite 1344:Tesch Iridium Miningsite 1345:Tesch Palladium Miningsite 1346:Tesch Ruthenium Miningsite 1347:Tesch Ruthenium Miningsite 1348:Origin Drone Base 1349:Origin Drone Base 1351:Origin Drone Base 1352:Origin Drone Base 1353:Tesch Asteroid eater 1355:Alien Transport 1356:Golan I 1357:Tesch Deconstructor 1358:Kenex Station 62 1359:Boondocks 1361:Hidden Station 1362:Communications Relay 653 1365:Damaged Satellite 1367:Alloy Synthesis Factory 1368:Shipyard 1369:Red Rogue 1370:Harkon Sunseeker Fuel 1371:Lashan-Class Freighter 1280:Andromeda Carrier 1322:Osmium Asteroid 1323:Osmium Asteroid 1326:Rhenium Asteroid 1327:Rhenium Asteroid 1343:Tesch Iridium Miningsite 1350:Origin Drone Base 1354:Temple Of Doom 1360:Tesch Reprograming Center 1363:Communications Relay 588 1364:Communications Relay 451 1366:Mining Facility 1372:Kellend-Class Corvette 1373:Kellend-Class Corvette 1374:Hoyzen Class Frigate 1375:Skenya-Class Destroyer 1376:Skenya-Class Destroyer 1377:Hoyzen Class Frigate 1378:Hoyzen Class Frigate 1269:Particlewave
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Boots locked to Physics
+[Info   :Hullwalker] HULLWALKER boots  Physics
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] HULLWALKER off (F9)
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :   Console] 22-07:02:01.733 02_02 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Boots locked to blocksCollider
+[Info   :Hullwalker] HULLWALKER boots  blocksCollider
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] HULLWALKER off (F9)
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :   Console] 22-07:02:57.334 02_02 -LOG- Disconnect clicked by user
+[Info   :   Console] 22-07:02:57.385 02_02 -LOG- NwS-St: Server stopped
+[Info   :   Console] 22-07:02:57.386 02_02 -LOG- NwS-Ep: Server stopped
+[Info   :   Console] 22-07:02:57.584 02_02 -LOG- {EmpyrionScripting} Application_GameEntered False
+[Info   :   Console] 22-07:02:57.584 02_02 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+[Info   :   Console] 22-07:02:57.602 02_02 -LOG- Saving playfield 'Abalon Sector'
+[Info   :   Console] 22-07:02:57.637 02_02 -LOG- Saving done (34 ms)
+[Info   :   Console] 22-07:02:57.647 02_02 -LOG- Cleanup playfield (loaded with 'Abalon Sector')
+[Info   :   Console] 22-07:02:57.681 02_02 -LOG- Unloading playfield 'Abalon Sector'
+[Info   :   Console] 22-07:02:57.682 02_02 -LOG- {EmpyrionScripting} PauseScripts for Abalon Sector scripts running
+[Info   :   Console] 22-07:02:57.820 02_02 -LOG- Unloading playfield done (138ms)
+[Info   :   Console] 22-07:02:57.854 02_02 -LOG- Cleanup done (207 ms)
+[Info   :   Console] 22-07:02:58.402 02_02 -LOG- Spreading: Dispose
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+[Info   :   Console] 22-07:03:03.312 02_03 -LOG- {EmpyrionScripting} Mod exited:Game_Exit
+[Info   :   Console] 22-07:03:03.313 02_03 -LOG- {EmpyrionScripting} Mod exited:Game_Exit finished
+[Info   :   Console] 22-07:03:03.314 02_03 -LOG- {EmpyrionScripting} Mod exited:Shutdown
+[Info   :   Console] 22-07:03:03.314 02_03 -LOG- {EmpyrionScripting} Mod exited:Shutdown finished
+[Info   :   Console] 22-07:03:03.314 02_03 -LOG- {EPDMod} EPD Mod is shutting down
+[Info   :   Console] 22-07:03:03.534 02_03 -LOG- OnApplicationQuit
