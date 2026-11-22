@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.9")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.0")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -607,7 +607,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.9 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.0 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
         }
 
         void Update()
@@ -707,7 +707,7 @@ namespace Hullwalker
         {
             Camera cam = Camera.main;
             CharacterController best = null;
-            float bestD = 8f;
+            float bestD = 40f;
             if (cam != null)
             {
                 CharacterController parent = cam.GetComponentInParent<CharacterController>();
@@ -751,7 +751,7 @@ namespace Hullwalker
             float up = body != null ? body.height * 0.5f + 0.4f : 1.6f;
             Vector3 down = attached && ship != null ? -ship.up : Vector3.down;
             Vector3 origin = player.position + (-down) * up;
-            float reach = Mathf.Max(StickDistance.Value, 5f);
+            float reach = Mathf.Max(StickDistance.Value, 12f);
             int n = Physics.RaycastNonAlloc(origin, down, hits, reach, ~0, QueryTriggerInteraction.Collide);
             float best = float.MaxValue;
             Transform found = null;
@@ -871,8 +871,9 @@ namespace Hullwalker
             barRect.pivot = new Vector2(0.5f, 1f);
             barRect.anchoredPosition = new Vector2(0f, -36f);
             barRect.sizeDelta = new Vector2(640f, 32f);
-            var image = bar.AddComponent<Image>();
-            image.color = new Color(0f, 0f, 0f, 0.78f);
+            var image = bar.AddComponent<RawImage>();
+            image.texture = Texture2D.whiteTexture;
+            image.color = new Color(0f, 0f, 0f, 0.85f);
             image.raycastTarget = false;
 
             var textGo = new GameObject("Label");
@@ -883,11 +884,38 @@ namespace Hullwalker
             textRect.offsetMin = new Vector2(8f, 0f);
             textRect.offsetMax = new Vector2(-8f, 0f);
             hudText = textGo.AddComponent<Text>();
-            hudText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            hudText.fontSize = 16;
+            hudText.font = HudFont();
+            hudText.fontSize = 18;
             hudText.alignment = TextAnchor.MiddleCenter;
+            hudText.color = new Color(1f, 0.78f, 0.25f);
             hudText.raycastTarget = false;
-            Logger.LogInfo("HUD bar created");
+            Logger.LogInfo(hudText.font == null ? "HUD bar created, no font" : "HUD bar created, font " + hudText.font.name);
+        }
+
+        static Font HudFont()
+        {
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font == null) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            if (font != null) return font;
+            Text[] texts = FindObjectsOfType<Text>();
+            for (int i = 0; i < texts.Length; i++)
+            {
+                if (texts[i] != null && texts[i].font != null) return texts[i].font;
+            }
+            return null;
+        }
+
+        void OnGUI()
+        {
+            if (ShowLabel == null || !ShowLabel.Value || string.IsNullOrEmpty(status)) return;
+            if (GUI.skin == null) return;
+            var style = new GUIStyle(GUI.skin.box);
+            style.fontSize = 18;
+            style.alignment = TextAnchor.MiddleCenter;
+            style.normal.textColor = attached ? new Color(0.45f, 1f, 0.95f) : new Color(1f, 0.85f, 0.2f);
+            float w = 640f;
+            float x = (Screen.width - w) * 0.5f;
+            GUI.Box(new Rect(x, 28f, w, 28f), status, style);
         }
     }
 }
