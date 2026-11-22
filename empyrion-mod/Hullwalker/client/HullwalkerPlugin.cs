@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.6")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.7")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -609,7 +609,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.6 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.7 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -715,7 +715,7 @@ namespace Hullwalker
                 }
                 else
                 {
-                    Warp(ship.TransformPoint(localPoint) + (shipDelta * own), shipDelta * player.rotation);
+                    Warp(ship.TransformPoint(localPoint) + (shipDelta * own), shipDelta);
                 }
             }
 
@@ -952,29 +952,28 @@ namespace Hullwalker
             return rigid != null ? rigid : col.transform;
         }
 
-        static void Warp(Vector3 position, Quaternion rotation)
+        static void Warp(Vector3 position, Quaternion shipDelta)
         {
             Camera cam = Camera.main;
             if (cam == null) return;
             Transform view = cam.transform;
             Vector3 delta = position - view.position;
             if (delta.sqrMagnitude > 6.25f) return;
-            Quaternion turn = rotation * Quaternion.Inverse(view.rotation);
+            bool turning = Quaternion.Angle(shipDelta, Quaternion.identity) > 0.02f;
             Transform suit = Suit();
-            if (suit != null && suit.GetComponentInChildren<CharacterController>() != null)
+            bool blocked = suit != null && suit.GetComponentInChildren<CharacterController>() != null;
+            if (suit != null && view.IsChildOf(suit) && !blocked)
             {
-                if (!view.IsChildOf(suit)) view.SetPositionAndRotation(position, rotation);
+                if (turning) suit.SetPositionAndRotation(suit.position + delta, shipDelta * suit.rotation);
+                else suit.position += delta;
                 return;
             }
-            if (suit != null && view.IsChildOf(suit))
-            {
-                suit.SetPositionAndRotation(suit.position + delta, turn * suit.rotation);
-                return;
-            }
-            view.SetPositionAndRotation(position, rotation);
-            if (suit == null || suit == view) return;
+            if (turning) view.SetPositionAndRotation(position, shipDelta * view.rotation);
+            else view.position = position;
+            if (blocked || suit == null || suit == view) return;
             if (Vector3.Distance(suit.position, view.position) > 6f) return;
-            suit.SetPositionAndRotation(suit.position + delta, turn * suit.rotation);
+            if (turning) suit.SetPositionAndRotation(suit.position + delta, shipDelta * suit.rotation);
+            else suit.position += delta;
         }
 
         static void Detach(string why)
