@@ -160,7 +160,7 @@ try {
     Build-Plugin $game
     Disable-Eac
     Say ''
-    Say 'Done. Launch Empyrion from Steam, stand on a ship, F8 toggles the lock.'
+    Say 'Done. Launch Empyrion from Steam, stand on a ship, F9 toggles the lock. F8 is the game FPS counter.'
     Say 'This is a client plugin. A dedicated server does not get a copy.'
     Say 'Windows loads winhttp.dll by itself. No Steam launch option is required.'
 } catch {

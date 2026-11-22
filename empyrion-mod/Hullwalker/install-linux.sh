@@ -149,7 +149,7 @@ if [ -f "$userreg" ] && command -v python3 >/dev/null 2>&1; then
 fi
 say "$eac_note"
 say
-say "Done. Launch Empyrion from Steam, stand on a ship, F8 toggles the lock."
+say "Done. Launch Empyrion from Steam, stand on a ship, F9 toggles the lock. F8 is the game FPS counter."
 say "This is a client plugin. A dedicated server does not get a copy."
 if [ -t 0 ]; then
   printf 'Press Enter to close... '

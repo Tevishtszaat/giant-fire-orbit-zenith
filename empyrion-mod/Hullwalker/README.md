@@ -31,7 +31,7 @@ Windows does not need a launch option. `winhttp.dll` loads on its own.
 
 If the game is not in a normal Steam library, the installer asks you to paste the folder that contains `Empyrion.exe`. `EMPYRION_DIR` overrides the search.
 
-Launch the game, stand on a CV, SV, HV, or base, and walk. `F8` toggles the lock. A corner label reads `HULLWALKER`. Config is `BepInEx/config/dev.hullwalker.cfg` after the first run.
+Launch the game, stand on a CV, SV, HV, or base, and walk. `F9` toggles the lock. `F8` is Empyrion's FPS counter. A bar above the hotbar reads `HULLWALKER`. Config is `BepInEx/config/dev.hullwalker.cfg` after the first run. The key is `ToggleKey` in that file.
 
 ## What it actually does
 

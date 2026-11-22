@@ -13,7 +13,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.4")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.5")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -21,6 +21,7 @@ namespace Hullwalker
 
         static ConfigEntry<bool> Enabled;
         static ConfigEntry<bool> ShowLabel;
+        static ConfigEntry<KeyboardShortcut> ToggleKey;
         static ConfigEntry<float> StickDistance;
         static ConfigEntry<int> MissFrames;
 
@@ -484,20 +485,21 @@ namespace Hullwalker
 
         void Awake()
         {
-            Enabled = Config.Bind("General", "Enabled", true, "Master switch. F8 toggles this at runtime.");
-            ShowLabel = Config.Bind("General", "ShowLabel", true, "Corner readout.");
+            Enabled = Config.Bind("General", "Enabled", true, "Master switch. The toggle key flips this at runtime.");
+            ShowLabel = Config.Bind("General", "ShowLabel", true, "Bar above the hotbar.");
+            ToggleKey = Config.Bind("General", "ToggleKey", new KeyboardShortcut(KeyCode.F9), "Hull lock. F8 is Empyrion's FPS counter.");
             StickDistance = Config.Bind("General", "StickDistance", 2.0f, "How far under the pivot still counts as standing on the hull.");
             MissFrames = Config.Bind("General", "MissFrames", 8, "Ray misses before detach.");
             AppDomain.CurrentDomain.AssemblyLoad += OnAssemblyLoad;
             PreloadModDlls();
             try { TryPatchRoslyn(); }
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.4 loaded. Stand on a vessel. F8 toggles.");
+            Logger.LogInfo("Hullwalker 1.2.5 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
         }
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.F8))
+            if (ToggleKey.Value.IsDown())
             {
                 Enabled.Value = !Enabled.Value;
                 if (!Enabled.Value) Detach("toggled off");
@@ -508,7 +510,7 @@ namespace Hullwalker
         {
             if (!Enabled.Value)
             {
-                status = "HULLWALKER off (F8)";
+                status = "HULLWALKER off (" + ToggleKey.Value + ")";
                 return;
             }
 
