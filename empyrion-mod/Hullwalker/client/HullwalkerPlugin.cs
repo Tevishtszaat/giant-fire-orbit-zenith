@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.6")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.7")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -503,7 +503,7 @@ namespace Hullwalker
             PreloadModDlls();
             try { TryPatchRoslyn(); }
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.6 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.2.7 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
         }
 
         void Update()
@@ -621,8 +621,15 @@ namespace Hullwalker
             }
             if (best == null)
             {
-                if (player != null) return true;
-                return false;
+                if (cam == null) return player != null;
+                if (player != cam.transform)
+                {
+                    player = cam.transform;
+                    loggedMiss = false;
+                    Detach("camera avatar");
+                    Logger.LogInfo("No CharacterController. Using the camera.");
+                }
+                return true;
             }
             if (player != best.transform)
             {
@@ -688,10 +695,19 @@ namespace Hullwalker
         Transform HullRoot(Collider col)
         {
             if (col.GetType().Name == "TerrainCollider") return null;
-            if (player != null && col.transform.IsChildOf(player)) return null;
-            var root = col.transform.root;
-            if (root == null || (player != null && root == player.root)) return null;
-            return root;
+            if (player != null && (col.transform == player || col.transform.IsChildOf(player))) return null;
+            // transform.root is the playfield. It does not move with the ship, so locking
+            // to it looks like a no-op. The deck block, or the rigidbody above it, does.
+            Transform t = col.transform;
+            Transform rigid = null;
+            while (t != null && t != t.root)
+            {
+                if (player != null && t == player) return null;
+                Rigidbody body = t.GetComponent<Rigidbody>();
+                if (body != null) rigid = t;
+                t = t.parent;
+            }
+            return rigid != null ? rigid : col.transform;
         }
 
         void Warp(Vector3 position, Quaternion rotation)
@@ -746,11 +762,11 @@ namespace Hullwalker
             var bar = new GameObject("Bar");
             bar.transform.SetParent(canvasGo.transform, false);
             var barRect = bar.AddComponent<RectTransform>();
-            barRect.anchorMin = new Vector2(0f, 0f);
-            barRect.anchorMax = new Vector2(0f, 0f);
-            barRect.pivot = new Vector2(0f, 0f);
-            barRect.anchoredPosition = new Vector2(12f, 120f);
-            barRect.sizeDelta = new Vector2(540f, 28f);
+            barRect.anchorMin = new Vector2(0.5f, 1f);
+            barRect.anchorMax = new Vector2(0.5f, 1f);
+            barRect.pivot = new Vector2(0.5f, 1f);
+            barRect.anchoredPosition = new Vector2(0f, -36f);
+            barRect.sizeDelta = new Vector2(640f, 32f);
             var image = bar.AddComponent<Image>();
             image.color = new Color(0f, 0f, 0f, 0.78f);
             image.raycastTarget = false;
@@ -765,7 +781,7 @@ namespace Hullwalker
             hudText = textGo.AddComponent<Text>();
             hudText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
             hudText.fontSize = 16;
-            hudText.alignment = TextAnchor.MiddleLeft;
+            hudText.alignment = TextAnchor.MiddleCenter;
             hudText.raycastTarget = false;
             Logger.LogInfo("HUD bar created");
         }
