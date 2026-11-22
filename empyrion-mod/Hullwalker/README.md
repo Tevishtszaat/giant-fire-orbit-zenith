@@ -24,10 +24,10 @@ It also turns the client EAC flag off, because EAC blocks the injector. On Windo
 On Linux it writes this Steam launch option, unless Steam is currently open (quit Steam and run the installer again if so):
 
 ```
-WINEDLLOVERRIDES="winhttp.dll=n,b" %command%
+WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
 
-Windows does not need a launch option. `winhttp.dll` loads on its own.
+The name is `winhttp`, with no `.dll`. Wine ignores `winhttp.dll=n,b`, Proton never loads the injector, and `BepInEx/LogOutput.log` is never created. Windows does not need a launch option. `winhttp.dll` loads on its own.
 
 If the game is not in a normal Steam library, the installer asks you to paste the folder that contains `Empyrion.exe`. `EMPYRION_DIR` overrides the search.
 

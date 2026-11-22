@@ -106,9 +106,9 @@ if [ -f "$cfg" ] && grep -q 'HideManagerGameObject *= *false' "$cfg"; then
   say "BepInEx     manager hidden so Empyrion cannot delete it"
 fi
 
-launch_note='Launch option  add this in Steam → Properties → General → Launch Options: WINEDLLOVERRIDES="winhttp.dll=n,b" %command%'
+launch_note='Launch option  add this in Steam → Properties → General → Launch Options: WINEDLLOVERRIDES="winhttp=n,b" %command%'
 if ! command -v python3 >/dev/null 2>&1; then
-  launch_note='Launch option  python3 is missing, so Steam was not edited. Add WINEDLLOVERRIDES="winhttp.dll=n,b" %command%'
+  launch_note='Launch option  python3 is missing, so Steam was not edited. Add WINEDLLOVERRIDES="winhttp=n,b" %command%'
 elif steam_running; then
   launch_note="Launch option  Steam is open, so its config was left alone. Quit Steam and run ./install-linux.sh again."
 else
@@ -133,12 +133,12 @@ else
       printf '%s\n' "$status" >> /tmp/hullwalker-launch.txt
     done < /tmp/hullwalker-cfgs.txt
     if grep -q '^updated$' /tmp/hullwalker-launch.txt || grep -q '^unchanged$' /tmp/hullwalker-launch.txt; then
-      launch_note='Launch option  WINEDLLOVERRIDES="winhttp.dll=n,b" %command%'
+      launch_note='Launch option  WINEDLLOVERRIDES="winhttp=n,b" %command%'
     elif grep -q '^missing-app$' /tmp/hullwalker-launch.txt; then
       launch_note="Launch option  Steam has no Empyrion entry yet. Start the game once, quit, then run ./install-linux.sh again."
     fi
   else
-    launch_note="Launch option  no Steam userdata found. Add WINEDLLOVERRIDES=\"winhttp.dll=n,b\" %command% in Properties → General."
+    launch_note="Launch option  no Steam userdata found. Add WINEDLLOVERRIDES=\"winhttp=n,b\" %command% in Properties → General."
   fi
 fi
 say "$launch_note"
@@ -156,6 +156,10 @@ fi
 say "$eac_note"
 say
 say "Done. Launch Empyrion from Steam, stand on a ship, F9 toggles the lock. F8 is the game FPS counter."
+say "Log         $GAME/BepInEx/LogOutput.log"
+say "No log means Proton did not load winhttp.dll. Quit Steam fully, run this installer again,"
+say "and set the launch option to exactly: WINEDLLOVERRIDES=\"winhttp=n,b\" %command%"
+say "Do not use winhttp.dll in that option. Wine ignores it."
 say "This is a client plugin. A dedicated server does not get a copy."
 if [ -t 0 ]; then
   printf 'Press Enter to close... '

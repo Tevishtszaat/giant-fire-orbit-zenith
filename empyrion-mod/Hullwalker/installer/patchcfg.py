@@ -11,7 +11,7 @@ Exits 1 on a file we refuse to touch.
 import sys
 
 APP = "383120"
-OVERRIDE = 'WINEDLLOVERRIDES="winhttp.dll=n,b"'
+OVERRIDE = 'WINEDLLOVERRIDES="winhttp=n,b"'
 EAC_VALUE = '"UseEAC_h2934528033"=dword:00000000'
 EAC_HEADER = "[Software\\\\Eleon Game Studios\\\\Empyrion - Galactic Survival]"
 
@@ -48,9 +48,12 @@ def escape_vdf(value):
 
 
 def merge_launch(existing):
-    if "winhttp" in existing.lower():
+    # Wine's override key is the module name, not the file name.
+    # "winhttp.dll=n,b" does not load Doorstop, so BepInEx never writes a log.
+    existing = (existing or "").replace("winhttp.dll", "winhttp").strip()
+    low = existing.lower()
+    if "winhttp=n,b" in low or "winhttp=n" in low:
         return existing
-    existing = existing.strip()
     if not existing:
         return OVERRIDE + " %command%"
     if "%command%" in existing:
