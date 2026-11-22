@@ -13,7 +13,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.0")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.1")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -246,15 +246,57 @@ namespace Hullwalker
                 return;
             }
             Harmony harmony = new Harmony("dev.hullwalker.roslyn");
-            harmony.Patch(target, prefix: new HarmonyMethod(typeof(HullwalkerPlugin), "GuardRoslynReference"));
+            harmony.Patch(target,
+                prefix: new HarmonyMethod(typeof(HullwalkerPlugin), "GuardRoslynReference"),
+                finalizer: new HarmonyMethod(typeof(HullwalkerPlugin), "FinalizeRoslynReference"));
+            PatchEmptyLocationCtors(referenceType.Assembly, harmony);
             RoslynPatched = true;
             LogEarly().LogInfo("Guarding Roslyn against assemblies with an empty Location.");
         }
 
-        // Eleon.ModBridge.ScriptBridge.CreateDomain feeds every loaded assembly to Roslyn.
-        // A dynamic assembly, or one loaded from the resolve callback, has no Location and
-        // that ctor throws. The throw aborts the domain, then ActivatorService.Update
-        // nullrefs every frame.
+        static void PatchEmptyLocationCtors(Assembly roslyn, Harmony harmony)
+        {
+            Type[] types;
+            try { types = roslyn.GetTypes(); }
+            catch (ReflectionTypeLoadException ex) { types = ex.Types; }
+            if (types == null) return;
+            HarmonyMethod prefix = new HarmonyMethod(typeof(HullwalkerPlugin), "SkipEmptyLocationCtor");
+            for (int t = 0; t < types.Length; t++)
+            {
+                Type type = types[t];
+                if (type == null || type.Name.IndexOf("AssemblyReference", StringComparison.Ordinal) < 0) continue;
+                ConstructorInfo[] ctors = type.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                for (int c = 0; c < ctors.Length; c++)
+                {
+                    ParameterInfo[] parameters = ctors[c].GetParameters();
+                    if (parameters.Length != 1 || parameters[0].ParameterType != typeof(Assembly)) continue;
+                    harmony.Patch(ctors[c], prefix: prefix);
+                }
+            }
+        }
+
+        // The stock ctor throws when Assembly.Location is empty, which aborts
+        // Eleon.ModBridge.ScriptBridge.CreateDomain. Fill a real path and skip it.
+        static bool SkipEmptyLocationCtor(object __instance, object[] __args)
+        {
+            Assembly assembly = __args != null && __args.Length > 0 ? __args[0] as Assembly : null;
+            string location = null;
+            try { if (assembly != null) location = assembly.Location; }
+            catch { location = null; }
+            if (!string.IsNullOrEmpty(location)) return true;
+            string path = typeof(object).Assembly.Location;
+            if (__instance == null || string.IsNullOrEmpty(path)) return true;
+            FieldInfo[] fields = __instance.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                if (fields[i].FieldType == typeof(string))
+                    fields[i].SetValue(__instance, path);
+                else if (fields[i].FieldType == typeof(Assembly))
+                    fields[i].SetValue(__instance, typeof(object).Assembly);
+            }
+            return false;
+        }
+
         static bool GuardRoslynReference(object[] __args, ref object __result)
         {
             if (InRoslynGuard) return true;
@@ -272,7 +314,7 @@ namespace Hullwalker
                     int comma = simple.IndexOf(',');
                     if (comma > 0) simple = simple.Substring(0, comma).Trim();
                 }
-                Assembly found = null;
+                string path = null;
                 if (!string.IsNullOrEmpty(simple))
                 {
                     Assembly[] loaded = domain.GetAssemblies();
@@ -280,24 +322,22 @@ namespace Hullwalker
                     {
                         if (loaded[i].IsDynamic) continue;
                         if (!string.Equals(loaded[i].GetName().Name, simple, StringComparison.OrdinalIgnoreCase)) continue;
-                        found = loaded[i];
-                        break;
+                        string location = null;
+                        try { location = loaded[i].Location; }
+                        catch { location = null; }
+                        if (!string.IsNullOrEmpty(location)) { path = location; break; }
                     }
                 }
-                if (found != null && !string.IsNullOrEmpty(found.Location)) return true;
-
-                EnsureIndex();
-                string path = null;
-                if (!string.IsNullOrEmpty(simple) && ModDlls != null)
-                    ModDlls.TryGetValue(simple, out path);
                 if (string.IsNullOrEmpty(path))
+                {
+                    EnsureIndex();
+                    if (!string.IsNullOrEmpty(simple) && ModDlls != null)
+                        ModDlls.TryGetValue(simple, out path);
+                }
+                if (string.IsNullOrEmpty(path) || !File.Exists(path))
                     path = typeof(object).Assembly.Location;
-                if (string.IsNullOrEmpty(path)) return true;
-
                 __result = NewFileReference(path);
                 if (__result == null) return true;
-                if (found == null || string.IsNullOrEmpty(found.Location))
-                    LogEarly().LogInfo("Roslyn file reference for " + simple);
                 return false;
             }
             catch (Exception ex)
@@ -310,6 +350,24 @@ namespace Hullwalker
             {
                 InRoslynGuard = false;
             }
+        }
+
+        // If the original method still throws, hand back a file reference and continue.
+        static Exception FinalizeRoslynReference(Exception __exception, ref object __result)
+        {
+            if (__exception == null) return null;
+            try
+            {
+                object made = NewFileReference(typeof(object).Assembly.Location);
+                if (made != null) __result = made;
+                LogEarly().LogWarning("Roslyn reference had no file. Substituted mscorlib.");
+            }
+            catch (Exception ex)
+            {
+                try { LogEarly().LogWarning("Roslyn finalizer: " + ex.Message); }
+                catch { }
+            }
+            return null;
         }
 
         static object NewFileReference(string path)
@@ -338,7 +396,7 @@ namespace Hullwalker
             AppDomain.CurrentDomain.AssemblyLoad += OnAssemblyLoad;
             PreloadModDlls();
             TryPatchRoslyn();
-            Logger.LogInfo("Hullwalker 1.2.0 loaded. Stand on a vessel. F8 toggles.");
+            Logger.LogInfo("Hullwalker 1.2.1 loaded. Stand on a vessel. F8 toggles.");
         }
 
         void Update()
