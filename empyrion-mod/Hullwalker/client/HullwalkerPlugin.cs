@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.7")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.8")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -609,7 +609,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.7 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.8 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -703,15 +703,9 @@ namespace Hullwalker
             {
                 Quaternion shipDelta = ship.rotation * Quaternion.Inverse(prevShipRot);
                 Vector3 own = haveLast ? player.position - lastSet : Vector3.zero;
-                Transform under = HullUnder(BodyPoint());
-                Transform suitNow = Suit();
-                bool suitJumped = suitNow != null && haveSuitPos && (suitNow.position - lastSuitPos).sqrMagnitude > 6.25f;
-                bool newFloor = under != null && under != ship;
-                if (own.sqrMagnitude > 6.25f || newFloor || suitJumped)
+                if (own.sqrMagnitude > 64f)
                 {
-                    Detach(newFloor ? "floor changed" : "elevator");
-                    RestoreCamera();
-                    haveSuitPos = false;
+                    Detach("teleport");
                 }
                 else
                 {
@@ -888,7 +882,7 @@ namespace Hullwalker
                 return false;
             }
             loggedMiss = false;
-            if (!attached || ship != found)
+            if (!attached)
             {
                 ship = found;
                 localPoint = ship.InverseTransformPoint(player.position);
@@ -936,11 +930,17 @@ namespace Hullwalker
 
         static Transform HullRoot(Collider col)
         {
-            if (col.GetType().Name == "TerrainCollider") return null;
-            if (player != null && (col.transform == player || col.transform.IsChildOf(player))) return null;
-            // transform.root is the playfield. It does not move with the ship, so locking
-            // to it looks like a no-op. The deck block, or the rigidbody above it, does.
+            string typeName = col.GetType().Name;
+            if (typeName.IndexOf("Terrain", StringComparison.OrdinalIgnoreCase) >= 0) return null;
             Transform t = col.transform;
+            while (t != null)
+            {
+                if (t.name.IndexOf("terrain", StringComparison.OrdinalIgnoreCase) >= 0) return null;
+                if (t == t.root) break;
+                t = t.parent;
+            }
+            if (player != null && (col.transform == player || col.transform.IsChildOf(player))) return null;
+            t = col.transform;
             Transform rigid = null;
             while (t != null && t != t.root)
             {
@@ -952,28 +952,30 @@ namespace Hullwalker
             return rigid != null ? rigid : col.transform;
         }
 
+        static bool IsShipPiece(Transform t)
+        {
+            if (t == null || ship == null) return false;
+            if (t == ship) return true;
+            if (ship.IsChildOf(t) || t.IsChildOf(ship)) return true;
+            return false;
+        }
+
         static void Warp(Vector3 position, Quaternion shipDelta)
         {
             Camera cam = Camera.main;
             if (cam == null) return;
             Transform view = cam.transform;
             Vector3 delta = position - view.position;
-            if (delta.sqrMagnitude > 6.25f) return;
+            if (delta.sqrMagnitude > 64f) return;
             bool turning = Quaternion.Angle(shipDelta, Quaternion.identity) > 0.02f;
-            Transform suit = Suit();
-            bool blocked = suit != null && suit.GetComponentInChildren<CharacterController>() != null;
-            if (suit != null && view.IsChildOf(suit) && !blocked)
-            {
-                if (turning) suit.SetPositionAndRotation(suit.position + delta, shipDelta * suit.rotation);
-                else suit.position += delta;
-                return;
-            }
             if (turning) view.SetPositionAndRotation(position, shipDelta * view.rotation);
             else view.position = position;
-            if (blocked || suit == null || suit == view) return;
-            if (Vector3.Distance(suit.position, view.position) > 6f) return;
-            if (turning) suit.SetPositionAndRotation(suit.position + delta, shipDelta * suit.rotation);
-            else suit.position += delta;
+            Transform suit = Suit();
+            if (suit == null || suit == view || IsShipPiece(suit)) return;
+            if (view.IsChildOf(suit)) return;
+            if (Vector3.Distance(suit.position, view.position) > 4f) return;
+            suit.position += delta;
+            if (turning) suit.rotation = shipDelta * suit.rotation;
         }
 
         static void Detach(string why)
