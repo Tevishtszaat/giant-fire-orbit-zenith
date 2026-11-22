@@ -6,6 +6,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Hullwalker
 {
@@ -13,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.5")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.6")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -40,6 +41,9 @@ namespace Hullwalker
         bool haveLast;
         int misses;
         string status = "HULLWALKER idle";
+        string loggedStatus;
+        bool loggedMiss;
+        Text hudText;
         readonly RaycastHit[] hits = new RaycastHit[16];
 
         // Doorstop only searches the game and BepInEx directories. Empyrion's main-menu
@@ -490,33 +494,60 @@ namespace Hullwalker
             ToggleKey = Config.Bind("General", "ToggleKey", new KeyboardShortcut(KeyCode.F9), "Hull lock. F8 is Empyrion's FPS counter.");
             StickDistance = Config.Bind("General", "StickDistance", 2.0f, "How far under the pivot still counts as standing on the hull.");
             MissFrames = Config.Bind("General", "MissFrames", 8, "Ray misses before detach.");
+            if (!Enabled.Value)
+            {
+                Enabled.Value = true;
+                Logger.LogInfo("Lock was saved off by F8. Turning it back on.");
+            }
             AppDomain.CurrentDomain.AssemblyLoad += OnAssemblyLoad;
             PreloadModDlls();
             try { TryPatchRoslyn(); }
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.5 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.2.6 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
         }
 
         void Update()
         {
-            if (ToggleKey.Value.IsDown())
+            if (!Pressed(ToggleKey.Value.MainKey)) return;
+            Enabled.Value = !Enabled.Value;
+            Logger.LogInfo(Enabled.Value ? "Lock on" : "Lock off");
+            if (!Enabled.Value) Detach("toggled off");
+        }
+
+        static bool Pressed(KeyCode key)
+        {
+            try { if (Input.GetKeyDown(key)) return true; }
+            catch { }
+            try
             {
-                Enabled.Value = !Enabled.Value;
-                if (!Enabled.Value) Detach("toggled off");
+                Type keyboard = Type.GetType("UnityEngine.InputSystem.Keyboard, Unity.InputSystem");
+                if (keyboard == null) return false;
+                object current = keyboard.GetProperty("current").GetValue(null, null);
+                if (current == null) return false;
+                string prop = null;
+                if (key >= KeyCode.F1 && key <= KeyCode.F12) prop = "f" + ((int)key - (int)KeyCode.F1 + 1) + "Key";
+                if (prop == null) return false;
+                object control = current.GetType().GetProperty(prop).GetValue(current, null);
+                if (control == null) return false;
+                object down = control.GetType().GetProperty("wasPressedThisFrame").GetValue(control, null);
+                return down is bool && (bool)down;
             }
+            catch { return false; }
         }
 
         void LateUpdate()
         {
             if (!Enabled.Value)
             {
-                status = "HULLWALKER off (" + ToggleKey.Value + ")";
+                SetStatus("HULLWALKER off (" + ToggleKey.Value + ")");
+                Paint();
                 return;
             }
 
             if (!ResolvePlayer())
             {
-                status = "HULLWALKER: no local avatar yet";
+                SetStatus("HULLWALKER: no local avatar yet");
+                Paint();
                 return;
             }
 
@@ -541,6 +572,7 @@ namespace Hullwalker
                 {
                     misses++;
                     if (attached && misses >= MissFrames.Value) Detach("left the hull");
+                    else if (!attached) SetStatus("HULLWALKER searching");
                 }
                 else
                 {
@@ -554,51 +586,92 @@ namespace Hullwalker
                 prevShipRot = ship.rotation;
                 lastSet = player.position;
                 haveLast = true;
-                status = "HULLWALKER planted  " + ship.name;
+                SetStatus("HULLWALKER planted  " + ship.name);
             }
+            Paint();
+        }
+
+        void SetStatus(string next)
+        {
+            status = next;
+            if (loggedStatus == next) return;
+            loggedStatus = next;
+            Logger.LogInfo(next);
         }
 
         bool ResolvePlayer()
         {
-            if (player != null && Camera.main != null && player == CameraAnchor(Camera.main.transform))
-                return true;
-            var cam = Camera.main;
-            if (cam == null) return player != null;
-            var anchor = CameraAnchor(cam.transform);
-            if (anchor == null) return false;
-            if (anchor != player)
+            Camera cam = Camera.main;
+            CharacterController best = null;
+            float bestD = 8f;
+            if (cam != null)
             {
-                player = anchor;
-                Detach("camera changed");
+                CharacterController parent = cam.GetComponentInParent<CharacterController>();
+                if (parent != null) best = parent;
+                CharacterController[] all = FindObjectsOfType<CharacterController>();
+                for (int i = 0; i < all.Length; i++)
+                {
+                    float d = Vector3.Distance(all[i].transform.position, cam.transform.position);
+                    if (d < bestD)
+                    {
+                        bestD = d;
+                        best = all[i];
+                    }
+                }
+            }
+            if (best == null)
+            {
+                if (player != null) return true;
+                return false;
+            }
+            if (player != best.transform)
+            {
+                player = best.transform;
+                loggedMiss = false;
+                Detach("avatar lock");
+                Logger.LogInfo("Avatar " + player.name);
             }
             return true;
         }
 
-        static Transform CameraAnchor(Transform cam)
-        {
-            var cc = cam.GetComponentInParent<CharacterController>();
-            if (cc != null) return cc.transform;
-            return cam.parent != null ? cam.parent : cam;
-        }
-
         bool TrySampleHull()
         {
+            CharacterController body = player.GetComponent<CharacterController>();
+            float up = body != null ? body.height * 0.5f + 0.4f : 1.6f;
             Vector3 down = attached && ship != null ? -ship.up : Vector3.down;
-            Vector3 origin = player.position - down * 1.0f;
-            int n = Physics.RaycastNonAlloc(origin, down, hits, StickDistance.Value, ~0, QueryTriggerInteraction.Ignore);
+            Vector3 origin = player.position + (-down) * up;
+            float reach = Mathf.Max(StickDistance.Value, 5f);
+            int n = Physics.RaycastNonAlloc(origin, down, hits, reach, ~0, QueryTriggerInteraction.Collide);
             float best = float.MaxValue;
             Transform found = null;
             for (int i = 0; i < n; i++)
             {
-                var hit = hits[i];
-                if (hit.collider == null || hit.collider.isTrigger) continue;
+                RaycastHit hit = hits[i];
+                if (hit.collider == null) continue;
                 if (hit.distance >= best) continue;
-                var root = HullRoot(hit.collider);
+                Transform root = HullRoot(hit.collider);
                 if (root == null) continue;
                 best = hit.distance;
                 found = root;
             }
-            if (found == null) return false;
+            if (found == null)
+            {
+                if (!loggedMiss)
+                {
+                    loggedMiss = true;
+                    string msg = "No hull under avatar. ray hits=" + n;
+                    int shown = 0;
+                    for (int i = 0; i < n && shown < 4; i++)
+                    {
+                        if (hits[i].collider == null) continue;
+                        msg += " [" + hits[i].collider.name + " " + hits[i].collider.GetType().Name + "]";
+                        shown++;
+                    }
+                    Logger.LogInfo(msg);
+                }
+                return false;
+            }
+            loggedMiss = false;
             if (!attached || ship != found)
             {
                 ship = found;
@@ -646,24 +719,55 @@ namespace Hullwalker
             status = "HULLWALKER " + why;
         }
 
-        void OnGUI()
+        void Paint()
         {
             if (ShowLabel == null || !ShowLabel.Value) return;
-            // Empyrion paints its own version string over the top-left, and its GUI.skin
-            // label is invisible on the sky. A fresh style plus a dark bar sits above the hotbar.
-            var style = new GUIStyle();
-            style.fontSize = 18;
-            style.alignment = TextAnchor.MiddleLeft;
-            style.normal.textColor = attached ? new Color(0.45f, 1f, 0.95f) : new Color(1f, 0.78f, 0.25f);
-            float w = 560f;
-            float h = 32f;
-            float x = 18f;
-            float y = Screen.height - 168f;
-            Color prev = GUI.color;
-            GUI.color = new Color(0f, 0f, 0f, 0.72f);
-            GUI.DrawTexture(new Rect(x, y, w, h), Texture2D.whiteTexture);
-            GUI.color = prev;
-            GUI.Label(new Rect(x + 10f, y, w - 12f, h), status, style);
+            if (hudText == null)
+            {
+                try { BuildHud(); }
+                catch (Exception ex) { Logger.LogWarning("HUD: " + ex.Message); return; }
+            }
+            if (hudText == null) return;
+            hudText.text = status;
+            hudText.color = attached ? new Color(0.45f, 1f, 0.95f) : new Color(1f, 0.78f, 0.25f);
+        }
+
+        void BuildHud()
+        {
+            var canvasGo = new GameObject("HullwalkerHud");
+            DontDestroyOnLoad(canvasGo);
+            var canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 10000;
+            var scaler = canvasGo.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280f, 720f);
+
+            var bar = new GameObject("Bar");
+            bar.transform.SetParent(canvasGo.transform, false);
+            var barRect = bar.AddComponent<RectTransform>();
+            barRect.anchorMin = new Vector2(0f, 0f);
+            barRect.anchorMax = new Vector2(0f, 0f);
+            barRect.pivot = new Vector2(0f, 0f);
+            barRect.anchoredPosition = new Vector2(12f, 120f);
+            barRect.sizeDelta = new Vector2(540f, 28f);
+            var image = bar.AddComponent<Image>();
+            image.color = new Color(0f, 0f, 0f, 0.78f);
+            image.raycastTarget = false;
+
+            var textGo = new GameObject("Label");
+            textGo.transform.SetParent(bar.transform, false);
+            var textRect = textGo.AddComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(8f, 0f);
+            textRect.offsetMax = new Vector2(-8f, 0f);
+            hudText = textGo.AddComponent<Text>();
+            hudText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            hudText.fontSize = 16;
+            hudText.alignment = TextAnchor.MiddleLeft;
+            hudText.raycastTarget = false;
+            Logger.LogInfo("HUD bar created");
         }
     }
 }
