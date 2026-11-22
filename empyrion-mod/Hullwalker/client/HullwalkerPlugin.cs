@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.2")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.3")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -607,7 +607,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.3.2 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.3.3 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -649,8 +649,10 @@ namespace Hullwalker
 
         static void Tick()
         {
+            RememberCamera();
             if (!Pressed(ToggleKey.Value.MainKey)) return;
             Enabled.Value = !Enabled.Value;
+            if (!Enabled.Value) RestoreCamera();
             LogEarly().LogInfo(Enabled.Value ? "Lock on" : "Lock off");
             if (!Enabled.Value) Detach("toggled off");
         }
@@ -762,15 +764,17 @@ namespace Hullwalker
             }
             if (best == null)
             {
-                if (cam == null) return player != null;
-                if (player != cam.transform)
-                {
-                    player = cam.transform;
-                    loggedMiss = false;
-                    Detach("camera avatar");
-                    LogEarly().LogInfo("No CharacterController. Using the camera.");
-                }
-                return true;
+                if (player != null && !IsCamera(player)) return true;
+                if (loggedMiss) return false;
+                loggedMiss = true;
+                LogEarly().LogInfo("No body collider near the camera. Not moving the camera.");
+                player = null;
+                return false;
+            }
+            if (IsCamera(best.transform))
+            {
+                player = null;
+                return false;
             }
             if (player != best.transform)
             {
@@ -833,6 +837,38 @@ namespace Hullwalker
             return true;
         }
 
+        static bool IsCamera(Transform t)
+        {
+            if (t == null) return false;
+            if (t.GetComponent<Camera>() != null) return true;
+            if (Camera.main != null && t == Camera.main.transform) return true;
+            return false;
+        }
+
+        static Transform savedCam;
+        static Vector3 savedCamPos;
+        static Quaternion savedCamRot;
+        static bool camSaved;
+
+        static void RememberCamera()
+        {
+            Camera cam = Camera.main;
+            if (cam == null) return;
+            if (camSaved && savedCam == cam.transform) return;
+            savedCam = cam.transform;
+            savedCamPos = savedCam.localPosition;
+            savedCamRot = savedCam.localRotation;
+            camSaved = true;
+        }
+
+        static void RestoreCamera()
+        {
+            if (!camSaved || savedCam == null) return;
+            savedCam.localPosition = savedCamPos;
+            savedCam.localRotation = savedCamRot;
+            LogEarly().LogInfo("Camera put back on the body.");
+        }
+
         static Transform HullRoot(Collider col)
         {
             if (col.GetType().Name == "TerrainCollider") return null;
@@ -853,6 +889,7 @@ namespace Hullwalker
 
         static void Warp(Vector3 position, Quaternion rotation)
         {
+            if (player == null || IsCamera(player)) return;
             var cc = player.GetComponent<CharacterController>();
             if (cc != null && cc.enabled)
             {
