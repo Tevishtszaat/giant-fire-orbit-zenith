@@ -1,0 +1,190 @@
+Mono path[0] = 'S:/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/Managed'
+Mono config path = 'S:/steamapps/common/Empyrion - Galactic Survival/Client/MonoBleedingEdge/etc'
+Fallback handler could not load library S:/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000000063EB2240.dll
+Fallback handler could not load library S:/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-000000006C340040.dll
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+Initialize engine version: 2022.3.62f2 (7670c08855a9)
+[Subsystems] Discovering subsystems at path S:/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon RX 7800 XT (RADV NAVI32) (ID=0x747e)
+    Vendor:   ATI
+    VRAM:     16368 MB
+    Driver:   35.0.65535.65535
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.224 seconds
+- Finished resetting the current domain, in  0.001 seconds
+Shader 'Nature/Terrain/Diffuse': dependency 'Tree0' shader 'Hidden/TerrainEngine/BillboardTree' not found
+Shader 'MicroSplat/Terrain': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Terrain_Base1657210656' not found
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+[Message:   BepInEx] BepInEx 5.4.23.2 - Empyrion (8/4/2026 12:29:53 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.2]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.3.8]
+[Info   :Hullwalker] Mod folders: S:\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Hullwalker 1.3.8 loaded. Stand on a vessel. F9 toggles.
+[Info   :Hullwalker] Camera hook installed.
+[Message:   BepInEx] Chainloader startup complete
+[3D WebView] Using Vuplex 3D WebView for Windows v4.15 
+[PhysX] Initialized MultithreadedTaskDispatcher with 24 workers.
+UnloadTime: 2.646400 ms
+[3D WebView] System info (used by Vuplex support):
+Unity version: 2022.3.62f2
+Development build: False
+OS version: Windows 10  (10.0.19045) 64bit
+Device model: System Product Name (ASUS)
+Graphics API: Direct3D11
+Rendering threading mode: LegacyJobified
+Render pipeline: default
+SRP Batcher: False
+22-06:23:32.170 00_23 -LOG- GameLoader.Awake Jobs: 5
+22-06:23:32.182 00_23 -LOG- *************************************************************************
+22-06:23:32.182 00_23 -LOG- Empyrion - Galactic Survival
+22-06:23:32.182 00_23 -LOG- Version: v1.20.1
+22-06:23:32.182 00_23 -LOG- Build: 5232
+22-06:23:32.182 00_23 -LOG- Platform: Win, 64 Bit
+22-06:23:32.182 00_23 -LOG- OS: Windows 10  (10.0.19045) 64bit
+22-06:23:32.182 00_23 -LOG- DRAM: 63437
+22-06:23:32.182 00_23 -LOG- CPU: AMD Ryzen 9 7900X 12-Core Processor
+22-06:23:32.182 00_23 -LOG- Freq: 4692
+22-06:23:32.183 00_23 -LOG- Cores: 24
+22-06:23:32.183 00_23 -LOG- Gfx: AMD Radeon RX 7800 XT (RADV NAVI32)
+22-06:23:32.183 00_23 -LOG- VRAM: 16368
+22-06:23:32.183 00_23 -LOG- SL: 5
+22-06:23:32.183 00_23 -LOG- Force DX9: False
+22-06:23:32.183 00_23 -LOG- Instancing: True
+22-06:23:32.183 00_23 -LOG- TimeZone: -06:00
+22-06:23:32.183 00_23 -LOG- Culture: en-US
+22-06:23:32.183 00_23 -LOG- Last build: 5232
+22-06:23:32.183 00_23 -LOG- Build: Release (messageLength)
+22-06:23:32.185 00_23 -LOG- MainThreadId: 368
+22-06:23:32.185 00_23 -LOG- *************************************************************************
+22-06:23:32.212 00_23 -LOG- AppPath: S:\steamapps\common\Empyrion - Galactic Survival
+[Info   :Hullwalker] Camera hook live.
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] HUD bar created, font LegacyRuntime
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[PhysX] Initialized MultithreadedTaskDispatcher with 6 workers.
+UnloadTime: 3.522600 ms
+22-06:23:32.604 00_23 -LOG- NwS-Ep: Init
+22-06:23:32.813 00_23 -LOG- Args: Client/Empyrion.exe -steam -screen-fullscreen 0 -screen-windowed 1 -logFile ../Logs/5232/Client_261122-002328-83.log
+Unloading 440 unused Assets to reduce memory usage. Loaded Objects now: 9200.
+Total: 4.591100 ms (FindLiveObjects: 0.404400 ms CreateObjectMapping: 0.098000 ms MarkObjects: 3.907200 ms  DeleteObjects: 0.181000 ms)
+
+[WdwJumpgateTransfer] Setup() called - Window registered with WindowManager
+[WdwJumpgateTransfer] Init() - Starting initialization...
+[WdwJumpgateTransfer] Looking for UI elements in transform: wdwJumpgateTransfer
+[WdwJumpgateTransfer] lblMessageText found: True
+[WdwJumpgateTransfer] WaitingAnimation found: True
+[WdwJumpgateTransfer] BackgroundScreenshot found: True
+[WdwJumpgateTransfer] Init() complete
+[WdwJumpgateTransfer] ✓ Found UIPanel - window will be visible
+22-06:23:34.781 00_23 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+22-06:23:34.929 00_23 -LOG- Local Steam player 76561198198560806/'Manta'
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+Initializing with custom id: 76561198198560806
+22-06:23:36.089 00_23 -LOG- SVDO
+22-06:23:38.659 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+22-06:23:41.501 00_23 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+22-06:23:41.502 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+22-06:23:45.951 00_23 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+22-06:23:45.952 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+22-06:23:48.655 00_23 -LOG- NwS-St: Server started
+22-06:23:48.655 00_23 -LOG- NwS-Ep: Server started
+22-06:23:48.699 00_23 -LOG- Starting SP/MP game
+22-06:23:48.700 00_23 -LOG- Spreading: Instantiate (SAS)
+22-06:23:48.707 00_23 -LOG- Save game version v1.20.1, Build 5232
+22-06:23:48.713 00_23 -LOG- Playing scenario 'Ascension-Reborn'
+22-06:23:58.945 00_23 -LOG- Integrated 0 modded icons into atlas. Time=10177ms
+22-06:23:59.132 00_23 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+22-06:23:59.133 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+Fallback handler could not load library S:/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-00000004542999F0.dll
+Fallback handler could not load library S:/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-000000045519AEE0.dll
+22-06:24:03.727 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+22-06:24:03.728 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+[Info   :     Trace] SQLite error (1): duplicate column name: pfid in "ALTER TABLE StructuresHistory ADD COLUMN pfid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: tpentityid in "ALTER TABLE TerrainPlaceables ADD COLUMN tpentityid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: travly in "ALTER TABLE PlayerStatistics ADD COLUMN travly REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: travau in "ALTER TABLE PlayerStatistics ADD COLUMN travau REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: fsize in "ALTER TABLE LoginLogoff ADD COLUMN fsize INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: valuestr in "ALTER TABLE DialogueVars ADD COLUMN valuestr TEXT"
+[Info   :     Trace] SQLite error (1): duplicate column name: hitasks in "ALTER TABLE PerformanceData ADD COLUMN hitasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: lotasks in "ALTER TABLE PerformanceData ADD COLUMN lotasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: dbtasks in "ALTER TABLE PerformanceData ADD COLUMN dbtasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue0 in "ALTER TABLE PerformanceData ADD COLUMN queue0 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue1 in "ALTER TABLE PerformanceData ADD COLUMN queue1 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue2 in "ALTER TABLE PerformanceData ADD COLUMN queue2 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue3 in "ALTER TABLE PerformanceData ADD COLUMN queue3 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: type in "ALTER TABLE PerformanceNWPackages ADD COLUMN type INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: maxtranscost in "ALTER TABLE Marketplace ADD COLUMN maxtranscost INTEGER DEFAULT 0"
+22-06:24:04.547 00_24 -LOG- Task Type=valuesSet ThreadId=928 ManagedId=20
+22-06:24:04.737 00_24 -LOG- IdMapping: no name for id ContainerProgenitor01Large found in 'BAO_PRO_RELAY'! Skipping.
+22-06:24:04.737 00_24 -LOG- IdMapping: no name for id LeverProgenitorStand found in 'BAO_PRO_RELAY'! Skipping.
+22-06:24:04.737 00_24 -LOG- IdMapping: no name for id ContainerProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-06:24:04.737 00_24 -LOG- IdMapping: no name for id CommunicatorProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-06:24:05.075 00_24 -LOG- IdMapping: no name for id WeaponMSLaserFactionTalonar found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-06:24:05.075 00_24 -LOG- IdMapping: no name for id ThrusterJetMSRound1x3x1 found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-06:24:05.165 00_24 -LOG- IdMapping: no name for id InteriorBlock found in 'OPV_TraderLight'! Skipping.
+22-06:24:06.843 00_24 -LOG- Init: game=TestingMods, mode=messageCollection, global seed=0, playfield=NEO Scotia Sector
+22-06:24:08.273 00_24 -LOG- Loading 8654 BP headers took 1429ms
+22-06:24:08.558 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+22-06:24:08.559 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 7
+22-06:24:11.805 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 7
+22-06:24:11.805 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 8
+22-06:24:15.617 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 8
+22-06:24:15.618 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 9
+22-06:24:16.868 00_24 -LOG- Loaded sector file S:\steamapps\common\Empyrion - Galactic Survival/Saves/Games/TestingMods/Sectors/Sectors.yaml with 1742 playfields, needed 8523ms
+22-06:24:17.436 00_24 -LOG- Generating stars=81306 took 546
+22-06:24:17.441 00_24 -LOG- Caching of BAI Behavior trees: 3 ms  Memory: 0.215 MB
+22-06:24:17.513 00_24 -LOG- Task Type=messageCollection ThreadId=932 ManagedId=21
+22-06:24:17.517 00_24 -LOG- Thread 'SortMemory1' ThreadId=936 ManagedId=22
+22-06:24:17.517 00_24 -LOG- Thread 'SortMemory2' ThreadId=940 ManagedId=23
+22-06:24:17.517 00_24 -LOG- Thread 'SortMemory3' ThreadId=944 ManagedId=24
+22-06:24:17.518 00_24 -LOG- Thread 'SortMemory4' ThreadId=948 ManagedId=25
+22-06:24:17.518 00_24 -LOG- Thread 'SortMemory5' ThreadId=952 ManagedId=26
+22-06:24:17.519 00_24 -LOG- Thread 'SortMemory6' ThreadId=956 ManagedId=27
+22-06:24:17.519 00_24 -LOG- Thread 'SortMemory7' ThreadId=960 ManagedId=28
+22-06:24:17.519 00_24 -LOG- Thread 'SortMemory8' ThreadId=964 ManagedId=29
+22-06:24:17.520 00_24 -LOG- Thread 'SortMemory9' ThreadId=968 ManagedId=30
+22-06:24:17.520 00_24 -LOG- Thread 'SortMemory10' ThreadId=972 ManagedId=31
+22-06:24:17.538 00_24 -LOG- Loading playfield 'NEO Scotia Sector'
+22-06:24:17.715 00_24 -LOG- Create '', 1005 took 141ms, spawn took 4ms. Total: 145ms
+22-06:24:17.719 00_24 -LOG- Creating and spawning 26 structures took 149ms
+22-06:24:17.728 00_24 -LOG- Playfield 'NEO Scotia Sector' with type 'space' and playfield seed 0 loaded (189 ms)
+CTAA Standard Mode Enabled
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+22-06:24:18.702 00_24 -LOG- Task Type=colorInitialized ThreadId=980 ManagedId=33
+Shader 'MicroSplat/Planet': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Planet_Base1207366470' not found
+22-06:24:19.598 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 9
+22-06:24:19.598 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 10
+22-06:24:23.554 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 10
+[Info   :Hullwalker] Planted on ColliderMesh
+[Info   :Hullwalker] HULLWALKER planted  ColliderMesh
+22-06:24:24.264 00_24 -LOG- Task Type=firstMessage ThreadId=1048 ManagedId=51
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Detached: toggled off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics

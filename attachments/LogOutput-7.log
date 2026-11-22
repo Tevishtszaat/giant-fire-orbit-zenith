@@ -1,0 +1,135 @@
+[Message:   BepInEx] BepInEx 5.4.23.2 - Empyrion (8/4/2026 12:29:53 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.2]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.3.8]
+[Info   :Hullwalker] Mod folders: S:\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Hullwalker 1.3.8 loaded. Stand on a vessel. F9 toggles.
+[Info   :Hullwalker] Camera hook installed.
+[Message:   BepInEx] Chainloader startup complete
+[Info   :   Console] 22-06:23:32.170 00_23 -LOG- GameLoader.Awake Jobs: 5
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- *************************************************************************
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- Empyrion - Galactic Survival
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- Version: v1.20.1
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- Build: 5232
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- Platform: Win, 64 Bit
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- OS: Windows 10  (10.0.19045) 64bit
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- DRAM: 63437
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- CPU: AMD Ryzen 9 7900X 12-Core Processor
+[Info   :   Console] 22-06:23:32.182 00_23 -LOG- Freq: 4692
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Cores: 24
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Gfx: AMD Radeon RX 7800 XT (RADV NAVI32)
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- VRAM: 16368
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- SL: 5
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Force DX9: False
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Instancing: True
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- TimeZone: -06:00
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Culture: en-US
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Last build: 5232
+[Info   :   Console] 22-06:23:32.183 00_23 -LOG- Build: Release (messageLength)
+[Info   :   Console] 22-06:23:32.185 00_23 -LOG- MainThreadId: 368
+[Info   :   Console] 22-06:23:32.185 00_23 -LOG- *************************************************************************
+[Info   :   Console] 22-06:23:32.212 00_23 -LOG- AppPath: S:\steamapps\common\Empyrion - Galactic Survival
+[Info   :Hullwalker] Camera hook live.
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] HUD bar created, font LegacyRuntime
+[Info   :   Console] 22-06:23:32.604 00_23 -LOG- NwS-Ep: Init
+[Info   :   Console] 22-06:23:32.813 00_23 -LOG- Args: Client/Empyrion.exe -steam -screen-fullscreen 0 -screen-windowed 1 -logFile ../Logs/5232/Client_261122-002328-83.log
+[Info   :   Console] 22-06:23:34.781 00_23 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+[Info   :   Console] 22-06:23:34.929 00_23 -LOG- Local Steam player 76561198198560806/'Manta'
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+[Info   :   Console] 22-06:23:36.089 00_23 -LOG- SVDO
+[Info   :   Console] 22-06:23:38.659 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+[Info   :   Console] 22-06:23:41.501 00_23 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+[Info   :   Console] 22-06:23:41.502 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+[Info   :   Console] 22-06:23:45.951 00_23 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+[Info   :   Console] 22-06:23:45.952 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+[Info   :   Console] 22-06:23:48.655 00_23 -LOG- NwS-St: Server started
+[Info   :   Console] 22-06:23:48.655 00_23 -LOG- NwS-Ep: Server started
+[Info   :   Console] 22-06:23:48.699 00_23 -LOG- Starting SP/MP game
+[Info   :   Console] 22-06:23:48.700 00_23 -LOG- Spreading: Instantiate (SAS)
+[Info   :   Console] 22-06:23:48.707 00_23 -LOG- Save game version v1.20.1, Build 5232
+[Info   :   Console] 22-06:23:48.713 00_23 -LOG- Playing scenario 'Ascension-Reborn'
+[Info   :   Console] 22-06:23:58.945 00_23 -LOG- Integrated 0 modded icons into atlas. Time=10177ms
+[Info   :   Console] 22-06:23:59.132 00_23 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+[Info   :   Console] 22-06:23:59.133 00_23 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+[Info   :   Console] 22-06:24:03.727 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+[Info   :   Console] 22-06:24:03.728 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+[Info   :     Trace] SQLite error (1): duplicate column name: pfid in "ALTER TABLE StructuresHistory ADD COLUMN pfid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: tpentityid in "ALTER TABLE TerrainPlaceables ADD COLUMN tpentityid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: travly in "ALTER TABLE PlayerStatistics ADD COLUMN travly REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: travau in "ALTER TABLE PlayerStatistics ADD COLUMN travau REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: fsize in "ALTER TABLE LoginLogoff ADD COLUMN fsize INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: valuestr in "ALTER TABLE DialogueVars ADD COLUMN valuestr TEXT"
+[Info   :     Trace] SQLite error (1): duplicate column name: hitasks in "ALTER TABLE PerformanceData ADD COLUMN hitasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: lotasks in "ALTER TABLE PerformanceData ADD COLUMN lotasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: dbtasks in "ALTER TABLE PerformanceData ADD COLUMN dbtasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue0 in "ALTER TABLE PerformanceData ADD COLUMN queue0 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue1 in "ALTER TABLE PerformanceData ADD COLUMN queue1 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue2 in "ALTER TABLE PerformanceData ADD COLUMN queue2 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue3 in "ALTER TABLE PerformanceData ADD COLUMN queue3 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: type in "ALTER TABLE PerformanceNWPackages ADD COLUMN type INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: maxtranscost in "ALTER TABLE Marketplace ADD COLUMN maxtranscost INTEGER DEFAULT 0"
+[Info   :   Console] 22-06:24:04.547 00_24 -LOG- Task Type=valuesSet ThreadId=928 ManagedId=20
+[Info   :   Console] 22-06:24:04.737 00_24 -LOG- IdMapping: no name for id ContainerProgenitor01Large found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-06:24:04.737 00_24 -LOG- IdMapping: no name for id LeverProgenitorStand found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-06:24:04.737 00_24 -LOG- IdMapping: no name for id ContainerProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-06:24:04.737 00_24 -LOG- IdMapping: no name for id CommunicatorProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+[Info   :   Console] 22-06:24:05.075 00_24 -LOG- IdMapping: no name for id WeaponMSLaserFactionTalonar found in 'CV_TalonarModScoutPlayer'! Skipping.
+[Info   :   Console] 22-06:24:05.075 00_24 -LOG- IdMapping: no name for id ThrusterJetMSRound1x3x1 found in 'CV_TalonarModScoutPlayer'! Skipping.
+[Info   :   Console] 22-06:24:05.165 00_24 -LOG- IdMapping: no name for id InteriorBlock found in 'OPV_TraderLight'! Skipping.
+[Info   :   Console] 22-06:24:06.843 00_24 -LOG- Init: game=TestingMods, mode=messageCollection, global seed=0, playfield=NEO Scotia Sector
+[Info   :   Console] 22-06:24:08.273 00_24 -LOG- Loading 8654 BP headers took 1429ms
+[Info   :   Console] 22-06:24:08.558 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+[Info   :   Console] 22-06:24:08.559 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 7
+[Info   :   Console] 22-06:24:11.805 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 7
+[Info   :   Console] 22-06:24:11.805 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 8
+[Info   :   Console] 22-06:24:15.617 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 8
+[Info   :   Console] 22-06:24:15.618 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 9
+[Info   :   Console] 22-06:24:16.868 00_24 -LOG- Loaded sector file S:\steamapps\common\Empyrion - Galactic Survival/Saves/Games/TestingMods/Sectors/Sectors.yaml with 1742 playfields, needed 8523ms
+[Info   :   Console] 22-06:24:17.436 00_24 -LOG- Generating stars=81306 took 546
+[Info   :   Console] 22-06:24:17.441 00_24 -LOG- Caching of BAI Behavior trees: 3 ms  Memory: 0.215 MB
+[Info   :   Console] 22-06:24:17.513 00_24 -LOG- Task Type=messageCollection ThreadId=932 ManagedId=21
+[Info   :   Console] 22-06:24:17.517 00_24 -LOG- Thread 'SortMemory1' ThreadId=936 ManagedId=22
+[Info   :   Console] 22-06:24:17.517 00_24 -LOG- Thread 'SortMemory2' ThreadId=940 ManagedId=23
+[Info   :   Console] 22-06:24:17.517 00_24 -LOG- Thread 'SortMemory3' ThreadId=944 ManagedId=24
+[Info   :   Console] 22-06:24:17.518 00_24 -LOG- Thread 'SortMemory4' ThreadId=948 ManagedId=25
+[Info   :   Console] 22-06:24:17.518 00_24 -LOG- Thread 'SortMemory5' ThreadId=952 ManagedId=26
+[Info   :   Console] 22-06:24:17.519 00_24 -LOG- Thread 'SortMemory6' ThreadId=956 ManagedId=27
+[Info   :   Console] 22-06:24:17.519 00_24 -LOG- Thread 'SortMemory7' ThreadId=960 ManagedId=28
+[Info   :   Console] 22-06:24:17.519 00_24 -LOG- Thread 'SortMemory8' ThreadId=964 ManagedId=29
+[Info   :   Console] 22-06:24:17.520 00_24 -LOG- Thread 'SortMemory9' ThreadId=968 ManagedId=30
+[Info   :   Console] 22-06:24:17.520 00_24 -LOG- Thread 'SortMemory10' ThreadId=972 ManagedId=31
+[Info   :   Console] 22-06:24:17.538 00_24 -LOG- Loading playfield 'NEO Scotia Sector'
+[Info   :   Console] 22-06:24:17.715 00_24 -LOG- Create '', 1005 took 141ms, spawn took 4ms. Total: 145ms
+[Info   :   Console] 22-06:24:17.719 00_24 -LOG- Creating and spawning 26 structures took 149ms
+[Info   :   Console] 22-06:24:17.728 00_24 -LOG- Playfield 'NEO Scotia Sector' with type 'space' and playfield seed 0 loaded (189 ms)
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :   Console] 22-06:24:18.702 00_24 -LOG- Task Type=colorInitialized ThreadId=980 ManagedId=33
+[Info   :   Console] 22-06:24:19.598 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 9
+[Info   :   Console] 22-06:24:19.598 00_24 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 10
+[Info   :   Console] 22-06:24:23.554 00_24 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 10
+[Info   :Hullwalker] Planted on ColliderMesh
+[Info   :Hullwalker] HULLWALKER planted  ColliderMesh
+[Info   :   Console] 22-06:24:24.264 00_24 -LOG- Task Type=firstMessage ThreadId=1048 ManagedId=51
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Detached: toggled off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
