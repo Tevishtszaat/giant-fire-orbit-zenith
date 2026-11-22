@@ -91,32 +91,34 @@ function Build-Plugin($Game) {
     if (-not (Test-Path $csc)) {
         throw 'The .NET Framework compiler (csc.exe) is missing. Enable ".NET Framework 4.8" in Windows Features and run this again.'
     }
-    $managed = Join-Path $Game 'Empyrion_Data\Managed'
-    $required = @(
-        (Join-Path $Game 'BepInEx\core\BepInEx.dll'),
-        (Join-Path $Game 'BepInEx\core\0Harmony.dll'),
-        (Join-Path $managed 'UnityEngine.CoreModule.dll'),
-        (Join-Path $managed 'UnityEngine.PhysicsModule.dll'),
-        (Join-Path $managed 'UnityEngine.IMGUIModule.dll'),
-        (Join-Path $managed 'UnityEngine.InputLegacyModule.dll')
-    )
-    foreach ($file in $required) {
-        if (-not (Test-Path $file)) { throw "Missing $file" }
+    # Unity 2022 is a netstandard 2.1 game. The .NET Framework csc pulls in mscorlib
+    # instead, which is why MonoBehaviour and Attribute look "not referenced".
+    $refs = New-Object System.Collections.Generic.List[string]
+    foreach ($rel in @(
+        'Empyrion_Data\Managed\netstandard.dll',
+        'Empyrion_Data\Managed\UnityEngine.dll',
+        'Empyrion_Data\Managed\UnityEngine.CoreModule.dll',
+        'Empyrion_Data\Managed\UnityEngine.PhysicsModule.dll',
+        'Empyrion_Data\Managed\UnityEngine.IMGUIModule.dll',
+        'Empyrion_Data\Managed\UnityEngine.InputLegacyModule.dll',
+        'BepInEx\core\BepInEx.dll',
+        'BepInEx\core\0Harmony.dll'
+    )) {
+        $path = Join-Path $Game $rel
+        if (-not (Test-Path $path)) { throw "Missing $path" }
+        $refs.Add((Resolve-Path $path).Path)
     }
-    $optional = @(
-        (Join-Path $managed 'UnityEngine.TextRenderingModule.dll')
-    )
     $cscArgs = New-Object System.Collections.Generic.List[string]
     $cscArgs.Add('/nologo')
+    $cscArgs.Add('/noconfig')
+    $cscArgs.Add('/nostdlib+')
     $cscArgs.Add('/target:library')
     $cscArgs.Add('/optimize+')
     $outDir = Join-Path $Here 'client\bin'
     New-Item -ItemType Directory -Force -Path $outDir | Out-Null
     $out = Join-Path $outDir 'Hullwalker.Client.dll'
     $cscArgs.Add("/out:$out")
-    foreach ($file in ($required + $optional)) {
-        if (Test-Path $file) { $cscArgs.Add("/reference:$file") }
-    }
+    foreach ($file in $refs) { $cscArgs.Add("/reference:$file") }
     $cscArgs.Add((Join-Path $Here 'client\HullwalkerPlugin.cs'))
     & $csc $cscArgs.ToArray()
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) {

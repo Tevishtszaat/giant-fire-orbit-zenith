@@ -8,6 +8,8 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/</OutputPath>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
     <EmpyrionManaged Condition="'$(EmpyrionManaged)' == ''">$(EMPYRION_DIR)/Empyrion_Data/Managed</EmpyrionManaged>
     <BepInExCore Condition="'$(BepInExCore)' == ''">$(BEPINEX_DIR)</BepInExCore>
   </PropertyGroup>
@@ -19,6 +21,14 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="netstandard">
+      <HintPath>$(EmpyrionManaged)/netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(EmpyrionManaged)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="BepInEx">
       <HintPath>$(BepInExCore)/BepInEx.dll</HintPath>
       <Private>false</Private>

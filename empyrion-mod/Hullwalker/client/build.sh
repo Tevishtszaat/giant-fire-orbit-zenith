@@ -13,7 +13,7 @@ if [ -z "${BEPINEX_DIR:-}" ]; then
 fi
 
 managed="$EMPYRION_DIR/Empyrion_Data/Managed"
-for f in UnityEngine.CoreModule.dll UnityEngine.PhysicsModule.dll UnityEngine.IMGUIModule.dll UnityEngine.InputLegacyModule.dll; do
+for f in netstandard.dll UnityEngine.dll UnityEngine.CoreModule.dll UnityEngine.PhysicsModule.dll UnityEngine.IMGUIModule.dll UnityEngine.InputLegacyModule.dll; do
   if [ ! -f "$managed/$f" ]; then
     echo "Missing $managed/$f" >&2
     echo "That folder is Empyrion_Data/Managed inside the game, not the dedicated server." >&2
@@ -27,8 +27,8 @@ if [ -f "$EMPYRION_DIR/libdoorstop.so" ] && [ ! -f "$EMPYRION_DIR/winhttp.dll" ]
   exit 1
 fi
 
-if [ ! -f "$BEPINEX_DIR/BepInEx.dll" ]; then
-  echo "Missing $BEPINEX_DIR/BepInEx.dll" >&2
+if [ ! -f "$BEPINEX_DIR/BepInEx.dll" ] || [ ! -f "$BEPINEX_DIR/0Harmony.dll" ]; then
+  echo "Missing BepInEx.dll or 0Harmony.dll in $BEPINEX_DIR" >&2
   echo "Unzip BepInEx 5.4.x Unity Mono Windows x64 into the game folder, launch once, then rebuild." >&2
   echo "https://github.com/BepInEx/BepInEx/releases" >&2
   exit 1
