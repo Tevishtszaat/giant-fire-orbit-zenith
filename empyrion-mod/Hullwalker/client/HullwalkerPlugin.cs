@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.7")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.9")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -26,10 +26,12 @@ namespace Hullwalker
         static ConfigEntry<float> StickDistance;
         static ConfigEntry<int> MissFrames;
 
+        static readonly HashSet<string> Noted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         static readonly HashSet<string> Resolving = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         static Dictionary<string, string> ModDlls;
         static BepInEx.Logging.ManualLogSource EarlyLog;
         static bool RoslynPatched;
+        static bool ScriptResolvePatched;
         static bool InRoslynGuard;
 
         Transform player;
@@ -95,6 +97,9 @@ namespace Hullwalker
 
                 string beside = BesideRequester(args.RequestingAssembly, name);
                 if (beside != null) return LoadNoted(beside);
+
+                string probed = ProbeDll(name);
+                if (probed != null) return LoadNoted(probed);
 
                 EnsureIndex();
                 string indexed;
@@ -226,6 +231,8 @@ namespace Hullwalker
             {
                 if (args.LoadedAssembly.GetName().Name == "RoslynCsCompiler")
                     TryPatchRoslyn();
+                if (args.LoadedAssembly.GetName().Name == "EmpyrionScripting")
+                    TryPatchScriptResolve();
             }
             catch { }
         }
@@ -258,6 +265,101 @@ namespace Hullwalker
                 finalizer: new HarmonyMethod(typeof(HullwalkerPlugin), "FinalizeRoslynReference"));
             RoslynPatched = true;
             LogEarly().LogInfo("Guarding Roslyn against assemblies with an empty Location.");
+        }
+
+        static void TryPatchScriptResolve()
+        {
+            if (ScriptResolvePatched) return;
+            Type compiler = null;
+            Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
+            for (int i = 0; i < loaded.Length && compiler == null; i++)
+                compiler = loaded[i].GetType("EmpyrionScripting.CsCompiler.CsCompiler");
+            if (compiler == null) return;
+            MethodInfo target = compiler.GetMethod("CurrentDomain_AssemblyResolve", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            if (target == null)
+            {
+                ScriptResolvePatched = true;
+                return;
+            }
+            new Harmony("dev.hullwalker.resolve").Patch(target, prefix: new HarmonyMethod(typeof(HullwalkerPlugin), nameof(SupplyScriptAssembly)));
+            ScriptResolvePatched = true;
+            LogEarly().LogInfo("EmpyrionScripting resolve will use the already loaded assembly.");
+        }
+
+        // EmpyrionScripting's handler LoadFroms <mod>\System.Memory.dll. That file is not
+        // in the mod. BepInEx already loaded System.Memory from its core folder, and its
+        // Harmony LoadFrom hook throws FileNotFoundException on the missing path.
+        static bool SupplyScriptAssembly(ResolveEventArgs args, ref Assembly __result)
+        {
+            if (args == null || string.IsNullOrEmpty(args.Name)) return true;
+            string name;
+            try { name = new AssemblyName(args.Name).Name; }
+            catch { return true; }
+
+            Assembly have = FindLoaded(name);
+            if (have != null)
+            {
+                __result = have;
+                return false;
+            }
+
+            string path = ProbeDll(name);
+            if (!string.IsNullOrEmpty(path))
+            {
+                __result = LoadNoted(path);
+                return false;
+            }
+
+            EnsureIndex();
+            string scripting;
+            if (ModDlls != null && ModDlls.TryGetValue("EmpyrionScripting", out scripting))
+            {
+                string beside = Path.Combine(Path.GetDirectoryName(scripting), name + ".dll");
+                if (!File.Exists(beside))
+                {
+                    if (Noted.Add(name))
+                        LogEarly().LogWarning(name + " is not loaded and not on disk. EmpyrionScripting's LoadFrom would throw.");
+                    __result = null;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        static Assembly FindLoaded(string name)
+        {
+            Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
+            for (int i = 0; i < loaded.Length; i++)
+            {
+                try
+                {
+                    if (string.Equals(loaded[i].GetName().Name, name, StringComparison.OrdinalIgnoreCase))
+                        return loaded[i];
+                }
+                catch { }
+            }
+            return null;
+        }
+
+        static string ProbeDll(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            string file = name + ".dll";
+            string install = InstallRoot();
+            string[] dirs = new string[]
+            {
+                Path.Combine(Paths.BepInExRootPath, "core"),
+                Path.Combine(Paths.GameRootPath ?? "", "Empyrion_Data", "Managed"),
+                Path.Combine(install ?? "", "Client", "Empyrion_Data", "Managed"),
+                Path.Combine(install ?? "", "Empyrion_Data", "Managed")
+            };
+            for (int i = 0; i < dirs.Length; i++)
+            {
+                if (string.IsNullOrEmpty(dirs[i])) continue;
+                string path = Path.Combine(dirs[i], file);
+                if (File.Exists(path)) return path;
+            }
+            return null;
         }
 
         static string PendingRoslynName;
@@ -503,7 +605,9 @@ namespace Hullwalker
             PreloadModDlls();
             try { TryPatchRoslyn(); }
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.2.7 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            try { TryPatchScriptResolve(); }
+            catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
+            Logger.LogInfo("Hullwalker 1.2.9 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
         }
 
         void Update()
