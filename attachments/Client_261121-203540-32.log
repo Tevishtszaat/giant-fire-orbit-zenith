@@ -1,0 +1,442 @@
+Mono path[0] = 'F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/Managed'
+Mono config path = 'F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/MonoBleedingEdge/etc'
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000016D0A0ABF20.dll
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000016D1019F040.dll
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Initialize engine version: 2022.3.62f2 (7670c08855a9)
+[Subsystems] Discovering subsystems at path F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon RX 580 2048SP (ID=0x6fdf)
+    Vendor:   ATI
+    VRAM:     8135 MB
+    Driver:   31.0.21924.61
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.217 seconds
+- Finished resetting the current domain, in  0.001 seconds
+Shader 'Nature/Terrain/Diffuse': dependency 'Tree0' shader 'Hidden/TerrainEngine/BillboardTree' not found
+Shader 'MicroSplat/Terrain': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Terrain_Base1657210656' not found
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+[Message:   BepInEx] BepInEx 5.4.23.6 - Empyrion (10/8/2025 10:52:02 PM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.6]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.2.1]
+[Info   :Hullwalker] Mod folders: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Preloaded AscSalvageScrapper -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\AscSalvageScrapper\AscSalvageScrapper.dll
+[Info   :Hullwalker] Preloaded DemoModClient -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\DemoMod\DemoModClient.dll
+[Info   :Hullwalker] Preloaded DemoModDedi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\DemoMod\DemoModDedi.dll
+[Info   :Hullwalker] Preloaded EgsEsExtension -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EgsEsExtension-master\EgsEsExtension.dll
+[Info   :Hullwalker] Preloaded CsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\CsCompiler.dll
+[Info   :Hullwalker] Preloaded EcfParser -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EcfParser.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApi.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiBroker -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiBroker.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiDefinitions -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiDefinitions.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiModBase -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiModBase.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiTools -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiTools.dll
+[Info   :Hullwalker] Preloaded EmpyrionScripting -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.dll
+[Info   :Hullwalker] Preloaded EmpyrionScripting.Interface -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.Interface.dll
+[Info   :Hullwalker] Preloaded Handlebars -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Handlebars.dll
+[Info   :Hullwalker] Preloaded Humanizer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Humanizer.dll
+[Info   :Hullwalker] Preloaded Microsoft.Bcl.AsyncInterfaces -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Bcl.AsyncInterfaces.dll
+[Info   :Hullwalker] Preloaded Microsoft.Data.Sqlite -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Data.Sqlite.dll
+[Info   :Hullwalker] Preloaded RoslynCsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\RoslynCsCompiler.dll
+[Warning:   BepInEx] Failed to shim F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLite.Interop.dll: System.BadImageFormatException: Format of the executable (.exe) or library (.dll) is invalid.
+  at Mono.Cecil.PE.ImageReader.ReadOptionalHeaders (System.UInt16& subsystem, System.UInt16& dll_characteristics) [0x000bb] in <6034b380a22b41a596c9dc29d282c0a9>:0 
+  at Mono.Cecil.PE.ImageReader.ReadImage () [0x0008b] in <6034b380a22b41a596c9dc29d282c0a9>:0 
+  at Mono.Cecil.PE.ImageReader.ReadImage (Mono.Disposable`1[T] stream, System.String file_name) [0x00007] in <6034b380a22b41a596c9dc29d282c0a9>:0 
+  at Mono.Cecil.ModuleDefinition.ReadModule (Mono.Disposable`1[T] stream, System.String fileName, Mono.Cecil.ReaderParameters parameters) [0x00006] in <6034b380a22b41a596c9dc29d282c0a9>:0 
+  at Mono.Cecil.ModuleDefinition.ReadModule (System.IO.Stream stream, Mono.Cecil.ReaderParameters parameters) [0x00018] in <6034b380a22b41a596c9dc29d282c0a9>:0 
+  at Mono.Cecil.AssemblyDefinition.ReadAssembly (System.IO.Stream stream, Mono.Cecil.ReaderParameters parameters) [0x00000] in <6034b380a22b41a596c9dc29d282c0a9>:0 
+  at HarmonyXInterop.HarmonyInterop.TryShimInternal (System.String path, System.String gameRootDirectory, System.Action`1[T] logMessage, Mono.Cecil.ReaderParameters readerParameters, System.Collections.Generic.List`1[System.String]& deps) [0x00063] in <81f08ef1cea943118daaf2303fc9e291>:0 
+[Warning:Hullwalker] Preload SQLite.Interop failed: Invalid Image: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLite.Interop.dll
+[Info   :Hullwalker] Preloaded SQLitePCLRaw.core -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLitePCLRaw.core.dll
+[Info   :Hullwalker] Preloaded YamlDotNet -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\YamlDotNet.dll
+[Info   :Hullwalker] Preloaded EPDMod -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EPD\EPDMod.dll
+[Info   :Hullwalker] Preloaded Network -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EPD\Network.dll
+[Info   :Hullwalker] Preloaded ModLoader -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\ModLoader.dll
+[Info   :Hullwalker] Preloaded EmpyrionModClient -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\Client\EmpyrionModClient.dll
+[Info   :Hullwalker] Preloaded GlobalStructureList -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\Client\GlobalStructureList.dll
+[Info   :Hullwalker] Preloaded GlobalStructureListModClient -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\Client\GlobalStructureListModClient.dll
+[Info   :Hullwalker] Preloaded ModExtenderCommunication -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\Client\ModExtenderCommunication.dll
+[Info   :Hullwalker] Preloaded SharedMemory -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\Client\SharedMemory.dll
+[Info   :Hullwalker] Preloaded EmpyrionBackpackExtender -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionBackpackExtender\EmpyrionBackpackExtender.dll
+[Info   :Hullwalker] Preloaded EmpyrionBaseAlign -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionBaseAlign\EmpyrionBaseAlign.dll
+[Info   :Hullwalker] Preloaded EmpyrionChatAutoResponder -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionChatAutoResponder\EmpyrionChatAutoResponder.dll
+[Info   :Hullwalker] Preloaded EmpyrionChatAutoTranslate -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionChatAutoTranslate\EmpyrionChatAutoTranslate.dll
+[Info   :Hullwalker] Preloaded EmpyrionFactoryDealer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionFactoryDealer\EmpyrionFactoryDealer.dll
+[Info   :Hullwalker] Preloaded EmpyrionForbiddenPlayfields -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionForbiddenPlayfields\EmpyrionForbiddenPlayfields.dll
+[Info   :Hullwalker] Preloaded EmpyrionGalaxyNavigator -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionGalaxyNavigator\EmpyrionGalaxyNavigator.dll
+[Info   :Hullwalker] Preloaded EmpyrionInventorySort -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionInventorySort\EmpyrionInventorySort.dll
+[Info   :Hullwalker] Preloaded EmpyrionPassenger -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionPassenger\EmpyrionPassenger.dll
+[Info   :Hullwalker] Preloaded EmpyrionPlaytimeRewards -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionPlaytimeRewards\EmpyrionPlaytimeRewards.dll
+[Info   :Hullwalker] Preloaded EmpyrionShipBuying -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionShipBuying\EmpyrionShipBuying.dll
+[Info   :Hullwalker] Preloaded EmpyrionStructureCleanUp -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionStructureCleanUp\EmpyrionStructureCleanUp.dll
+[Info   :Hullwalker] Preloaded EmpyrionTeleporter -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionTeleporter\EmpyrionTeleporter.dll
+[Info   :Hullwalker] Preloaded EmpyrionXChange -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\EmpyrionXChange\EmpyrionXChange.dll
+[Info   :Hullwalker] Preloaded VotingRewardMod -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\ModLoader\MODs\VotingRewardMod\VotingRewardMod.dll
+InvalidProgramException: Invalid IL code in (wrapper dynamic-method) RoslynCSharp.Compiler.AssemblyReferenceFromAssemblyObject:DMD<RoslynCSharp.Compiler.AssemblyReferenceFromAssemblyObject::.ctor> (RoslynCSharp.Compiler.AssemblyReferenceFromAssemblyObject&,System.Reflection.Assembly): IL_0021: call      0x00000005
+
+  at (wrapper managed-to-native) System.RuntimeMethodHandle.GetFunctionPointer(intptr)
+  at System.RuntimeMethodHandle.GetFunctionPointer () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at MonoMod.RuntimeDetour.Platforms.DetourRuntimeILPlatform.GetFunctionPointer (System.Reflection.MethodBase method, System.RuntimeMethodHandle handle) [0x00000] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at MonoMod.RuntimeDetour.Platforms.DetourRuntimeILPlatform.GetNativeStart (System.Reflection.MethodBase method) [0x0004d] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at MonoMod.RuntimeDetour.DetourHelper.GetNativeStart (System.Reflection.MethodBase method) [0x00005] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at MonoMod.RuntimeDetour.Detour._RefreshChain (System.Reflection.MethodBase method) [0x000fb] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at MonoMod.RuntimeDetour.Detour.Apply () [0x00053] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at MonoMod.RuntimeDetour.Detour..ctor (System.Reflection.MethodBase from, System.Reflection.MethodBase to, MonoMod.RuntimeDetour.DetourConfig& config) [0x002e1] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at (wrapper dynamic-method) MonoMod.RuntimeDetour.ILHook+Context.DMD<MonoMod.RuntimeDetour.ILHook+Context::Refresh>(MonoMod.RuntimeDetour.ILHook/Context)
+  at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Trampoline<MonoMod.RuntimeDetour.ILHook+Context::Refresh>?-574588418(object)
+  at HarmonyLib.Internal.RuntimeFixes.StackTraceFixes.OnILChainRefresh (System.Object self) [0x00000] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at MonoMod.RuntimeDetour.ILHook.Apply () [0x00059] in <4e2760c7517c4ea79c633d67e84b319f>:0 
+  at HarmonyLib.Public.Patching.ManagedMethodPatcher.DetourTo (System.Reflection.MethodBase replacement) [0x00047] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+Rethrow as HarmonyException: IL Compile Error (unknown location)
+  at HarmonyLib.Public.Patching.ManagedMethodPatcher.DetourTo (System.Reflection.MethodBase replacement) [0x0005f] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.PatchFunctions.UpdateWrapper (System.Reflection.MethodBase original, HarmonyLib.PatchInfo patchInfo) [0x00033] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+Rethrow as HarmonyException: IL Compile Error (unknown location)
+  at HarmonyLib.PatchFunctions.UpdateWrapper (System.Reflection.MethodBase original, HarmonyLib.PatchInfo patchInfo) [0x0005d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.PatchProcessor.Patch () [0x000fb] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at HarmonyLib.Harmony.Patch (System.Reflection.MethodBase original, HarmonyLib.HarmonyMethod prefix, HarmonyLib.HarmonyMethod postfix, HarmonyLib.HarmonyMethod transpiler, HarmonyLib.HarmonyMethod finalizer, HarmonyLib.HarmonyMethod ilmanipulator) [0x00031] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+  at Hullwalker.HullwalkerPlugin.PatchEmptyLocationCtors (System.Reflection.Assembly roslyn, HarmonyLib.Harmony harmony) [0x00095] in <64a9f27dc92f4584b5b443eb4ad248ca>:0 
+  at Hullwalker.HullwalkerPlugin.TryPatchRoslyn () [0x000e8] in <64a9f27dc92f4584b5b443eb4ad248ca>:0 
+  at Hullwalker.HullwalkerPlugin.Awake () [0x0009f] in <64a9f27dc92f4584b5b443eb4ad248ca>:0 
+UnityEngine.GameObject:Internal_AddComponentWithType(GameObject, Type)
+UnityEngine.GameObject:AddComponent(Type)
+BepInEx.Bootstrap.Chainloader:Start()
+UnityEngine.Application:.cctor()
+Unity.MemoryProfiler.MetadataInjector:PlayerInitMetadata()
+
+[Message:   BepInEx] Chainloader startup complete
+[3D WebView] Using Vuplex 3D WebView for Windows v4.15 
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+UnloadTime: 6.558400 ms
+[3D WebView] System info (used by Vuplex support):
+Unity version: 2022.3.62f2
+Development build: False
+OS version: Windows 10  (10.0.19045) 64bit
+Device model: Aspire GX-785 (Acer)
+Graphics API: Direct3D11
+Rendering threading mode: LegacyJobified
+Render pipeline: default
+SRP Batcher: False
+22-01:35:45.102 20_35 -LOG- GameLoader.Awake Jobs: 5
+22-01:35:45.113 20_35 -LOG- *************************************************************************
+22-01:35:45.113 20_35 -LOG- Empyrion - Galactic Survival
+22-01:35:45.113 20_35 -LOG- Version: v1.20.1
+22-01:35:45.113 20_35 -LOG- Build: 5232
+22-01:35:45.113 20_35 -LOG- Platform: Win, 64 Bit
+22-01:35:45.113 20_35 -LOG- OS: Windows 10  (10.0.19045) 64bit
+22-01:35:45.113 20_35 -LOG- DRAM: 32710
+22-01:35:45.113 20_35 -LOG- CPU: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+22-01:35:45.113 20_35 -LOG- Freq: 3600
+22-01:35:45.113 20_35 -LOG- Cores: 8
+22-01:35:45.113 20_35 -LOG- Gfx: AMD Radeon RX 580 2048SP
+22-01:35:45.113 20_35 -LOG- VRAM: 8135
+22-01:35:45.114 20_35 -LOG- SL: 5
+22-01:35:45.114 20_35 -LOG- Force DX9: False
+22-01:35:45.114 20_35 -LOG- Instancing: True
+22-01:35:45.114 20_35 -LOG- TimeZone: -05:00
+22-01:35:45.114 20_35 -LOG- Culture: en-US
+22-01:35:45.114 20_35 -LOG- Last build: 0
+22-01:35:45.115 20_35 -LOG- Build: Release (messageLength)
+22-01:35:45.117 20_35 -LOG- MainThreadId: 8108
+22-01:35:45.117 20_35 -LOG- *************************************************************************
+22-01:35:45.123 20_35 -LOG- AppPath: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+22-01:35:45.123 20_35 -LOG- Clearing playfields cache folder F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache as build number changed from 0 to 5232
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[PhysX] Initialized MultithreadedTaskDispatcher with 6 workers.
+UnloadTime: 6.391400 ms
+22-01:35:45.818 20_35 -LOG- NwS-Ep: Init
+22-01:35:46.099 20_35 -LOG- Args: Client/Empyrion.exe -steam -popupwindow -logFile ../Logs/5232/Client_261121-203540-32.log
+22-01:35:46.140 20_35 -LOG- Screen: Transferred resolution 1280x720
+22-01:35:46.141 20_35 -LOG- Screen: Set own FS mode Windowed
+Unloading 440 unused Assets to reduce memory usage. Loaded Objects now: 9186.
+Total: 9.473400 ms (FindLiveObjects: 0.376800 ms CreateObjectMapping: 0.274400 ms MarkObjects: 8.616800 ms  DeleteObjects: 0.205100 ms)
+
+[WdwJumpgateTransfer] Setup() called - Window registered with WindowManager
+[WdwJumpgateTransfer] Init() - Starting initialization...
+[WdwJumpgateTransfer] Looking for UI elements in transform: wdwJumpgateTransfer
+[WdwJumpgateTransfer] lblMessageText found: True
+[WdwJumpgateTransfer] WaitingAnimation found: True
+[WdwJumpgateTransfer] BackgroundScreenshot found: True
+[WdwJumpgateTransfer] Init() complete
+[WdwJumpgateTransfer] ✓ Found UIPanel - window will be visible
+22-01:35:49.144 20_35 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+22-01:35:49.425 20_35 -LOG- Local Steam player 76561198077703144/'Particlewave'
+Initializing with custom id: 76561198077703144
+22-01:35:51.037 20_35 -LOG- SVDO
+22-01:35:51.078 20_35 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+22-01:35:51.083 20_35 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+22-01:35:51.085 20_35 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+22-01:35:51.092 20_35 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+22-01:35:51.094 20_35 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+22-01:35:51.100 20_35 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+22-01:35:51.101 20_35 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+22-01:35:51.117 20_35 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+22-01:35:51.117 20_35 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+22-01:35:51.133 20_35 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+22-01:35:51.197 20_35 -LOG- Loaded Mod 'EmpyrionScripting': "EmpyrionScripting" (Version: 11.4.1) from folder EmpyrionScripting
+22-01:35:51.200 20_35 -LOG- Loaded Mod 'EPDMod': "EPDMod" (Version: 2) from folder EPD
+22-01:35:51.204 20_35 -LOG- {EmpyrionScripting} EmpyrionScripting Mod started: IModApi Client
+22-01:35:51.211 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:35:51.294 20_35 -LOG- {EmpyrionScripting} ConfigurationChanged/Loaded: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json
+22-01:35:51.300 20_35 -LOG- {EmpyrionScripting} DB ConnectionString:Data Source="F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\..\..\global.db";Mode=ReadOnly;Cache=Shared
+22-01:35:51.301 20_35 -LOG- {EmpyrionScripting} CheckAddOnAssemblies: #0
+22-01:35:51.304 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:35:51.320 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:35:51.320 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:35:51.321 20_35 -LOG- {EmpyrionScripting} SaveGameScript: FileSystemWatcher: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Scripts
+22-01:35:51.327 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-01:35:51.331 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-01:35:51.332 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-01:35:51.332 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-01:35:51.332 20_35 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\DefaultCsCompilerConfiguration.json'
+22-01:35:51.334 20_35 -LOG- {EmpyrionScripting} MainAssemblyLoad: Mif ()
+22-01:35:51.336 20_35 -LOG- {EmpyrionScripting} MainAssemblyLoad: ModApi ()
+22-01:35:51.338 20_35 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Core ()
+22-01:35:51.340 20_35 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Numerics ()
+22-01:35:51.342 20_35 -LOG- {EmpyrionScripting} MainAssemblyLoad: UnityEngine.CoreModule ()
+22-01:35:51.344 20_35 -LOG- {EmpyrionScripting} MainAssemblyLoad: Newtonsoft.Json ()
+22-01:35:51.346 20_35 -LOG- {EmpyrionScripting} GAC:False Mono:True
+22-01:35:51.347 20_35 -LOG- {EmpyrionScripting} StartAllScriptsForPlayfieldServer: InGame:1000ms SaveGame:10000ms 
+22-01:35:51.348 20_35 -LOG- {EmpyrionScripting} EmpyrionScripting Mod init finish
+22-01:35:51.349 20_35 -LOG- {EPDMod} EPD MOD initializing...
+22-01:35:51.350 20_35 -LOG- {EPDMod} EPD Mod IP: 127.0.0.1
+22-01:35:51.350 20_35 -LOG- {EPDMod} EPD Mod Port: 12350
+22-01:35:51.355 20_35 -LOG- {EPDMod} Now listening on port 12350
+22-01:35:51.355 20_35 -LOG- {EPDMod} EPD MOD started.
+22-01:36:05.293 20_36 -LOG- NwS-St: Server started
+22-01:36:05.293 20_36 -LOG- NwS-Ep: Server started
+22-01:36:05.346 20_36 -LOG- Starting SP/MP game
+22-01:36:05.348 20_36 -LOG- Spreading: Instantiate (SAS)
+22-01:36:05.349 20_36 -LOG- Started a new game
+22-01:36:05.355 20_36 -LOG- Playing scenario 'Ascension-Reborn'
+22-01:36:17.065 20_36 -LOG- Integrated 0 modded icons into atlas. Time=11679ms
+[Warning:Hullwalker] Roslyn reference had no file. Substituted mscorlib.
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000016D0B160070.dll
+[Warning:Hullwalker] Roslyn reference had no file. Substituted mscorlib.
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000016FA6ED3020.dll
+22-01:36:27.586 20_36 -LOG- Task Type=messageCollection ThreadId=12768 ManagedId=30
+22-01:36:27.775 20_36 -LOG- Task Type=valuesSet ThreadId=14444 ManagedId=31
+22-01:36:30.068 20_36 -LOG- IdMapping: no name for id ContainerProgenitor01Large found in 'BAO_PRO_RELAY'! Skipping.
+22-01:36:30.068 20_36 -LOG- IdMapping: no name for id LeverProgenitorStand found in 'BAO_PRO_RELAY'! Skipping.
+22-01:36:30.068 20_36 -LOG- IdMapping: no name for id ContainerProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-01:36:30.068 20_36 -LOG- IdMapping: no name for id CommunicatorProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-01:36:38.695 20_36 -LOG- IdMapping: no name for id WeaponMSLaserFactionTalonar found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-01:36:38.695 20_36 -LOG- IdMapping: no name for id ThrusterJetMSRound1x3x1 found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-01:36:40.278 20_36 -LOG- IdMapping: no name for id InteriorBlock found in 'OPV_TraderLight'! Skipping.
+22-01:37:18.023 20_37 -LOG- Init: game=NewGame_3, mode=colorInitialized, global seed=397090, playfield=Abalon
+22-01:37:19.749 20_37 -LOG- Loading 8660 BP headers took 1724ms
+22-01:37:19.861 20_37 -LOG- Copying Sectors.yaml from F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Scenarios/Ascension-Reborn/Sectors to F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3/Sectors
+22-01:37:20.486 20_37 -LOG- Task Type=colorInitialized ThreadId=7220 ManagedId=33
+22-01:37:25.947 20_37 -ERR- Did not find a position in space for POI using RadialInfo, switching to random position! (1)
+22-01:37:25.962 20_37 -ERR- Did not find a position in space for POI using RadialInfo, switching to random position! (1)
+22-01:37:25.962 20_37 -ERR- Did not find a position in space for POI using RadialInfo, switching to random position! (1)
+22-01:37:25.962 20_37 -ERR- Did not find a position in space for POI using RadialInfo, switching to random position! (1)
+22-01:37:25.962 20_37 -ERR- Did not find a position in space for POI using RadialInfo, switching to random position! (1)
+22-01:37:44.961 20_37 -LOG- Loaded sector file F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3/Sectors/Sectors.yaml with 1749 playfields, needed 25097ms
+22-01:37:46.216 20_37 -LOG- Generating stars=79062 took 1071
+22-01:37:46.222 20_37 -LOG- Caching of BAI Behavior trees: 5 ms  Memory: 0.301 MB
+22-01:37:46.288 20_37 -LOG- Thread 'SortMemory1' ThreadId=9552 ManagedId=34
+22-01:37:46.288 20_37 -LOG- Thread 'SortMemory3' ThreadId=19600 ManagedId=36
+22-01:37:46.288 20_37 -LOG- Thread 'SortMemory2' ThreadId=14048 ManagedId=35
+22-01:37:46.288 20_37 -LOG- Thread 'SortMemory4' ThreadId=11408 ManagedId=37
+22-01:37:46.289 20_37 -LOG- Thread 'SortMemory5' ThreadId=14780 ManagedId=38
+22-01:37:46.289 20_37 -LOG- Thread 'SortMemory6' ThreadId=14492 ManagedId=39
+22-01:37:46.289 20_37 -LOG- Thread 'SortMemory7' ThreadId=15512 ManagedId=40
+22-01:37:46.289 20_37 -LOG- Thread 'SortMemory8' ThreadId=17836 ManagedId=41
+22-01:37:46.290 20_37 -LOG- Thread 'SortMemory9' ThreadId=18196 ManagedId=42
+22-01:37:46.290 20_37 -LOG- Thread 'SortMemory10' ThreadId=3900 ManagedId=43
+22-01:37:46.303 20_37 -LOG- Loading playfield 'Abalon'
+22-01:37:51.558 20_37 -LOG- [PlanetGen] Total planet generation Abalon (TemperateStarter) size 4 took 5247ms !!! Stamp DB is included in loading time !!!
+22-01:37:53.373 20_37 -LOG- [PlanetGen] Total planet generation Abalon Moon (MoonStarter) size 3 took 1580ms 
+22-01:37:53.770 20_37 -LOG- [PlanetGen] Total planet generation Abalon Moon 1 (Eerie Moon) size 2 took 293ms 
+22-01:37:53.865 20_37 -LOG- RandomPlacer: StartBiome center: 0, 0, planet size class: 4
+22-01:37:53.915 20_37 -LOG- RandomPlacer PlacePois: Needed 1000 iterations to place
+22-01:37:54.224 20_37 -LOG- RandomPlacer PlacePois: Needed 1555 iterations to place
+22-01:37:54.533 20_37 -LOG- [SSGUIPoi] RandomPlacer PlacePois: 12 of 321 POIs could not be placed: BA_CrashedCV_DSE_Part2 (CrashedShip), RBA_TribalVillageWood_2 (TribalVillageWoodStoryRG), RBA_MonumentStory (RuinsTribalTowerRG), RBA_AlienTowerSmallStory2 (AlienTowerNewStory), RBA_XenuFuelStorage (XenuMainRG), BAN_NestStarter (EggsStarter), RBA_TribalVillageWood_3 (TribalVillageWoodStoryRG), RBA_MonumentStory (RuinsTribalTowerRG), BA_TribalDefense_T1 (TribalDefence), RBA_AlienTowerSmallStory2 (AlienTowerNewStory), Eden_BAF_UnknownFloating (ArtifactsFloating), RBA_XenuAdvVehiclePort (XenuAuxT2RG), 
+22-01:37:54.786 20_37 -LOG- Create 'MEC HQ', 1001 took 7ms, spawn took 10ms. Total: 17ms
+22-01:37:54.816 20_37 -LOG- Create 'Drone Base', id=1003, cIdx=3 took 27ms, spawn took 1ms. Total: 28ms
+22-01:37:54.984 20_37 -LOG- Creating and spawning 306 structures took 216ms
+22-01:37:55.941 20_37 -LOG- Task Type=firstMessage ThreadId=15288 ManagedId=49
+Total Presets:0
+22-01:37:58.775 20_37 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:True
+22-01:37:58.776 20_37 -LOG- {EmpyrionScripting} InitGameDependedData [ForceInit:True]:
+AppFolder.Content:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content
+AppFolder.Mod:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Mods
+AppFolder.Root:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+AppFolder.SaveGame:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3
+AppFolder.Dedicated:
+AppFolder.Cache:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache
+AppFolder.ActiveScenario: -> CurrentScenario:
+22-01:37:58.777 20_37 -LOG- {EmpyrionScripting} LocalisationData from 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Extras\Localization.csv'
+22-01:37:58.971 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario:
+22-01:37:58.971 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario: -> 
+22-01:37:58.973 20_37 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping API:[5621]
+22-01:37:58.978 20_37 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping FileF:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3\blocksmap.dat:[5621]
+22-01:37:58.980 20_37 -LOG- {EmpyrionScripting} ReadEcfFiles
+22-01:37:58.980 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: start
+22-01:37:59.004 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: #515
+22-01:37:59.005 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: start
+22-01:37:59.148 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: #2554
+22-01:37:59.148 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: start
+22-01:37:59.207 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: #701
+22-01:37:59.207 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: start
+22-01:37:59.215 20_37 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: #56
+22-01:37:59.215 20_37 -LOG- {EmpyrionScripting} MergeEcfFiles
+22-01:38:05.779 20_38 -LOG- {EmpyrionScripting} BuildIdAndNameAccess
+22-01:38:05.787 20_38 -LOG- {EmpyrionScripting} FlatEcfConfigData
+22-01:38:06.104 20_38 -LOG- {EmpyrionScripting} CalcBlockRessources
+22-01:38:06.142 20_38 -LOG- {EmpyrionScripting} GetHarvestBlockData
+22-01:38:06.155 20_38 -ERR- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: write id name mapping to 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3\Mods\EmpyrionScripting\NameIdMapping.json' : System.IO.DirectoryNotFoundException: Could not find a part of the path "F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Saves\Games\NewGame_3\Mods\EmpyrionScripting\NameIdMapping.json".
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x00164] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) [0x00055] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at System.IO.StreamWriter..ctor (System.String path) [0x00008] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string)
+  at System.IO.File.WriteAllText (System.String path, System.String contents) [0x00026] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at EmpyrionScripting.ConfigEcfAccess.ReadConfigEcf (System.String contentPath, System.String activeScenario, System.String blockMappingFile, Eleon.Modding.IModApi modApi) [0x003ea] in <10a17b65ebb440a5898dfd391d924808>:0 
+22-01:38:06.156 20_38 -LOG- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: #3770 BlockById: #3211 BlockByName: #3255 ParentBlockNames: #1694 BlockIdMapping:[5621] F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3\blocksmap.dat takes:00:00:07.1797553
+22-01:38:06.172 20_38 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:38:06.173 20_38 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:38:06.204 20_38 -LOG- {EmpyrionScripting} StartScripts for Abalon pending
+22-01:38:06.206 20_38 -LOG- Playfield 'Abalon' with type 'planet' class=4 and playfield seed 449888 loaded (19902 ms)
+22-01:38:06.841 20_38 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:38:06.842 20_38 -LOG- {EmpyrionScripting} ConfigurationChanged/Loaded: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json
+22-01:38:06.842 20_38 -LOG- {EmpyrionScripting} DB ConnectionString:Data Source="F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame_3\Mods\EmpyrionScripting\..\..\global.db";Mode=ReadOnly;Cache=Shared
+22-01:38:06.842 20_38 -LOG- {EmpyrionScripting} CheckAddOnAssemblies: #0
+22-01:38:06.846 20_38 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:38:06.846 20_38 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:38:06.847 20_38 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-01:38:06.859 20_38 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory) Unity Root Domain:System.Memory for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at EmpyrionScripting.CsCompiler.CsCompiler.CurrentDomain_AssemblyResolve (System.Object sender, System.ResolveEventArgs args) [0x00052] in <8c580c0b7d5142d4928811d7a553c5dc>:0 
+22-01:38:07.440 20_38 -LOG- Loading PDA yaml data
+22-01:38:09.255 20_38 -LOG- {EmpyrionScripting} Application_GameEntered True
+22-01:38:09.255 20_38 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:False
+22-01:38:09.256 20_38 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+CTAA Standard Mode Enabled
+Shader 'MicroSplat/Planet': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Planet_Base1207366470' not found
+ThreadManager : Start...
+Unloading 6 Unused Serialized files (Serialized files now loaded: 98)
+Lakes:74, Shores:34306/5.6194
+Unloading 3989 unused Assets to reduce memory usage. Loaded Objects now: 166617.
+Total: 910.149200 ms (FindLiveObjects: 11.083300 ms CreateObjectMapping: 8.741600 ms MarkObjects: 885.707200 ms  DeleteObjects: 4.616900 ms)
+
+22-01:38:36.205 20_38 -LOG- {EmpyrionScripting} StartScripts for Abalon
+22-01:38:36.208 20_38 -LOG- {EmpyrionScripting} Player:Particlewave PlayerDriving: 1001:MEC HQ 1002:Zero-G Hub 1003:Drone Base 1004:Broken Antenna 1005:Com-Link 1006:Elaras Capital Vessel 1007:Treasure 1008:Treasure 1009:Treasure 1010:Treasure 1011:Treasure 1012:Treasure 1013:Treasure 1014:Treasure 1015:Treasure 1016:Treasure 1017:Treasure 1018:Treasure 1019:Treasure 1020:Treasure 1021:Treasure 1022:Treasure 1023:Treasure 1024:Treasure 1025:Treasure 1026:Treasure 1027:Treasure 1028:Treasure 1029:Treasure 1030:Treasure 1031:Treasure 1032:Treasure 1033:Treasure 1034:Treasure 1035:Treasure 1036:Treasure 1037:Treasure 1038:Treasure 1039:Treasure 1040:Treasure 1041:Treasure 1042:Treasure 1043:Treasure 1044:Treasure 1045:Farr-Link Wireless 1046:Farr-Link Wireless 1047:Farr-Link Wireless 1048:Farr-Link Wireless 1049:Farr-Link Wireless 1050:Farr-Link Wireless 1051:Farr-Link Wireless 1052:Farr-Link Wireless 1053:Farr-Link Wireless 1054:Farr-Link Wireless 1055:Farr-Link Wireless 1056:Farr-Link Wireless 1057:Farr-Link Wireless 1058:Farr-Link Wireless 1059:Cindarian Camp 1060:Cindarian Camp 1061:Cindarian Camp 1062:Cindarian Camp 1063:Cindarian Camp 1064:Cindarian Camp 1065:Cindarian Camp 1066:Cindarian Camp 1067:Cindarian Camp 1068:Cindarian Camp 1069:Cindarian Camp 1070:Cindarian Camp 1071:Cindarian Camp 1072:Cindarian Camp 1073:Cindarian Camp 1074:Cindarian Camp 1075:Cindarian Camp 1076:Cindarian Camp 1077:Cindarian Camp 1078:Cindarian Camp 1079:Cindarian Camp 1080:Cindarian Camp 1081:Cindarian Camp 1082:Cindarian Camp 1083:Cindarian Camp 1084:Cindarian Camp 1085:Cindarian Camp 1086:Cindarian Camp 1087:Cindarian Camp 1088:Cindarian Camp 1089:Makeshift Cabin 1090:Makeshift Cabin 1091:Makeshift Cabin 1092:Makeshift Cabin 1093:Makeshift Cabin 1094:Makeshift Cabin 1095:Makeshift Cabin 1096:Makeshift Cabin 1097:Makeshift Cabin 1098:Makeshift Cabin 1099:Makeshift Cabin 1100:Makeshift Cabin 1101:Makeshift Cabin 1102:Mercy Hospital 1103:Mercy Hospital 1104:Wreckage 1105:Wreckage 1106:Wreckage 1107:Terran v1 1108:Terran v3 1109:Terran v1 1110:Abandoned House 1111:Beach House-BA 1112:Beach House-BA 1113:Terran v3 1114:Abandoned House 1115:Abandoned House 1116:Terran v1 1117:Terran v1 1118:Terran v3 1119:Abandoned Hunting Lodge 1120:Abandoned Hunting Lodge 1121:Abandoned Hunting Lodge 1122:Abandoned Hunting Lodge 1123:Abandoned Depot 1124:Abandoned Drone Base 1125:Abandoned Factory 1126:Abandoned Archaeological Site 1127:Supermarket 1128:Large Power Station 1129:Advanced Power Station 1130:Battlement 1131:Weapons Bunker 1132:Major Vehicle Port 1133:AscXenuDroneBaseStarter 1134:Advanced Listening Post 1135:Battlement 1136:Open Hunting Lodge 1137:Open Hunting Lodge 1138:Open Hunting Lodge 1139:Open Hunting Lodge 1140:Open Hunting Lodge 1141:Open Hunting Lodge 1142:Open Hunting Lodge 1143:Open Hunting Lodge 1144:Open Hunting Lodge 1145:Open Hunting Lodge 1146:Damaged Hoverbike 1147:Damaged Hoverbike 1148:Damaged Hoverbike 1149:Portal Hub 1150:Iron Survey 1151:Silicon Survey 1152:Copper Survey 1153:Origin Capital 1154:Damaged UCH Dart 1155:Damaged UCH Dart 1156:Iron Survey 1157:Iron Survey 1158:Silicon Survey 1159:Silicon Survey 1160:Copper Survey 1161:Peculiar nest 1162:Spider Nest 1163:Spider Nest 1164:AscXenuDroneBaseStarter 1165:Bazaar 1166:Ziggurat 1167:Horde Night 1168:Horde Mission 1169:Waste Processing 1170:Sanctuary 1171:Trade Station 1172:Assembly Line 1173:Habitat 1174:Offices 1175:Securibot Alpha 1176:Survey Tower 1177:Village 1178:Village 1179:Group Horde Night 1180:Guard Post 1181:Elder's Tomb 1182:Destroyed Mining Towers 1183:Broken Radar 1184:Submerged Tank 1185:Submerged Tank 1186:Ruined Landing Pad 1187:Ruined Landing Pad 1188:Old Tank Station 1189:Submerged Tank 1190:Destroyed Shelter 1191:Old Tank Station 1192:Old Tank Station 1193:Unknown Artifact 1194:Weapons Bunker 1195:Iron Survey 1196:Iron Survey 1197:Iron Survey 1198:Iron Survey 1199:Iron Survey 1200:Iron Survey 1201:Iron Survey 1202:Iron Survey 1203:Iron Survey 1204:Silicon Survey 1205:Silicon Survey 1206:Silicon Survey 1207:Silicon Survey 1208:Silicon Survey 1209:Silicon Survey 1210:Silicon Survey 1211:Copper Survey 1212:Copper Survey 1213:Copper Survey 1214:Copper Survey 1215:Copper Survey 1216:Copper Survey 1217:Copper Survey 1218:Player Floating Island 1219:Player Floating Island 1220:Player Floating Island 1221:Floating_Island 1222:Player Floating Island 1223:Player Floating Island 1224:Player Floating Island 1225:Floating_Island 1226:Wreckage 1227:Wreckage 1228:Wreckage 1229:Wreckage 1230:Wreckage 1231:Wreckage 1232:Wreckage 1233:Wreckage 1234:Makeshift Watchpost 1235:Makeshift Watchpost 1236:Makeshift Watchpost 1237:Unknown Obelisk 1238:Unknown Obelisk 1239:Unknown Obelisk 1240:Unknown Obelisk 1241:Unknown Obelisk 1242:Unknown Obelisk 1243:Unknown Object 1244:Survivor Camp 1245:Survivor Camp 1246:Survivor Camp 1247:Survivor Camp 1248:Survivor Camp 1249:Survivor Camp 1250:Survivor Camp 1251:Survivor Camp 1252:Survivor Camp 1253:Survivor Camp 1254:Survivor Camp 1255:Survivor Camp 1256:Survivor Camp 1257:Survivor Camp 1258:Survivor Camp 1259:Survivor Camp 1260:Survivor Camp 1261:Survivor Camp 1262:Survivor Camp 1263:Survivor Camp 1264:Survivor Camp 1265:Survivor Camp 1266:Survivor Camp 1267:Survivor Camp 1268:Survivor Camp 1269:Survivor Camp 1270:Survivor Camp 1271:Survivor Camp 1272:Survivor Camp 1273:Survivor Camp 1274:Survivor Camp 1275:Survivor Camp 1276:Survivor Camp 1277:Survivor Camp 1278:Survivor Camp 1279:Survivor Camp 1280:Survivor Camp 1281:Survivor Camp 1282:Survivor Camp 1283:Survivor Camp 1284:Survivor Camp 1285:Survivor Camp 1286:Survivor Camp 1287:Survivor Camp 1288:Survivor Camp 1289:Survivor Camp 1290:Survivor Camp 1291:Survivor Camp 1292:Survivor Camp 1293:Survivor Camp 1294:Survivor Camp 1295:Survivor Camp 1296:Survivor Camp 1297:Survivor Camp 1298:Survivor Camp 1299:Survivor Camp 1300:Survivor Camp 1301:Survivor Camp 1302:Crashed Shuttle 1303:Small Wreckage 1304:Ancient Tower 1305:Damaged Alien Tower 1306:Alien Watchtower 1307:Particlewave 1309:asc_AsgardDrone 1310:asc_AsgardDrone
+22-01:38:51.354 20_38 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Warning:Hullwalker] Roslyn reference had no file. Substituted mscorlib.
+22-01:39:23.213 20_39 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.CodeAnalysis.CSharp.resources) Unity Root Domain:Microsoft.CodeAnalysis.CSharp.resources for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.CodeAnalysis.CSharp.resources' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.CodeAnalysis.CSharp.resources'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at EmpyrionScripting.CsCompiler.CsCompiler.CurrentDomain_AssemblyResolve (System.Object sender, System.ResolveEventArgs args) [0x00052] in <8c580c0b7d5142d4928811d7a553c5dc>:0 
+22-01:39:23.219 20_39 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.CodeAnalysis.CSharp.resources) Unity Root Domain:Microsoft.CodeAnalysis.CSharp.resources for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.CodeAnalysis.CSharp.resources' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.CodeAnalysis.CSharp.resources'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at EmpyrionScripting.CsCompiler.CsCompiler.CurrentDomain_AssemblyResolve (System.Object sender, System.ResolveEventArgs args) [0x00052] in <8c580c0b7d5142d4928811d7a553c5dc>:0 
+(160,116): error CS0246: The type or namespace name 'Color' could not be found (are you missing a using directive or an assembly reference?)
+(161,150): error CS0246: The type or namespace name 'Color' could not be found (are you missing a using directive or an assembly reference?)
+(24,5): error CS1069: The type name 'Debug' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(25,5): error CS1069: The type name 'Debug' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(26,5): error CS1069: The type name 'Debug' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(62,5): error CS0246: The type or namespace name 'Color' could not be found (are you missing a using directive or an assembly reference?)
+(126,69): error CS1069: The type name 'Random' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(160,142): error CS0012: The type 'Color' is defined in an assembly that is not referenced. You must add a reference to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'.
+(161,199): error CS0012: The type 'Color' is defined in an assembly that is not referenced. You must add a reference to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'.
+22-01:39:23.234 20_39 -ERR- There was an error compiling the script, trying to compile again. If the error persists it will be issued again, if not please ignore the preceding error.
+(160,116): error CS0246: The type or namespace name 'Color' could not be found (are you missing a using directive or an assembly reference?)
+(161,150): error CS0246: The type or namespace name 'Color' could not be found (are you missing a using directive or an assembly reference?)
+(24,5): error CS1069: The type name 'Debug' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(25,5): error CS1069: The type name 'Debug' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(26,5): error CS1069: The type name 'Debug' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(62,5): error CS0246: The type or namespace name 'Color' could not be found (are you missing a using directive or an assembly reference?)
+(126,69): error CS1069: The type name 'Random' could not be found in the namespace 'UnityEngine'. This type has been forwarded to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' Consider adding a reference to that assembly.
+(160,142): error CS0012: The type 'Color' is defined in an assembly that is not referenced. You must add a reference to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'.
+(161,199): error CS0012: The type 'Color' is defined in an assembly that is not referenced. You must add a reference to assembly 'UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'.
+22-01:39:23.298 20_39 -ERR- Error compiling dialogue logic in state 'Asc_VM_AscensionUnChained_Introduction'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Soldier1'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Marksman1'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Agent1'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Vanguard1'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Specialist1'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Engineer1'
+22-01:39:31.466 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Diplomat1'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_DemolitionsExpert1'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Botanist1'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Merchant1'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Prospector1'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Cryptographer1'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Soldier2'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Soldier3'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Marksman2'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Marksman3'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Agent2'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Agent3'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Vanguard2'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Vanguard3'
+22-01:39:31.467 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Specialist2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Specialist3'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Engineer2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Engineer3'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Diplomat2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Diplomat3'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_DemolitionsExpert2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_DemolitionsExpert3'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Botanist2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Botanist3'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Merchant2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Merchant3'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Prospector2'
+22-01:39:31.468 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Prospector3'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Cryptographer2'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Cryptographer3'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:LJ9039'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:LJ9040'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:SM_IlmarinenFinal_End'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:CS_FortressCommander_02'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Class_System_Elite'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_UCHNResearchShip_Mission1'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_UCHNResearchShip_Mission2'
+22-01:39:31.469 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_UCHNResearchShip_Mission3'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_Explore1_Mission1'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_Explore1_Mission2'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_Explore1_Mission3'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Quest_Fishing_Instructions'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:DF_ResearchHQ_ComponentsDelivered'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:DF_LillyEnd_AfterObinski'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:DF_LillyEnd_AfterObinski'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_WaterSetup_Greet'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:Eden_WaterSurveyV2_Greet'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:asc_tlc_ShuttleChoice_A'
+22-01:39:31.470 20_39 -ERR- Cannot process 'DialogOption' event for action 'CAA_DialogOption_T:-_N:asc_tlc_ShuttleChoice_B'
+22-01:39:43.779 20_39 -LOG- Weather: Clear
+22-01:39:51.358 20_39 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
