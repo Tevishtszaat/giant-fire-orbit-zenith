@@ -1,0 +1,694 @@
+Mono path[0] = 'F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/Managed'
+Mono config path = 'F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/MonoBleedingEdge/etc'
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-0000020619756CB0.dll
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-000002062054D040.dll
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+Initialize engine version: 2022.3.62f2 (7670c08855a9)
+[Subsystems] Discovering subsystems at path F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon RX 580 2048SP (ID=0x6fdf)
+    Vendor:   ATI
+    VRAM:     8135 MB
+    Driver:   31.0.21924.61
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.216 seconds
+- Finished resetting the current domain, in  0.001 seconds
+Shader 'Nature/Terrain/Diffuse': dependency 'Tree0' shader 'Hidden/TerrainEngine/BillboardTree' not found
+Shader 'MicroSplat/Terrain': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Terrain_Base1657210656' not found
+D3D11 device created for Microsoft Media Foundation video decoding.
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+[Message:   BepInEx] BepInEx 5.4.23.6 - Empyrion (10/8/2025 10:52:02 PM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.6]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.3.8]
+[Info   :Hullwalker] Mod folders: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Preloaded CsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\CsCompiler.dll
+[Info   :Hullwalker] Preloaded EcfParser -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EcfParser.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApi.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiBroker -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiBroker.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiDefinitions -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiDefinitions.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiModBase -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiModBase.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiTools -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiTools.dll
+[Info   :Hullwalker] Resolved EmpyrionScripting.Interface.dll
+[Info   :Hullwalker] EmpyrionScripting resolve will use the already loaded assembly.
+[Info   :Hullwalker] Preloaded EmpyrionScripting -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.dll
+[Info   :Hullwalker] Preloaded Handlebars -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Handlebars.dll
+[Info   :Hullwalker] Preloaded Humanizer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Humanizer.dll
+[Info   :Hullwalker] Preloaded Microsoft.Bcl.AsyncInterfaces -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Bcl.AsyncInterfaces.dll
+[Info   :Hullwalker] Preloaded Microsoft.Data.Sqlite -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Data.Sqlite.dll
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Preloaded RoslynCsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\RoslynCsCompiler.dll
+[Info   :Hullwalker] Preloaded SQLitePCLRaw.core -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLitePCLRaw.core.dll
+[Info   :Hullwalker] Preloaded YamlDotNet -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\YamlDotNet.dll
+[Info   :Hullwalker] Hullwalker 1.3.8 loaded. Stand on a vessel. F9 toggles.
+[Info   :Hullwalker] Camera hook installed.
+[Message:   BepInEx] Chainloader startup complete
+[3D WebView] Using Vuplex 3D WebView for Windows v4.15 
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+UnloadTime: 4.161200 ms
+[3D WebView] System info (used by Vuplex support):
+Unity version: 2022.3.62f2
+Development build: False
+OS version: Windows 10  (10.0.19045) 64bit
+Device model: Aspire GX-785 (Acer)
+Graphics API: Direct3D11
+Rendering threading mode: LegacyJobified
+Render pipeline: default
+SRP Batcher: False
+22-06:10:28.801 01_10 -LOG- GameLoader.Awake Jobs: 5
+22-06:10:28.811 01_10 -LOG- *************************************************************************
+22-06:10:28.811 01_10 -LOG- Empyrion - Galactic Survival
+22-06:10:28.811 01_10 -LOG- Version: v1.20.1
+22-06:10:28.811 01_10 -LOG- Build: 5232
+22-06:10:28.811 01_10 -LOG- Platform: Win, 64 Bit
+22-06:10:28.811 01_10 -LOG- OS: Windows 10  (10.0.19045) 64bit
+22-06:10:28.811 01_10 -LOG- DRAM: 32710
+22-06:10:28.811 01_10 -LOG- CPU: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+22-06:10:28.811 01_10 -LOG- Freq: 3600
+22-06:10:28.811 01_10 -LOG- Cores: 8
+22-06:10:28.811 01_10 -LOG- Gfx: AMD Radeon RX 580 2048SP
+22-06:10:28.811 01_10 -LOG- VRAM: 8135
+22-06:10:28.812 01_10 -LOG- SL: 5
+22-06:10:28.812 01_10 -LOG- Force DX9: False
+22-06:10:28.812 01_10 -LOG- Instancing: True
+22-06:10:28.812 01_10 -LOG- TimeZone: -05:00
+22-06:10:28.812 01_10 -LOG- Culture: en-US
+22-06:10:28.812 01_10 -LOG- Last build: 0
+22-06:10:28.813 01_10 -LOG- Build: Release (messageLength)
+22-06:10:28.815 01_10 -LOG- MainThreadId: 3836
+22-06:10:28.815 01_10 -LOG- *************************************************************************
+22-06:10:28.822 01_10 -LOG- AppPath: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+22-06:10:28.822 01_10 -LOG- Clearing playfields cache folder F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache as build number changed from 0 to 5232
+22-06:10:28.822 01_10 -LOG-   Deleting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache\NewGame/Playfields
+[Info   :Hullwalker] Camera hook live.
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] HUD bar created, font LegacyRuntime
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+[PhysX] Initialized MultithreadedTaskDispatcher with 6 workers.
+UnloadTime: 5.581100 ms
+22-06:10:29.540 01_10 -LOG- NwS-Ep: Init
+22-06:10:29.809 01_10 -LOG- Args: Client/Empyrion.exe -steam -popupwindow -logFile ../Logs/5232/Client_261122-011024-16.log
+22-06:10:29.851 01_10 -LOG- Screen: Transferred resolution 1280x720
+22-06:10:29.851 01_10 -LOG- Screen: Set own FS mode Windowed
+Unloading 440 unused Assets to reduce memory usage. Loaded Objects now: 9206.
+Total: 9.723400 ms (FindLiveObjects: 0.379600 ms CreateObjectMapping: 0.300000 ms MarkObjects: 8.755900 ms  DeleteObjects: 0.287600 ms)
+
+[WdwJumpgateTransfer] Setup() called - Window registered with WindowManager
+[WdwJumpgateTransfer] Init() - Starting initialization...
+[WdwJumpgateTransfer] Looking for UI elements in transform: wdwJumpgateTransfer
+[WdwJumpgateTransfer] lblMessageText found: True
+[WdwJumpgateTransfer] WaitingAnimation found: True
+[WdwJumpgateTransfer] BackgroundScreenshot found: True
+[WdwJumpgateTransfer] Init() complete
+[WdwJumpgateTransfer] ✓ Found UIPanel - window will be visible
+22-06:10:32.836 01_10 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+22-06:10:33.085 01_10 -LOG- Local Steam player 76561198077703144/'Particlewave'
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+Initializing with custom id: 76561198077703144
+22-06:10:34.828 01_10 -LOG- SVDO
+22-06:10:34.875 01_10 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+22-06:10:34.876 01_10 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+22-06:10:34.877 01_10 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+22-06:10:34.883 01_10 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+22-06:10:34.884 01_10 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+22-06:10:34.899 01_10 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+22-06:10:34.900 01_10 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+22-06:10:34.963 01_10 -LOG- Loaded Mod 'EmpyrionScripting': "EmpyrionScripting" (Version: 11.4.1) from folder EmpyrionScripting
+[Info   :Hullwalker] Resolved Network.dll
+22-06:10:34.973 01_10 -LOG- Loaded Mod 'EPDMod': "EPDMod" (Version: 2) from folder EPD
+22-06:10:34.977 01_10 -LOG- {EmpyrionScripting} EmpyrionScripting Mod started: IModApi Client
+22-06:10:34.984 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:10:35.067 01_10 -LOG- {EmpyrionScripting} ConfigurationChanged/Loaded: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json
+22-06:10:35.073 01_10 -LOG- {EmpyrionScripting} DB ConnectionString:Data Source="F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\..\..\global.db";Mode=ReadOnly;Cache=Shared
+22-06:10:35.074 01_10 -LOG- {EmpyrionScripting} CheckAddOnAssemblies: #0
+22-06:10:35.077 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:10:35.092 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:10:35.092 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:10:35.093 01_10 -LOG- {EmpyrionScripting} SaveGameScript: FileSystemWatcher: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Scripts
+22-06:10:35.098 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-06:10:35.103 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-06:10:35.104 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-06:10:35.104 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+22-06:10:35.104 01_10 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\DefaultCsCompilerConfiguration.json'
+22-06:10:35.106 01_10 -LOG- {EmpyrionScripting} MainAssemblyLoad: Mif ()
+22-06:10:35.108 01_10 -LOG- {EmpyrionScripting} MainAssemblyLoad: ModApi ()
+22-06:10:35.110 01_10 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Core ()
+22-06:10:35.112 01_10 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Numerics ()
+22-06:10:35.114 01_10 -LOG- {EmpyrionScripting} MainAssemblyLoad: UnityEngine.CoreModule ()
+22-06:10:35.116 01_10 -LOG- {EmpyrionScripting} MainAssemblyLoad: Newtonsoft.Json ()
+22-06:10:35.118 01_10 -LOG- {EmpyrionScripting} GAC:False Mono:True
+22-06:10:35.119 01_10 -LOG- {EmpyrionScripting} StartAllScriptsForPlayfieldServer: InGame:1000ms SaveGame:10000ms 
+22-06:10:35.121 01_10 -LOG- {EmpyrionScripting} EmpyrionScripting Mod init finish
+22-06:10:35.121 01_10 -LOG- {EPDMod} EPD MOD initializing...
+22-06:10:35.122 01_10 -LOG- {EPDMod} EPD Mod IP: 127.0.0.1
+22-06:10:35.123 01_10 -LOG- {EPDMod} EPD Mod Port: 12350
+22-06:10:35.128 01_10 -LOG- {EPDMod} Now listening on port 12350
+22-06:10:35.128 01_10 -LOG- {EPDMod} EPD MOD started.
+[Warning:Hullwalker] Unity.InputSystem is not loaded and not on disk. EmpyrionScripting's LoadFrom would throw.
+22-06:10:35.136 01_10 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+22-06:10:35.137 01_10 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+22-06:10:35.145 01_10 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+22-06:10:41.004 01_10 -LOG- NwS-St: Server started
+22-06:10:41.004 01_10 -LOG- NwS-Ep: Server started
+22-06:10:41.056 01_10 -LOG- Starting SP/MP game
+22-06:10:41.058 01_10 -LOG- Spreading: Instantiate (SAS)
+22-06:10:41.068 01_10 -LOG- Save game version v1.20.1, Build 5232
+22-06:10:41.077 01_10 -LOG- Playing scenario 'Ascension-Reborn'
+22-06:10:52.748 01_10 -LOG- Integrated 0 modded icons into atlas. Time=11637ms
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-000002061A62F340.dll
+Fallback handler could not load library F:/SteamLibrary/steamapps/common/Empyrion - Galactic Survival/Client/Empyrion_Data/MonoBleedingEdge/data-00000208D91181E0.dll
+[Info   :     Trace] SQLite error (1): duplicate column name: pfid in "ALTER TABLE StructuresHistory ADD COLUMN pfid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: tpentityid in "ALTER TABLE TerrainPlaceables ADD COLUMN tpentityid INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: travly in "ALTER TABLE PlayerStatistics ADD COLUMN travly REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: travau in "ALTER TABLE PlayerStatistics ADD COLUMN travau REAL DEFAULT 0"
+[Info   :     Trace] SQLite error (1): duplicate column name: fsize in "ALTER TABLE LoginLogoff ADD COLUMN fsize INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: valuestr in "ALTER TABLE DialogueVars ADD COLUMN valuestr TEXT"
+[Info   :     Trace] SQLite error (1): duplicate column name: hitasks in "ALTER TABLE PerformanceData ADD COLUMN hitasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: lotasks in "ALTER TABLE PerformanceData ADD COLUMN lotasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: dbtasks in "ALTER TABLE PerformanceData ADD COLUMN dbtasks INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue0 in "ALTER TABLE PerformanceData ADD COLUMN queue0 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue1 in "ALTER TABLE PerformanceData ADD COLUMN queue1 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue2 in "ALTER TABLE PerformanceData ADD COLUMN queue2 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: queue3 in "ALTER TABLE PerformanceData ADD COLUMN queue3 INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: type in "ALTER TABLE PerformanceNWPackages ADD COLUMN type INTEGER"
+[Info   :     Trace] SQLite error (1): duplicate column name: maxtranscost in "ALTER TABLE Marketplace ADD COLUMN maxtranscost INTEGER DEFAULT 0"
+22-06:11:02.948 01_11 -LOG- Task Type=valuesSet ThreadId=11880 ManagedId=29
+22-06:11:03.122 01_11 -LOG- IdMapping: no name for id ContainerProgenitor01Large found in 'BAO_PRO_RELAY'! Skipping.
+22-06:11:03.122 01_11 -LOG- IdMapping: no name for id LeverProgenitorStand found in 'BAO_PRO_RELAY'! Skipping.
+22-06:11:03.122 01_11 -LOG- IdMapping: no name for id ContainerProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-06:11:03.122 01_11 -LOG- IdMapping: no name for id CommunicatorProgenitor01 found in 'BAO_PRO_RELAY'! Skipping.
+22-06:11:03.570 01_11 -LOG- IdMapping: no name for id WeaponMSLaserFactionTalonar found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-06:11:03.570 01_11 -LOG- IdMapping: no name for id ThrusterJetMSRound1x3x1 found in 'CV_TalonarModScoutPlayer'! Skipping.
+22-06:11:03.654 01_11 -LOG- IdMapping: no name for id InteriorBlock found in 'OPV_TraderLight'! Skipping.
+22-06:11:05.609 01_11 -LOG- Init: game=NewGame, mode=colorInitialized, global seed=678169, playfield=Abalon
+22-06:11:07.218 01_11 -LOG- Loading 8660 BP headers took 1607ms
+22-06:11:12.887 01_11 -LOG- Loaded sector file F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame/Sectors/Sectors.yaml with 1749 playfields, needed 5557ms
+22-06:11:13.926 01_11 -LOG- Generating stars=75405 took 1022
+22-06:11:13.934 01_11 -LOG- Caching of BAI Behavior trees: 6 ms  Memory: 0.281 MB
+22-06:11:14.035 01_11 -LOG- Task Type=messageCollection ThreadId=17420 ManagedId=30
+22-06:11:14.046 01_11 -LOG- Thread 'SortMemory1' ThreadId=20284 ManagedId=31
+22-06:11:14.046 01_11 -LOG- Thread 'SortMemory2' ThreadId=3856 ManagedId=32
+22-06:11:14.046 01_11 -LOG- Thread 'SortMemory3' ThreadId=16044 ManagedId=33
+22-06:11:14.046 01_11 -LOG- Thread 'SortMemory4' ThreadId=13440 ManagedId=34
+22-06:11:14.048 01_11 -LOG- Thread 'SortMemory5' ThreadId=2836 ManagedId=35
+22-06:11:14.048 01_11 -LOG- Thread 'SortMemory6' ThreadId=13824 ManagedId=36
+22-06:11:14.048 01_11 -LOG- Thread 'SortMemory7' ThreadId=18764 ManagedId=37
+22-06:11:14.048 01_11 -LOG- Thread 'SortMemory8' ThreadId=14460 ManagedId=38
+22-06:11:14.048 01_11 -LOG- Thread 'SortMemory9' ThreadId=1684 ManagedId=39
+22-06:11:14.048 01_11 -LOG- Thread 'SortMemory10' ThreadId=3732 ManagedId=40
+22-06:11:14.072 01_11 -LOG- Loading playfield 'Abalon'
+22-06:11:17.415 01_11 -LOG- [PlanetGen] Total planet generation Abalon (TemperateStarter) size 4 took 3333ms !!! Stamp DB is included in loading time !!!
+22-06:11:18.025 01_11 -LOG- [PlanetGen] Total planet generation Abalon Moon (MoonStarter) size 2 took 423ms 
+22-06:11:18.381 01_11 -LOG- [PlanetGen] Total planet generation Abalon Moon 1 (Eerie Moon) size 2 took 266ms 
+22-06:11:18.676 01_11 -LOG- Create 'MEC HQ', 1001 took 6ms, spawn took 69ms. Total: 75ms
+22-06:11:18.722 01_11 -LOG- Create 'asc_AsgardDrone', 1292 took 33ms, spawn took 0ms. Total: 33ms
+22-06:11:18.735 01_11 -LOG- Create 'GlidingOverseer', 1273 took 11ms, spawn took 0ms. Total: 11ms
+22-06:11:18.754 01_11 -LOG- Create 'Drone Base', id=1003, cIdx=3 took 17ms, spawn took 2ms. Total: 19ms
+22-06:11:18.765 01_11 -LOG- Creating and spawning 272 structures took 163ms
+22-06:11:19.107 01_11 -LOG- Task Type=colorInitialized ThreadId=13884 ManagedId=43
+22-06:11:19.438 01_11 -LOG- Task Type=firstMessage ThreadId=15688 ManagedId=44
+Total Presets:0
+22-06:11:19.547 01_11 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:True
+22-06:11:19.548 01_11 -LOG- {EmpyrionScripting} InitGameDependedData [ForceInit:True]:
+AppFolder.Content:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content
+AppFolder.Mod:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Mods
+AppFolder.Root:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+AppFolder.SaveGame:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame
+AppFolder.Dedicated:
+AppFolder.Cache:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache
+AppFolder.ActiveScenario: -> CurrentScenario:
+22-06:11:19.548 01_11 -LOG- {EmpyrionScripting} LocalisationData from 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Extras\Localization.csv'
+22-06:11:19.671 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario:
+22-06:11:19.671 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario: -> 
+22-06:11:19.673 01_11 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping API:[5621]
+22-06:11:19.677 01_11 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping FileF:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat:[5621]
+22-06:11:19.678 01_11 -LOG- {EmpyrionScripting} ReadEcfFiles
+22-06:11:19.679 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: start
+22-06:11:19.697 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: #515
+22-06:11:19.697 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: start
+22-06:11:19.820 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: #2554
+22-06:11:19.820 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: start
+22-06:11:19.913 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: #701
+22-06:11:19.913 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: start
+22-06:11:19.915 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: #56
+22-06:11:19.915 01_11 -LOG- {EmpyrionScripting} MergeEcfFiles
+22-06:11:26.596 01_11 -LOG- {EmpyrionScripting} BuildIdAndNameAccess
+22-06:11:26.603 01_11 -LOG- {EmpyrionScripting} FlatEcfConfigData
+22-06:11:26.846 01_11 -LOG- {EmpyrionScripting} CalcBlockRessources
+22-06:11:26.888 01_11 -LOG- {EmpyrionScripting} GetHarvestBlockData
+22-06:11:26.901 01_11 -LOG- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: #3770 BlockById: #3211 BlockByName: #3255 ParentBlockNames: #1694 BlockIdMapping:[5621] F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat takes:00:00:07.2273575
+22-06:11:26.918 01_11 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:11:26.919 01_11 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:11:26.919 01_11 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:11:26.948 01_11 -LOG- {EmpyrionScripting} StartScripts for Abalon pending
+22-06:11:26.950 01_11 -LOG- Playfield 'Abalon' with type 'planet' class=4 and playfield seed 456846 loaded (12877 ms)
+22-06:11:27.475 01_11 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory) Unity Root Domain:System.Memory for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at (wrapper dynamic-method) EmpyrionScripting.CsCompiler.CsCompiler.DMD<EmpyrionScripting.CsCompiler.CsCompiler::CurrentDomain_AssemblyResolve>(EmpyrionScripting.CsCompiler.CsCompiler,object,System.ResolveEventArgs)
+22-06:11:27.785 01_11 -LOG- Loading PDA yaml data
+22-06:11:29.673 01_11 -LOG- {EmpyrionScripting} Application_GameEntered True
+22-06:11:29.673 01_11 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:False
+22-06:11:29.674 01_11 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+CTAA Standard Mode Enabled
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+Shader 'MicroSplat/Planet': dependency 'BaseMapShader' shader 'Hidden/MicroSplat/Planet_Base1207366470' not found
+ThreadManager : Start...
+Unloading 6 Unused Serialized files (Serialized files now loaded: 98)
+Lakes:68, Shores:35449/6.6926
+22-06:11:41.765 01_11 -WRN- Drone transform: [GlidingOverseer_1273] prefab doesnt of have its [Turret] component set correctly -> no weapon activated
+Unloading 5490 unused Assets to reduce memory usage. Loaded Objects now: 249103.
+Total: 1110.971500 ms (FindLiveObjects: 18.109500 ms CreateObjectMapping: 14.242100 ms MarkObjects: 1069.097200 ms  DeleteObjects: 9.522400 ms)
+
+22-06:11:56.949 01_11 -LOG- {EmpyrionScripting} StartScripts for Abalon
+22-06:11:56.952 01_11 -LOG- {EmpyrionScripting} Player:Particlewave PlayerDriving: 1001:MEC HQ 1006:Elaras Capital Vessel 1007:Treasure 1010:Treasure 1011:Treasure 1012:Treasure 1013:Treasure 1014:Treasure 1016:Treasure 1017:Treasure 1019:Treasure 1022:Treasure 1023:Treasure 1024:Farr-Link Wireless 1025:Farr-Link Wireless 1026:Farr-Link Wireless 1027:Farr-Link Wireless 1028:Farr-Link Wireless 1029:Farr-Link Wireless 1030:Farr-Link Wireless 1031:Farr-Link Wireless 1033:Cindarian Camp 1035:Cindarian Camp 1036:Cindarian Camp 1037:Cindarian Camp 1038:Cindarian Camp 1039:Cindarian Camp 1040:Cindarian Camp 1041:Cindarian Camp 1042:Cindarian Camp 1043:Cindarian Camp 1044:Cindarian Camp 1045:Cindarian Camp 1065:Abandoned House 1067:Terran v3 1069:Terran v3 1082:Abandoned Depot 1083:Abandoned Mine 1084:Abandoned Factory 1085:Abandoned Drone Base 1086:Supermarket 1087:Listening Station 1088:Major Vehicle Port 1089:Battlement 1090:Weapons Bunker 1091:Temple 1093:Temple 1094:Battlement 1095:Open Hunting Lodge 1096:Open Hunting Lodge 1097:Open Hunting Lodge 1098:Open Hunting Lodge 1100:Open Hunting Lodge 1101:Open Hunting Lodge 1102:Open Hunting Lodge 1103:Open Hunting Lodge 1104:Open Hunting Lodge 1105:Open Hunting Lodge 1106:Open Hunting Lodge 1107:Open Hunting Lodge 1108:Open Hunting Lodge 1128:Bazaar 1129:Ziggurat 1130:Group Horde Night 1131:Gas Refinery 1132:Logistics Hub 1133:Trade Station 1134:Solar Power Plant 1135:Agri-Station 1136:Habitat 1137:Small Plaza 1138:Worker Residence 1139:Securibot Alpha 1140:Survey Tower 1141:Village 1142:Village 1143:Village 1144:Horde Mission 1145:Horde Mission 1146:Outpost 1147:Elder's Tomb 1148:Old Tank Station 1149:Destroyed Mining Towers 1150:Destroyed Mining Towers 1151:Junkyard 1152:Destroyed Mining Towers 1153:Old Tower 1154:Broken Radar 1155:Unknown Artifact 1156:Weapons Bunker 1157:Iron Survey 1158:Iron Survey 1159:Iron Survey 1160:Iron Survey 1161:Iron Survey 1162:Iron Survey 1163:Iron Survey 1164:Iron Survey 1165:Iron Survey 1166:Silicon Survey 1168:Silicon Survey 1169:Silicon Survey 1170:Silicon Survey 1171:Silicon Survey 1172:Silicon Survey 1173:Copper Survey 1174:Copper Survey 1176:Copper Survey 1177:Copper Survey 1178:Copper Survey 1179:Copper Survey 1180:Player Floating Island 1186:Floating_Island 1189:Floating_Island 1199:Makeshift Watchpost 1200:Makeshift Watchpost 1201:Makeshift Watchpost 1202:Unknown Structure 1203:Unknown Structure 1204:Unknown Structure 1205:Unknown Obelisk 1206:Unknown Obelisk 1207:Unknown Object 1208:Survivor Camp 1209:Survivor Camp 1210:Survivor Camp 1211:Survivor Camp 1212:Survivor Camp 1213:Survivor Camp 1214:Survivor Camp 1215:Survivor Camp 1216:Survivor Camp 1217:Survivor Camp 1218:Survivor Camp 1219:Survivor Camp 1221:Survivor Camp 1222:Survivor Camp 1223:Survivor Camp 1224:Survivor Camp 1225:Survivor Camp 1226:Survivor Camp 1227:Survivor Camp 1228:Survivor Camp 1229:Survivor Camp 1230:Survivor Camp 1232:Survivor Camp 1233:Survivor Camp 1235:Survivor Camp 1236:Survivor Camp 1237:Survivor Camp 1238:Survivor Camp 1239:Survivor Camp 1240:Survivor Camp 1241:Survivor Camp 1242:Survivor Camp 1243:Survivor Camp 1244:Survivor Camp 1245:Survivor Camp 1246:Survivor Camp 1247:Survivor Camp 1248:Survivor Camp 1249:Survivor Camp 1250:Survivor Camp 1251:Survivor Camp 1252:Survivor Camp 1253:Survivor Camp 1254:Survivor Camp 1255:Survivor Camp 1256:Survivor Camp 1257:Survivor Camp 1258:Survivor Camp 1259:Survivor Camp 1260:Survivor Camp 1261:Survivor Camp 1262:Survivor Camp 1263:Survivor Camp 1264:Old Farm 1265:Small Wreckage 1266:Ancient Tower 1267:Damaged Alien Tower 1268:Alien Watchtower 1292:asc_AsgardDrone 1284:asc_AsgardDrone 1273:GlidingOverseer 1002:Zero-G Hub 1003:Drone Base 1004:Broken Antenna 1005:Com-Link 1008:Treasure 1009:Treasure 1015:Treasure 1018:Treasure 1020:Treasure 1021:Treasure 1032:Cindarian Camp 1034:Cindarian Camp 1046:Makeshift Cabin 1047:Makeshift Cabin 1048:Makeshift Cabin 1049:Makeshift Cabin 1050:Makeshift Cabin 1051:Makeshift Cabin 1052:Makeshift Cabin 1053:Makeshift Cabin 1054:Makeshift Cabin 1055:Makeshift Cabin 1056:Mercy Hospital 1057:Mercy Hospital 1058:Mercy Hospital 1059:Wreckage 1060:Wreckage 1061:Terran v3 1062:Abandoned House 1063:Abandoned House 1064:Terran v3 1066:Terran v3 1068:Beach House-BA 1070:Abandoned House 1071:Beach House-BA 1072:Terran v3 1073:Beach House-BA 1074:Abandoned Hunting Lodge 1075:Abandoned Hunting Lodge 1076:Abandoned Hunting Lodge 1077:Abandoned Hunting Lodge 1078:Abandoned Hunting Lodge 1079:Abandoned Hunting Lodge 1080:Abandoned Hunting Lodge 1081:Abandoned Hunting Lodge 1092:AscXenuDroneBaseStarter 1099:Open Hunting Lodge 1109:Damaged Hoverbike 1110:Damaged Hoverbike 1111:Damaged Hoverbike 1112:Portal Hub 1113:Iron Survey 1114:Silicon Survey 1115:Copper Survey 1116:Origin Capital 1117:Damaged UCH Dart 1118:Damaged UCH Dart 1119:Damaged UCH Dart 1120:Iron Survey 1121:Silicon Survey 1122:Silicon Survey 1123:Copper Survey 1124:Peculiar nest 1125:Peculiar nest 1126:Peculiar nest 1127:AscXenuDroneBaseStarter 1167:Silicon Survey 1175:Copper Survey 1181:Floating_Island 1182:Floating_Island 1183:Floating_Island 1184:Player Floating Island 1185:Player Floating Island 1187:Floating_Island 1188:Player Floating Island 1190:Wreckage 1191:Wreckage 1192:Wreckage 1193:Wreckage 1194:Wreckage 1195:Wreckage 1196:Wreckage 1197:Wreckage 1198:Wreckage 1220:Survivor Camp 1231:Survivor Camp 1234:Survivor Camp 1280:Andromeda Carrier 1269:Particlewave 1294:Item 8434,20
+22-06:12:03.193 01_12 -LOG- Weather: CloudsLight
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+22-06:12:35.125 01_12 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:13:35.128 01_13 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:14:35.128 01_14 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:15:35.128 01_15 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:16:35.129 01_16 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:17:35.129 01_17 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:18:35.138 01_18 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+22-06:19:35.140 01_19 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+22-06:19:57.320 01_19 -WRN- Drone transform: [GlidingOverseer_1273] prefab doesnt of have its [Turret] component set correctly -> no weapon activated
+22-06:20:35.140 01_20 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:21:35.141 01_21 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+Could not find method 'SetLabel' on UIScrollablePopupList
+Could not find method 'SetLabel' on UIScrollablePopupList
+22-06:22:35.142 01_22 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Detached: toggled off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+22-06:23:35.142 01_23 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:24:35.143 01_24 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:25:35.144 01_25 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:26:35.145 01_26 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:27:35.146 01_27 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:27:56.536 01_27 -WRN- Drone transform: [GlidingOverseer_1273] prefab doesnt of have its [Turret] component set correctly -> no weapon activated
+22-06:27:56.913 01_27 -LOG- Weather: Storm
+22-06:28:35.146 01_28 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:29:35.147 01_29 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:30:35.148 01_30 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:31:35.148 01_31 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:32:35.149 01_32 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:33:35.150 01_33 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:34:35.150 01_34 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:35:35.150 01_35 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:35:55.378 01_35 -WRN- Drone transform: [GlidingOverseer_1273] prefab doesnt of have its [Turret] component set correctly -> no weapon activated
+22-06:36:35.151 01_36 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:37:35.152 01_37 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+22-06:38:35.152 01_38 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[MicroWarp] [UI:INFO] VesselStatus UI init: template=FOUND, grid=FOUND
+[MicroWarp] [UI:EVENT] Subscribed to GameEventManager.GameEventHappened for PlayfieldEntered detection
+[MicroWarp] [UI:EVENT] VesselStatusManager initialized with 3 status definitions
+[MicroWarp] [UI:EVENT] Vessel changed: -1 -> 1280 - checking event-based statuses
+[MicroWarp] [UI:INFO] Player is pilot - vessel statuses enabled
+[MicroWarp] [UI:EVENT] Playfield changed: null -> Abalon
+[MicroWarp] [UI:INFO] Playfield entered - no asteroid field POIs found in 3 POIs, polling disabled
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=20.0, techMax=60.0, ratio=0.33, underpowered=True
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=True
+[MicroWarp] [UI:INFO] VesselStatus icon CREATED for messageCollection, sprite=VesselStat_Underpowered
+[MicroWarp] [UI:EVENT] VesselStatus ACTIVE: messageCollection
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=60.0, techMax=60.0, ratio=1.00, underpowered=False
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=False
+[MicroWarp] [UI:INFO] VesselStatus icon REMOVED for messageCollection
+[MicroWarp] [UI:EVENT] VesselStatus INACTIVE: messageCollection
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+22-06:39:35.152 01_39 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+22-06:40:35.153 01_40 -LOG- {EmpyrionScripting} ScriptInfos[Abalon]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+22-06:41:31.581 01_41 -LOG- Saving playfield 'Abalon'
+22-06:41:31.791 01_41 -LOG- Saving done (209 ms)
+22-06:41:31.849 01_41 -LOG- Unloading playfield 'Abalon'
+22-06:41:31.850 01_41 -LOG- {EmpyrionScripting} PauseScripts for Abalon scripts running
+Unloading 3 Unused Serialized files (Serialized files now loaded: 116)
+ThreadManager : Stop...
+22-06:41:32.575 01_41 -LOG- Unloading playfield done (726ms)
+22-06:41:32.576 01_41 -LOG- Loading playfield 'Abalon Sector'
+[MicroWarp] [UI:EVENT] Playfield changed: Abalon -> Abalon Sector
+[MicroWarp] [UI:INFO] Playfield entered - no asteroid field POIs found in 78 POIs, polling disabled
+Unloading 1699 unused Assets to reduce memory usage. Loaded Objects now: 401318.
+Total: 935.774600 ms (FindLiveObjects: 30.248000 ms CreateObjectMapping: 22.705900 ms MarkObjects: 870.531900 ms  DeleteObjects: 12.288500 ms)
+
+22-06:41:33.713 01_41 -LOG- RandomPlacer: StartBiome center: 0, 0, planet size class: 2
+22-06:41:34.045 01_41 -LOG- Create '', 1296 took 277ms, spawn took 0ms. Total: 277ms
+22-06:41:34.094 01_41 -LOG- Creating and spawning 74 structures took 327ms
+[MicroWarp] [UI:EVENT] GameEvent PlayfieldEntered: 'Abalon Sector' - checking event-based statuses
+22-06:41:34.128 01_41 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:True
+22-06:41:34.128 01_41 -LOG- {EmpyrionScripting} InitGameDependedData [ForceInit:True]:
+AppFolder.Content:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content
+AppFolder.Mod:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Mods
+AppFolder.Root:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+AppFolder.SaveGame:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame
+AppFolder.Dedicated:
+AppFolder.Cache:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache
+AppFolder.ActiveScenario: -> CurrentScenario:
+22-06:41:34.129 01_41 -LOG- {EmpyrionScripting} LocalisationData from 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Extras\Localization.csv'
+22-06:41:34.242 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario:
+22-06:41:34.242 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario: -> 
+22-06:41:34.243 01_41 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping API:[5621]
+22-06:41:34.243 01_41 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping FileF:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat:[5621]
+22-06:41:34.244 01_41 -LOG- {EmpyrionScripting} ReadEcfFiles
+22-06:41:34.244 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: start
+22-06:41:34.256 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: #515
+22-06:41:34.257 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: start
+22-06:41:34.373 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: #2554
+22-06:41:34.373 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: start
+22-06:41:34.428 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: #701
+22-06:41:34.428 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: start
+22-06:41:34.429 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: #56
+22-06:41:34.429 01_41 -LOG- {EmpyrionScripting} MergeEcfFiles
+22-06:41:40.744 01_41 -LOG- {EmpyrionScripting} BuildIdAndNameAccess
+22-06:41:40.749 01_41 -LOG- {EmpyrionScripting} FlatEcfConfigData
+22-06:41:41.085 01_41 -LOG- {EmpyrionScripting} CalcBlockRessources
+22-06:41:41.118 01_41 -LOG- {EmpyrionScripting} GetHarvestBlockData
+22-06:41:41.120 01_41 -LOG- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: #3770 BlockById: #3211 BlockByName: #3255 ParentBlockNames: #1694 BlockIdMapping:[5621] F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/NewGame\blocksmap.dat takes:00:00:06.8785109
+22-06:41:41.130 01_41 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:41:41.131 01_41 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:41:41.131 01_41 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+22-06:41:41.132 01_41 -LOG- {EmpyrionScripting} StartScripts for Abalon Sector pending
+22-06:41:41.133 01_41 -LOG- Playfield 'Abalon Sector' with type 'space' and playfield seed 678169 loaded (8556 ms)
+[MicroWarp] [UI:EVENT] Playfield changed: null -> Abalon Sector
+[MicroWarp] [UI:INFO] Playfield entered - no asteroid field POIs found in 78 POIs, polling disabled
+22-06:41:50.561 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.561 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.561 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.561 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.562 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.562 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.562 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.563 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.563 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.563 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.563 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.563 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.564 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.564 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.564 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.564 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.564 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.565 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.565 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.565 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.565 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.566 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.566 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.566 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.566 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.567 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.567 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.567 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.567 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.567 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.568 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.569 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:41:50.570 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:41:50.571 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:41:50.571 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:41:50.571 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:41:50.571 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:41:50.571 01_41 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:42:02.273 01_42 -WRN- Cannot create mesh for block id=416 texIdx=8 table=0 pos=(12.00, 131.00, 7.00). Please fix this texture!
+22-06:42:11.134 01_42 -LOG- {EmpyrionScripting} StartScripts for Abalon Sector
+22-06:42:11.134 01_42 -LOG- {EmpyrionScripting} Player:Particlewave PlayerDriving:Andromeda Carrier 1296: 1297:Iron Asteroid 1298:Iron Asteroid 1299:Iron Asteroid 1300:Silicon Asteroid 1301:Silicon Asteroid 1302:Silicon Asteroid 1303:Copper Asteroid 1304:Copper Asteroid 1305:Cobalt Asteroid 1306:Cobalt Asteroid 1307:Promethium Asteroid 1308:Promethium Asteroid 1309:Promethium Asteroid 1310:Magnesium Asteroid 1311:Magnesium Asteroid 1312:Iridium Asteroid 1313:Terbium Asteroid 1314:Ruthenium Asteroid 1315:Ruthenium Asteroid 1316:Rhenium Asteroid 1317:Rhenium Asteroid 1318:Osmium Asteroid 1319:Osmium Asteroid 1320:Palladium Asteroid 1321:Palladium Asteroid 1322:Osmium Asteroid 1323:Osmium Asteroid 1324:Terbium Asteroid 1325:Terbium Asteroid 1326:Rhenium Asteroid 1327:Rhenium Asteroid 1328:Indium Asteroid 1329:Rhodium Asteroid 1330:Rhodium Asteroid 1331:Iridium Asteroid 1332:Palladium Asteroid 1333:Palladium Asteroid 1334:Ruthenium Asteroid 1335:Prospected Osmium Asteroid 1336:Prospected Osmium Asteroid 1337:Tesch Terbium Miningsite 1338:Tesch Terbium Miningsite 1339:Tesch Rhenium Miningsite 1340:Tesch Rhenium Miningsite 1341:Tesch Indium Miningsite 1342:Tesch Rhodium Miningsite 1343:Tesch Iridium Miningsite 1344:Tesch Iridium Miningsite 1345:Tesch Palladium Miningsite 1346:Tesch Ruthenium Miningsite 1347:Tesch Ruthenium Miningsite 1348:Origin Drone Base 1349:Origin Drone Base 1350:Origin Drone Base 1351:Origin Drone Base 1352:Origin Drone Base 1353:Tesch Asteroid eater 1354:Temple Of Doom 1355:Alien Transport 1356:Golan I 1357:Tesch Deconstructor 1358:Kenex Station 62 1359:Boondocks 1360:Tesch Reprograming Center 1361:Hidden Station 1362:Communications Relay 653 1363:Communications Relay 588 1364:Communications Relay 451 1365:Damaged Satellite 1366:Mining Facility 1367:Alloy Synthesis Factory 1368:Shipyard 1369:Red Rogue 1370:Harkon Sunseeker Fuel 1371:Lashan-Class Freighter 1372:Kellend-Class Corvette 1373:Kellend-Class Corvette 1374:Hoyzen Class Frigate 1375:Skenya-Class Destroyer 1376:Skenya-Class Destroyer 1377:Hoyzen Class Frigate 1378:Hoyzen Class Frigate 1280:Andromeda Carrier 1269:Particlewave
+22-06:42:35.154 01_42 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:42:47.345 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:42:47.346 01_42 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidIceT3)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1'(CAA_PoiDiscovered_T:-_N:Eden_AsteroidRichT1)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1'(CAA_PoiDiscovered_T:-_N:Eden_RogueSpaceT1)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:LJTS'(CAA_PoiDiscovered_T:-_N:LJTS)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:PlayerDroneBase'(CAA_PoiDiscovered_T:-_N:PlayerDroneBase)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:Horde_Night'(CAA_PoiDiscovered_T:-_N:Horde_Night)
+22-06:43:09.421 01_43 -WRN- PDA: Missing Name parameter in action 'CAA_PoiDiscovered_T:-_N:JUMPGATE'(CAA_PoiDiscovered_T:-_N:JUMPGATE)
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] HULLWALKER searching
+22-06:43:35.155 01_43 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=36.2, techMax=100.0, ratio=0.36, underpowered=True
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=True
+[MicroWarp] [UI:INFO] VesselStatus icon CREATED for messageCollection, sprite=VesselStat_Underpowered
+[MicroWarp] [UI:EVENT] VesselStatus ACTIVE: messageCollection
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=100.0, techMax=100.0, ratio=1.00, underpowered=False
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=False
+[MicroWarp] [UI:INFO] VesselStatus icon REMOVED for messageCollection
+[MicroWarp] [UI:EVENT] VesselStatus INACTIVE: messageCollection
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=36.2, techMax=100.0, ratio=0.36, underpowered=True
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=True
+[MicroWarp] [UI:INFO] VesselStatus icon CREATED for messageCollection, sprite=VesselStat_Underpowered
+[MicroWarp] [UI:EVENT] VesselStatus ACTIVE: messageCollection
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=100.0, techMax=100.0, ratio=1.00, underpowered=False
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=False
+[MicroWarp] [UI:INFO] VesselStatus icon REMOVED for messageCollection
+[MicroWarp] [UI:EVENT] VesselStatus INACTIVE: messageCollection
+22-06:44:35.156 01_44 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] HULLWALKER searching
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=36.1, techMax=100.0, ratio=0.36, underpowered=True
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=True
+[MicroWarp] [UI:INFO] VesselStatus icon CREATED for messageCollection, sprite=VesselStat_Underpowered
+[MicroWarp] [UI:EVENT] VesselStatus ACTIVE: messageCollection
+[MicroWarp] [UI:INFO] Underpowered state changed: actualMax=100.0, techMax=100.0, ratio=1.00, underpowered=False
+[MicroWarp] [UI:EVENT] OnVesselStatusChanged: type=messageCollection, isActive=False
+[MicroWarp] [UI:INFO] VesselStatus icon REMOVED for messageCollection
+[MicroWarp] [UI:EVENT] VesselStatus INACTIVE: messageCollection
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] Planted on Collider
+[Info   :Hullwalker] HULLWALKER planted  Collider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on Collider
+[Info   :Hullwalker] HULLWALKER planted  Collider
+[Info   :Hullwalker] Detached: teleport
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on Advanced_CPU
+[Info   :Hullwalker] HULLWALKER planted  Advanced_CPU
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on Collider
+[Info   :Hullwalker] HULLWALKER planted  Collider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on Collider
+[Info   :Hullwalker] HULLWALKER planted  Collider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on blocksCollider
+[Info   :Hullwalker] HULLWALKER planted  blocksCollider
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Detached: toggled off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+22-06:45:35.156 01_45 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+22-06:46:35.156 01_46 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+22-06:46:57.004 01_46 -WRN- Entity 'SoldierAlienAssaultRifle' with id=1380, type=NPCFighter, pos=(1267.08, -177.18, -6667.81) is out of the playfield (Space_OutsideStructure), removing it
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Detached: toggled off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+22-06:46:58.907 01_46 -WRN- Entity 'SoldierAlienAssaultRifle' with id=1382, type=NPCFighter, pos=(1266.97, -182.68, -6667.69) is out of the playfield (Space_OutsideStructure), removing it
+22-06:47:00.929 01_47 -WRN- Entity 'AssaultCyborg' with id=1384, type=Cyborg, pos=(1269.03, -190.66, -6668.38) is out of the playfield (Space_OutsideStructure), removing it
+22-06:47:01.932 01_47 -WRN- Entity 'SoldierAlienAssaultRifle' with id=1381, type=NPCFighter, pos=(1241.99, -205.69, -6683.72) is out of the playfield (Space_OutsideStructure), removing it
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+22-06:47:35.156 01_47 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] Lock off
+[Info   :Hullwalker] Detached: toggled off
+[Info   :Hullwalker] Camera put back on the body.
+[Info   :Hullwalker] HULLWALKER off (F9)
+[Info   :Hullwalker] Lock on
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] Planted on Physics
+[Info   :Hullwalker] HULLWALKER planted  Physics
+[Info   :Hullwalker] No hull under avatar. ray hits=0
+[Info   :Hullwalker] Detached: left the hull
+[Info   :Hullwalker] HULLWALKER searching
+22-06:48:35.157 01_48 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:49:35.157 01_49 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+22-06:50:35.157 01_50 -LOG- {EmpyrionScripting} ScriptInfos[Abalon Sector]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
