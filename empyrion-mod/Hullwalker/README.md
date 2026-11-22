@@ -46,7 +46,7 @@ Each `LateUpdate` (script order 32000, after the game's own Update):
 
 No Eleon type names are referenced. The plugin does not call Win32, so the same DLL runs under Proton.
 
-Doorstop, which BepInEx uses to inject, only lets Mono search the game directory and `BepInEx`. Empyrion's main-menu mod scan then reflects `EmpyrionScripting` and `EPDMod` before those mods have registered their own folders, and the console fills with `EmpyrionScripting.Interface` / `CsCompiler` missing even though the DLLs are sitting next to the main assembly. Hullwalker subscribes to `AssemblyResolve` first and loads those siblings from `Content/Mods` and `Saves/Games/*/Mods`. Unity, System, and BepInEx names are left alone. The BepInEx log should say `Resolved EmpyrionScripting.Interface.dll` instead of the red wall.
+Doorstop only lets Mono search the game directory and `BepInEx`. On v1.20 the exe lives in `Client\`, and `Content\Mods` is one level up, so a resolve that happens inside the main-menu scan loads `EmpyrionScripting.Interface` and `CsCompiler` with an empty `Location`. Empyrion's own Roslyn script domain (`Eleon.ModBridge.ScriptBridge.CreateDomain`) then throws, and `ActivatorService.Update` nullrefs every frame. Hullwalker 1.2.0 `LoadFrom`s those DLLs before the scan, and if Roslyn is still handed an assembly with no file it substitutes a file reference instead of aborting the domain.
 
 ## Limits
 

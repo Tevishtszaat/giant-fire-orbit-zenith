@@ -11,9 +11,24 @@ $Url = (Get-Content -Raw (Join-Path $Here 'installer\bepinex.url')).Trim()
 
 function Say($text) { Write-Host $text }
 
+function Resolve-EmpyrionClient($Folder) {
+    if (-not $Folder) { return $null }
+    $direct = Join-Path $Folder 'Empyrion.exe'
+    $directManaged = Join-Path $Folder 'Empyrion_Data\Managed'
+    if ((Test-Path $direct) -and (Test-Path $directManaged)) {
+        return (Resolve-Path $Folder).Path
+    }
+    $nested = Join-Path $Folder 'Client\Empyrion.exe'
+    $nestedManaged = Join-Path $Folder 'Client\Empyrion_Data\Managed'
+    if ((Test-Path $nested) -and (Test-Path $nestedManaged)) {
+        return (Resolve-Path (Join-Path $Folder 'Client')).Path
+    }
+    return $null
+}
 function Find-Empyrion {
-    if ($env:EMPYRION_DIR -and (Test-Path (Join-Path $env:EMPYRION_DIR 'Empyrion.exe'))) {
-        return (Resolve-Path $env:EMPYRION_DIR).Path
+    if ($env:EMPYRION_DIR) {
+        $hit = Resolve-EmpyrionClient $env:EMPYRION_DIR
+        if ($hit) { return $hit }
     }
     $roots = New-Object System.Collections.Generic.List[string]
     foreach ($reg in @(
@@ -41,16 +56,14 @@ function Find-Empyrion {
     }
     foreach ($lib in $libs) {
         $game = Join-Path $lib 'steamapps\common\Empyrion - Galactic Survival'
-        if (Test-Path (Join-Path $game 'Empyrion.exe')) {
-            return (Resolve-Path $game).Path
-        }
+        $hit = Resolve-EmpyrionClient $game
+        if ($hit) { return $hit }
     }
     Say 'Empyrion.exe was not found in a Steam library.'
-    $typed = Read-Host 'Paste the folder that contains Empyrion.exe'
-    if (-not (Test-Path (Join-Path $typed 'Empyrion.exe'))) {
-        throw "Empyrion.exe is not in $typed"
-    }
-    return (Resolve-Path $typed).Path
+    $typed = Read-Host 'Paste the folder that contains Empyrion.exe (or the install root)'
+    $hit = Resolve-EmpyrionClient $typed
+    if (-not $hit) { throw "Empyrion.exe is not in $typed" }
+    return $hit
 }
 
 function Install-BepInEx($Game) {
@@ -81,6 +94,7 @@ function Build-Plugin($Game) {
     $managed = Join-Path $Game 'Empyrion_Data\Managed'
     $required = @(
         (Join-Path $Game 'BepInEx\core\BepInEx.dll'),
+        (Join-Path $Game 'BepInEx\core\0Harmony.dll'),
         (Join-Path $managed 'UnityEngine.CoreModule.dll'),
         (Join-Path $managed 'UnityEngine.PhysicsModule.dll'),
         (Join-Path $managed 'UnityEngine.IMGUIModule.dll'),
@@ -90,7 +104,6 @@ function Build-Plugin($Game) {
         if (-not (Test-Path $file)) { throw "Missing $file" }
     }
     $optional = @(
-        (Join-Path $Game 'BepInEx\core\0Harmony.dll'),
         (Join-Path $managed 'UnityEngine.TextRenderingModule.dll')
     )
     $cscArgs = New-Object System.Collections.Generic.List[string]

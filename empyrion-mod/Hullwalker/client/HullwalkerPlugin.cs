@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
+using HarmonyLib;
 using UnityEngine;
 
 namespace Hullwalker
@@ -12,7 +13,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.1.0")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.2.0")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -26,6 +27,8 @@ namespace Hullwalker
         static readonly HashSet<string> Resolving = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         static Dictionary<string, string> ModDlls;
         static BepInEx.Logging.ManualLogSource EarlyLog;
+        static bool RoslynPatched;
+        static bool InRoslynGuard;
 
         Transform player;
         Transform ship;
@@ -58,7 +61,6 @@ namespace Hullwalker
             if (name.EndsWith(".resources", StringComparison.OrdinalIgnoreCase)) return true;
             if (name.EndsWith(".XmlSerializers", StringComparison.OrdinalIgnoreCase)) return true;
             if (name.StartsWith("System", StringComparison.Ordinal)) return true;
-            if (name.StartsWith("Microsoft", StringComparison.Ordinal)) return true;
             if (name.StartsWith("UnityEngine", StringComparison.Ordinal)) return true;
             if (name.StartsWith("Unity.", StringComparison.Ordinal)) return true;
             if (name.StartsWith("BepInEx", StringComparison.Ordinal)) return true;
@@ -81,7 +83,7 @@ namespace Hullwalker
                 for (int i = 0; i < loaded.Length; i++)
                 {
                     Assembly asm = loaded[i];
-                    if (asm.IsDynamic) continue;
+                    if (asm.IsDynamic || string.IsNullOrEmpty(asm.Location)) continue;
                     if (string.Equals(asm.GetName().Name, name, StringComparison.OrdinalIgnoreCase))
                         return asm;
                 }
@@ -129,8 +131,10 @@ namespace Hullwalker
         {
             if (ModDlls != null) return;
             ModDlls = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            string root = Paths.GameRootPath;
+            string root = InstallRoot();
             if (string.IsNullOrEmpty(root)) return;
+            try { LogEarly().LogInfo("Mod folders: " + Path.Combine(root, "Content", "Mods")); }
+            catch { }
             IndexTree(Path.Combine(root, "Content", "Mods"), 3);
             if (ModDlls.Count == 0) IndexTree(Path.Combine(root, "Content", "mods"), 3);
             string saves = Path.Combine(root, "Saves", "Games");
@@ -160,13 +164,181 @@ namespace Hullwalker
                 IndexTree(subs[i], depth - 1);
         }
 
+        // v1.20 runs from Client\Empyrion.exe. Content\Mods is one level up.
+        static string InstallRoot()
+        {
+            string root = Paths.GameRootPath;
+            if (string.IsNullOrEmpty(root)) return root;
+            if (Directory.Exists(Path.Combine(root, "Content", "Mods"))) return root;
+            string parent = Path.GetDirectoryName(root);
+            if (!string.IsNullOrEmpty(parent) && Directory.Exists(Path.Combine(parent, "Content", "Mods")))
+                return parent;
+            return root;
+        }
+
+        static bool LoadedWithLocation(string name)
+        {
+            Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
+            for (int i = 0; i < loaded.Length; i++)
+            {
+                if (loaded[i].IsDynamic) continue;
+                if (!string.Equals(loaded[i].GetName().Name, name, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!string.IsNullOrEmpty(loaded[i].Location)) return true;
+            }
+            return false;
+        }
+
+        // LoadFrom has to happen here, not inside AssemblyResolve. Mono leaves Location
+        // empty on assemblies loaded from that callback, and Empyrion's Roslyn script
+        // domain then refuses them and retries a null init every frame.
+        static void PreloadModDlls()
+        {
+            EnsureIndex();
+            if (ModDlls == null) return;
+            foreach (KeyValuePair<string, string> kv in ModDlls)
+            {
+                if (LoadedWithLocation(kv.Key)) continue;
+                try
+                {
+                    Assembly asm = Assembly.LoadFrom(kv.Value);
+                    if (string.IsNullOrEmpty(asm.Location))
+                        LogEarly().LogWarning("Preloaded " + kv.Key + " but Location is empty");
+                    else
+                        LogEarly().LogInfo("Preloaded " + kv.Key + " -> " + asm.Location);
+                }
+                catch (Exception ex)
+                {
+                    LogEarly().LogWarning("Preload " + kv.Key + " failed: " + ex.Message);
+                }
+            }
+        }
+
+        static void OnAssemblyLoad(object sender, AssemblyLoadEventArgs args)
+        {
+            try
+            {
+                if (args.LoadedAssembly.GetName().Name == "RoslynCsCompiler")
+                    TryPatchRoslyn();
+            }
+            catch { }
+        }
+
+        static void TryPatchRoslyn()
+        {
+            if (RoslynPatched) return;
+            Type referenceType = null;
+            Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
+            for (int i = 0; i < loaded.Length && referenceType == null; i++)
+                referenceType = loaded[i].GetType("RoslynCSharp.Compiler.AssemblyReference");
+            if (referenceType == null) return;
+            MethodInfo target = null;
+            MethodInfo[] methods = referenceType.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+            for (int i = 0; i < methods.Length; i++)
+            {
+                if (methods[i].Name != "FromNameOrFile") continue;
+                target = methods[i];
+                break;
+            }
+            if (target == null)
+            {
+                RoslynPatched = true;
+                LogEarly().LogWarning("RoslynCsCompiler has no FromNameOrFile.");
+                return;
+            }
+            Harmony harmony = new Harmony("dev.hullwalker.roslyn");
+            harmony.Patch(target, prefix: new HarmonyMethod(typeof(HullwalkerPlugin), "GuardRoslynReference"));
+            RoslynPatched = true;
+            LogEarly().LogInfo("Guarding Roslyn against assemblies with an empty Location.");
+        }
+
+        // Eleon.ModBridge.ScriptBridge.CreateDomain feeds every loaded assembly to Roslyn.
+        // A dynamic assembly, or one loaded from the resolve callback, has no Location and
+        // that ctor throws. The throw aborts the domain, then ActivatorService.Update
+        // nullrefs every frame.
+        static bool GuardRoslynReference(object[] __args, ref object __result)
+        {
+            if (InRoslynGuard) return true;
+            InRoslynGuard = true;
+            try
+            {
+                string requested = __args != null && __args.Length > 0 ? __args[0] as string : null;
+                AppDomain domain = __args != null && __args.Length > 1 ? __args[1] as AppDomain : null;
+                if (domain == null) domain = AppDomain.CurrentDomain;
+                if (!string.IsNullOrEmpty(requested) && File.Exists(requested)) return true;
+
+                string simple = requested;
+                if (!string.IsNullOrEmpty(simple))
+                {
+                    int comma = simple.IndexOf(',');
+                    if (comma > 0) simple = simple.Substring(0, comma).Trim();
+                }
+                Assembly found = null;
+                if (!string.IsNullOrEmpty(simple))
+                {
+                    Assembly[] loaded = domain.GetAssemblies();
+                    for (int i = 0; i < loaded.Length; i++)
+                    {
+                        if (loaded[i].IsDynamic) continue;
+                        if (!string.Equals(loaded[i].GetName().Name, simple, StringComparison.OrdinalIgnoreCase)) continue;
+                        found = loaded[i];
+                        break;
+                    }
+                }
+                if (found != null && !string.IsNullOrEmpty(found.Location)) return true;
+
+                EnsureIndex();
+                string path = null;
+                if (!string.IsNullOrEmpty(simple) && ModDlls != null)
+                    ModDlls.TryGetValue(simple, out path);
+                if (string.IsNullOrEmpty(path))
+                    path = typeof(object).Assembly.Location;
+                if (string.IsNullOrEmpty(path)) return true;
+
+                __result = NewFileReference(path);
+                if (__result == null) return true;
+                if (found == null || string.IsNullOrEmpty(found.Location))
+                    LogEarly().LogInfo("Roslyn file reference for " + simple);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                try { LogEarly().LogWarning("Roslyn guard: " + ex.Message); }
+                catch { }
+                return true;
+            }
+            finally
+            {
+                InRoslynGuard = false;
+            }
+        }
+
+        static object NewFileReference(string path)
+        {
+            Type referenceType = null;
+            Assembly[] loaded = AppDomain.CurrentDomain.GetAssemblies();
+            for (int i = 0; i < loaded.Length && referenceType == null; i++)
+                referenceType = loaded[i].GetType("RoslynCSharp.Compiler.AssemblyReference");
+            if (referenceType == null) return null;
+            ConstructorInfo[] ctors = referenceType.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            for (int i = 0; i < ctors.Length; i++)
+            {
+                ParameterInfo[] parameters = ctors[i].GetParameters();
+                if (parameters.Length == 1 && parameters[0].ParameterType == typeof(string))
+                    return ctors[i].Invoke(new object[] { path });
+            }
+            return null;
+        }
+
         void Awake()
         {
             Enabled = Config.Bind("General", "Enabled", true, "Master switch. F8 toggles this at runtime.");
             ShowLabel = Config.Bind("General", "ShowLabel", true, "Corner readout.");
             StickDistance = Config.Bind("General", "StickDistance", 2.0f, "How far under the pivot still counts as standing on the hull.");
             MissFrames = Config.Bind("General", "MissFrames", 8, "Ray misses before detach.");
-            Logger.LogInfo("Hullwalker 1.1.0 loaded. Stand on a vessel. F8 toggles.");
+            AppDomain.CurrentDomain.AssemblyLoad += OnAssemblyLoad;
+            PreloadModDlls();
+            TryPatchRoslyn();
+            Logger.LogInfo("Hullwalker 1.2.0 loaded. Stand on a vessel. F8 toggles.");
         }
 
         void Update()

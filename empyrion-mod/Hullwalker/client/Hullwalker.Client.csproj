@@ -23,6 +23,10 @@
       <HintPath>$(BepInExCore)/BepInEx.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(EmpyrionManaged)/UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>

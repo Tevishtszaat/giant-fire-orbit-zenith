@@ -4,8 +4,18 @@
 # There is no native Linux client. This is the Proton/Wine game folder on disk.
 set -eu
 
-is_client() {
-  [ -f "$1/Empyrion.exe" ] && [ -d "$1/Empyrion_Data/Managed" ]
+# v1.20 puts Empyrion.exe in Client\. Older builds put it in the install root.
+# Prints the folder that contains the exe, or returns 1.
+client_dir() {
+  if [ -f "$1/Empyrion.exe" ] && [ -d "$1/Empyrion_Data/Managed" ]; then
+    printf '%s\n' "$1"
+    return 0
+  fi
+  if [ -f "$1/Client/Empyrion.exe" ] && [ -d "$1/Client/Empyrion_Data/Managed" ]; then
+    printf '%s\n' "$1/Client"
+    return 0
+  fi
+  return 1
 }
 
 resolve() {
@@ -13,8 +23,8 @@ resolve() {
 }
 
 if [ -n "${EMPYRION_DIR:-}" ]; then
-  if is_client "$EMPYRION_DIR"; then
-    resolve "$EMPYRION_DIR"
+  if found=$(client_dir "$EMPYRION_DIR"); then
+    resolve "$found"
     exit 0
   fi
   echo "EMPYRION_DIR is set but Empyrion.exe is not in: $EMPYRION_DIR" >&2
@@ -48,13 +58,13 @@ found=""
 while IFS= read -r root || [ -n "$root" ]; do
   [ -n "$root" ] || continue
   root=$(printf '%s' "$root" | sed 's|\\/|/|g')
-  if is_client "$root"; then
-    found=$(resolve "$root")
+  if found=$(client_dir "$root"); then
+    found=$(resolve "$found")
     break
   fi
   client="$root/steamapps/common/Empyrion - Galactic Survival"
-  if is_client "$client"; then
-    found=$(resolve "$client")
+  if found=$(client_dir "$client"); then
+    found=$(resolve "$found")
     break
   fi
 done < "$tmp"
