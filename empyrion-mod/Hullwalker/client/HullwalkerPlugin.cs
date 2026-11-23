@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.3")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.4")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -614,7 +614,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.4.3 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.4.4 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -1031,8 +1031,17 @@ namespace Hullwalker
             Vector3 carried = ship.position + shipDelta * (lastSet - prevShipPos);
             Vector3 shipMotion = carried - lastSet;
             Vector3 jumped = body.position - lastSet;
-            if (jumped.sqrMagnitude > 9f && shipMotion.sqrMagnitude < 1f) return;
-            if (shipMotion.sqrMagnitude <= 0f || shipMotion.sqrMagnitude > 40000f) return;
+            if (jumped.sqrMagnitude > 6.25f || shipMotion.sqrMagnitude > 400f)
+            {
+                if (!loggedMiss)
+                {
+                    loggedMiss = true;
+                    LogEarly().LogInfo("Ignored a seat exit snap.");
+                }
+                return;
+            }
+            loggedMiss = false;
+            if (shipMotion.sqrMagnitude <= 0f) return;
             body.position += shipMotion;
         }
 
