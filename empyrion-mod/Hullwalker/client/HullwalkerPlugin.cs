@@ -14,7 +14,7 @@ namespace Hullwalker
     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
     /// </summary>
-    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.4")]
+    [BepInPlugin(PluginGuid, "Hullwalker", "1.4.6")]
     [DefaultExecutionOrder(32000)]
     public class HullwalkerPlugin : BaseUnityPlugin
     {
@@ -51,6 +51,8 @@ namespace Hullwalker
         static int misses;
         static string status = "HULLWALKER idle";
         static string loggedStatus;
+        static Vector3 lastView;
+        static bool haveView;
         static bool loggedMiss;
         static Text hudText;
         static readonly RaycastHit[] hits = new RaycastHit[16];
@@ -614,7 +616,7 @@ namespace Hullwalker
             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
             try { TryPatchScriptResolve(); }
             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
-            Logger.LogInfo("Hullwalker 1.4.4 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+            Logger.LogInfo("Hullwalker 1.4.6 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
             HookCamera();
         }
 
@@ -706,12 +708,16 @@ namespace Hullwalker
                 Transform view = cam != null ? cam.transform : player;
                 if (view != null && !OnShip(view))
                 {
-                    Transform body = cam != null ? Ride(view) : player;
                     Quaternion shipDelta = ship.rotation * Quaternion.Inverse(prevShipRot);
-                    if (body != null)
+                    Vector3 shipMotion = ShipShift(view.position, shipDelta);
+                    if (!ViewAlreadyOnShip(view, shipMotion))
                     {
-                        Carry(body, shipDelta);
-                        HoldDeck(body);
+                        Transform body = Ride(view);
+                        if (body != null)
+                        {
+                            Carry(body, shipMotion);
+                            HoldDeck(body);
+                        }
                     }
                 }
             }
@@ -724,7 +730,7 @@ namespace Hullwalker
             if (attached && ship != null)
             {
                 Camera cam = Camera.main;
-                Transform body = cam != null ? Ride(cam.transform) : player;
+                Transform body = cam != null ? Ride(cam.transform) : null;
                 if (body != null)
                 {
                     localPoint = ship.InverseTransformPoint(body.position);
@@ -733,6 +739,11 @@ namespace Hullwalker
                 }
                 prevShipRot = ship.rotation;
                 prevShipPos = ship.position;
+                if (cam != null)
+                {
+                    lastView = cam.transform.position;
+                    haveView = true;
+                }
                 SetStatus("HULLWALKER boots  " + ship.name);
             }
             Transform suitEnd = Suit();
@@ -1001,14 +1012,16 @@ namespace Hullwalker
 
         static Transform Ride(Transform view)
         {
+            if (view == null) return null;
             Transform body = view;
             while (body.parent != null && body.parent != body.root)
             {
                 if (IsShipPiece(body.parent)) break;
                 body = body.parent;
             }
-            if (IsShipPiece(body)) return view;
-            if (Vector3.Distance(body.position, view.position) > 6f) return view;
+            if (body == view || IsShipPiece(body)) return null;
+            if (body.GetComponent<Camera>() != null) return null;
+            if (Vector3.Distance(body.position, view.position) > 6f) return null;
             return body;
         }
 
@@ -1024,23 +1037,28 @@ namespace Hullwalker
             return false;
         }
 
-        static void Carry(Transform body, Quaternion shipDelta)
+        static Vector3 ShipShift(Vector3 from, Quaternion shipDelta)
+        {
+            if (!haveView || ship == null) return Vector3.zero;
+            Vector3 carried = ship.position + shipDelta * (lastView - prevShipPos);
+            return carried - lastView;
+        }
+
+        static bool ViewAlreadyOnShip(Transform view, Vector3 shipMotion)
+        {
+            if (!haveView || view == null) return false;
+            if (shipMotion.sqrMagnitude < 0.0001f) return false;
+            Vector3 leftover = (view.position - lastView) - shipMotion;
+            return leftover.sqrMagnitude < 0.64f;
+        }
+
+        static void Carry(Transform body, Vector3 shipMotion)
         {
             if (!haveLast || ship == null || body == ship) return;
             if (ship.IsChildOf(body)) return;
-            Vector3 carried = ship.position + shipDelta * (lastSet - prevShipPos);
-            Vector3 shipMotion = carried - lastSet;
+            if (body.GetComponent<Camera>() != null) return;
             Vector3 jumped = body.position - lastSet;
-            if (jumped.sqrMagnitude > 6.25f || shipMotion.sqrMagnitude > 400f)
-            {
-                if (!loggedMiss)
-                {
-                    loggedMiss = true;
-                    LogEarly().LogInfo("Ignored a seat exit snap.");
-                }
-                return;
-            }
-            loggedMiss = false;
+            if (jumped.sqrMagnitude > 64f || shipMotion.sqrMagnitude > 400f) return;
             if (shipMotion.sqrMagnitude <= 0f) return;
             body.position += shipMotion;
         }
@@ -1064,9 +1082,9 @@ namespace Hullwalker
             if (up.sqrMagnitude < 0.01f) up = normal;
             up.Normalize();
             float above = Vector3.Dot(feet - point, up);
-            float fix = bootHeight - above;
-            if (Mathf.Abs(fix) > 1.25f || Mathf.Abs(fix) < 0.04f) return;
-            body.position += up * Mathf.Clamp(fix, -0.3f, 0.3f);
+            if (above >= bootHeight - 0.15f) return;
+            if (above < -1.5f) return;
+            body.position += up * Mathf.Min(bootHeight - above, 0.35f);
         }
 
         static bool IsShipPiece(Transform t)

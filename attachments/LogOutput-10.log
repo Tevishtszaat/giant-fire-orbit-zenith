@@ -1,0 +1,274 @@
+[Message:   BepInEx] BepInEx 5.4.23.6 - Empyrion (10/8/2025 10:52:02 PM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.6]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 1 plugin to load
+[Info   :   BepInEx] Loading [Hullwalker 1.4.4]
+[Info   :Hullwalker] Mod folders: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods
+[Info   :Hullwalker] Preloaded CsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\CsCompiler.dll
+[Info   :Hullwalker] Preloaded EcfParser -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EcfParser.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApi -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApi.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiBroker -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiBroker.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiDefinitions -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiDefinitions.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiModBase -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiModBase.dll
+[Info   :Hullwalker] Preloaded EmpyrionNetApiTools -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionNetApiTools.dll
+[Info   :Hullwalker] Resolved EmpyrionScripting.Interface.dll
+[Info   :Hullwalker] EmpyrionScripting resolve will use the already loaded assembly.
+[Info   :Hullwalker] Preloaded EmpyrionScripting -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\EmpyrionScripting.dll
+[Info   :Hullwalker] Preloaded Handlebars -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Handlebars.dll
+[Info   :Hullwalker] Preloaded Humanizer -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Humanizer.dll
+[Info   :Hullwalker] Preloaded Microsoft.Bcl.AsyncInterfaces -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Bcl.AsyncInterfaces.dll
+[Info   :Hullwalker] Preloaded Microsoft.Data.Sqlite -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\Microsoft.Data.Sqlite.dll
+[Info   :Hullwalker] Guarding Roslyn against assemblies with an empty Location.
+[Info   :Hullwalker] Preloaded RoslynCsCompiler -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\RoslynCsCompiler.dll
+[Info   :Hullwalker] Preloaded SQLitePCLRaw.core -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\SQLitePCLRaw.core.dll
+[Info   :Hullwalker] Preloaded YamlDotNet -> F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\YamlDotNet.dll
+[Info   :Hullwalker] Hullwalker 1.4.4 loaded. Stand on a vessel. F9 toggles.
+[Info   :Hullwalker] Camera hook installed.
+[Message:   BepInEx] Chainloader startup complete
+[Info   :   Console] 23-01:16:49.280 20_16 -LOG- GameLoader.Awake Jobs: 5
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- *************************************************************************
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- Empyrion - Galactic Survival
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- Version: v1.20.1
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- Build: 5232
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- Platform: Win, 64 Bit
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- OS: Windows 10  (10.0.19045) 64bit
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- DRAM: 32710
+[Info   :   Console] 23-01:16:49.290 20_16 -LOG- CPU: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- Freq: 3600
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- Cores: 8
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- Gfx: AMD Radeon RX 580 2048SP
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- VRAM: 8135
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- SL: 5
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- Force DX9: False
+[Info   :   Console] 23-01:16:49.291 20_16 -LOG- Instancing: True
+[Info   :   Console] 23-01:16:49.292 20_16 -LOG- TimeZone: -05:00
+[Info   :   Console] 23-01:16:49.292 20_16 -LOG- Culture: en-US
+[Info   :   Console] 23-01:16:49.292 20_16 -LOG- Last build: 0
+[Info   :   Console] 23-01:16:49.292 20_16 -LOG- Build: Release (messageLength)
+[Info   :   Console] 23-01:16:49.294 20_16 -LOG- MainThreadId: 900
+[Info   :   Console] 23-01:16:49.294 20_16 -LOG- *************************************************************************
+[Info   :   Console] 23-01:16:49.297 20_16 -LOG- AppPath: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+[Info   :   Console] 23-01:16:49.298 20_16 -LOG- Clearing playfields cache folder F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache as build number changed from 0 to 5232
+[Info   :   Console] 23-01:16:49.298 20_16 -LOG-   Deleting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache\Ascension_AR_111726b_104.192.227.34_664970528/Playfields
+[Info   :   Console] 23-01:16:49.314 20_16 -LOG-   Deleting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache\NewGame/Playfields
+[Info   :Hullwalker] Camera hook live.
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar.
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :Hullwalker] HUD bar created, font LegacyRuntime
+[Info   :   Console] 23-01:16:50.047 20_16 -LOG- NwS-Ep: Init
+[Info   :   Console] 23-01:16:50.315 20_16 -LOG- Args: Client/Empyrion.exe -steam -popupwindow -logFile ../Logs/5232/Client_261122-201644-60.log
+[Info   :   Console] 23-01:16:50.353 20_16 -LOG- Screen: Transferred resolution 1280x720
+[Info   :   Console] 23-01:16:50.353 20_16 -LOG- Screen: Set own FS mode Windowed
+[Info   :   Console] 23-01:16:53.296 20_16 -LOG- [WarpNav] NavRouteManager initialized (PlayfieldEntered hook)
+[Info   :   Console] 23-01:16:53.542 20_16 -LOG- Local Steam player 76561198077703144/'Particlewave'
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
+[Info   :   Console] 23-01:16:55.289 20_16 -LOG- SVDO
+[Info   :   Console] 23-01:16:55.415 20_16 -LOG- Loaded Mod 'EmpyrionScripting': "EmpyrionScripting" (Version: 11.4.1) from folder EmpyrionScripting
+[Info   :Hullwalker] Resolved Network.dll
+[Info   :   Console] 23-01:16:55.425 20_16 -LOG- Loaded Mod 'EPDMod': "EPDMod" (Version: 2) from folder EPD
+[Info   :   Console] 23-01:16:55.429 20_16 -LOG- {EmpyrionScripting} EmpyrionScripting Mod started: IModApi Client
+[Info   :   Console] 23-01:16:55.435 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:16:55.525 20_16 -LOG- {EmpyrionScripting} ConfigurationChanged/Loaded: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json
+[Info   :   Console] 23-01:16:55.531 20_16 -LOG- {EmpyrionScripting} DB ConnectionString:Data Source="F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\..\..\global.db";Mode=ReadOnly;Cache=Shared
+[Info   :   Console] 23-01:16:55.532 20_16 -LOG- {EmpyrionScripting} CheckAddOnAssemblies: #0
+[Info   :   Console] 23-01:16:55.535 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:16:55.551 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:16:55.551 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:16:55.552 20_16 -LOG- {EmpyrionScripting} SaveGameScript: FileSystemWatcher: F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Scripts
+[Info   :   Console] 23-01:16:55.558 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 23-01:16:55.563 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 23-01:16:55.564 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 23-01:16:55.565 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\CsCompilerConfiguration.json'
+[Info   :   Console] 23-01:16:55.565 20_16 -LOG- {EmpyrionNetAPITools} ConfigurationManager load 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\DefaultCsCompilerConfiguration.json'
+[Info   :   Console] 23-01:16:55.567 20_16 -LOG- {EmpyrionScripting} MainAssemblyLoad: Mif ()
+[Info   :   Console] 23-01:16:55.569 20_16 -LOG- {EmpyrionScripting} MainAssemblyLoad: ModApi ()
+[Info   :   Console] 23-01:16:55.571 20_16 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Core ()
+[Info   :   Console] 23-01:16:55.573 20_16 -LOG- {EmpyrionScripting} MainAssemblyLoad: System.Numerics ()
+[Info   :   Console] 23-01:16:55.575 20_16 -LOG- {EmpyrionScripting} MainAssemblyLoad: UnityEngine.CoreModule ()
+[Info   :   Console] 23-01:16:55.577 20_16 -LOG- {EmpyrionScripting} MainAssemblyLoad: Newtonsoft.Json ()
+[Info   :   Console] 23-01:16:55.579 20_16 -LOG- {EmpyrionScripting} GAC:False Mono:True
+[Info   :   Console] 23-01:16:55.581 20_16 -LOG- {EmpyrionScripting} StartAllScriptsForPlayfieldServer: InGame:1000ms SaveGame:10000ms 
+[Info   :   Console] 23-01:16:55.582 20_16 -LOG- {EmpyrionScripting} EmpyrionScripting Mod init finish
+[Info   :   Console] 23-01:16:55.583 20_16 -LOG- {EPDMod} EPD MOD initializing...
+[Info   :   Console] 23-01:16:55.584 20_16 -LOG- {EPDMod} EPD Mod IP: 127.0.0.1
+[Info   :   Console] 23-01:16:55.584 20_16 -LOG- {EPDMod} EPD Mod Port: 12350
+[Info   :   Console] 23-01:16:55.589 20_16 -LOG- {EPDMod} Now listening on port 12350
+[Info   :   Console] 23-01:16:55.590 20_16 -LOG- {EPDMod} EPD MOD started.
+[Warning:Hullwalker] Unity.InputSystem is not loaded and not on disk. EmpyrionScripting's LoadFrom would throw.
+[Info   :   Console] 23-01:16:57.583 20_16 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 2
+[Info   :   Console] 23-01:17:00.101 20_17 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 2
+[Info   :   Console] 23-01:17:00.102 20_17 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 3
+[Info   :   Console] 23-01:17:02.398 20_17 -LOG- Server detail response unsuccessful
+[Info   :   Console] 23-01:17:02.549 20_17 -WRN- Skipping NumVer rule value -1
+[Info   :   Console] 23-01:17:02.549 20_17 -LOG- Server detail response unsuccessful
+[Info   :   Console] 23-01:17:02.748 20_17 -WRN- Skipping NumVer rule value -1
+[Info   :   Console] 23-01:17:02.748 20_17 -LOG- Server detail response unsuccessful
+[Info   :   Console] 23-01:17:02.934 20_17 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 3
+[Info   :   Console] 23-01:17:02.934 20_17 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 4
+[Info   :   Console] 23-01:17:02.948 20_17 -WRN- Skipping NumVer rule value -1
+[Info   :   Console] 23-01:17:02.948 20_17 -LOG- Server detail response unsuccessful
+[Info   :   Console] 23-01:17:03.049 20_17 -WRN- Skipping NumVer rule value -1
+[Info   :   Console] 23-01:17:05.295 20_17 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 4
+[Info   :   Console] 23-01:17:05.296 20_17 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 5
+[Info   :   Console] 23-01:17:07.843 20_17 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 5
+[Info   :   Console] 23-01:17:07.844 20_17 -LOG- SWS.QueryItems: Requesting AllBlueprintsSubscr page 6
+[Info   :   Console] 23-01:17:08.580 20_17 -LOG- SWS.OnQueryCompleted for AllBlueprintsSubscr page 6
+[Info   :   Console] 23-01:17:12.918 20_17 -LOG- Mgr.Connect: IsConnected: False (via Connect)
+[Info   :   Console] 23-01:17:12.918 20_17 -LOG- Connecting to server Ascension Reborn /w Zero-G Expansion... ()
+[Info   :   Console] 23-01:17:13.134 20_17 -LOG- Task Type=colorInitialized ThreadId=10612 ManagedId=26
+[Info   :   Console] 23-01:17:13.149 20_17 -LOG- Steam: GetAuthSessionTicket for player 76561198077703144: 12 (len: 246)
+[Info   :   Console] 23-01:17:13.249 20_17 -LOG- Player allowed (JC: )
+[Info   :   Console] 23-01:17:13.303 20_17 -LOG- Starting Client game. Local player 76561198077703144/'Particlewave'
+[Info   :   Console] 23-01:17:13.404 20_17 -LOG- Save game version v1.20.1, Build 5232
+[Info   :   Console] 23-01:17:13.405 20_17 -LOG- Using SharedData URL: True
+[Info   :   Console] 23-01:17:13.407 20_17 -LOG- Savegame cache data is up-to-date, no SharedData handling needed
+[Info   :   Console] 23-01:17:32.641 20_17 -LOG- Task Type=messageCollection ThreadId=19988 ManagedId=32
+[Info   :   Console] 23-01:17:44.233 20_17 -LOG- Integrated 0 modded icons into atlas. Time=11590ms
+[Info   :   Console] 23-01:17:52.106 20_17 -LOG- Generating stars=77575 took 933
+[Info   :   Console] 23-01:17:52.347 20_17 -LOG- Connected to server. Game name: 'Ascension_AR_111726b'
+[Info   :   Console] 23-01:17:52.361 20_17 -LOG- Init: game=Ascension_AR_111726b, mode=colorInitialized, global seed=2104643, playfield=
+[Info   :   Console] 23-01:17:52.788 20_17 -LOG- Loading 2370 BP headers took 424ms
+[Info   :   Console] 23-01:17:52.790 20_17 -LOG- Caching of BAI Behavior trees: 0 ms  Memory: 0.000 MB
+[Info   :   Console] 23-01:17:52.815 20_17 -LOG- Loading playfield 'NEO Scotia'
+[Info   :   Console] 23-01:17:58.016 20_17 -LOG- [PlanetGen] Total planet generation NEO Scotia (TemperateStarter) size 5 took 5192ms !!! Stamp DB is included in loading time !!!
+[Info   :   Console] 23-01:17:59.502 20_17 -LOG- [PlanetGen] Total planet generation NEO Scotia Moon (Crystalline Moon) size 3 took 1164ms 
+[Info   :   Console] 23-01:18:00.043 20_18 -LOG- [PlanetGen] Total planet generation NEO Scotia Moon 1 (MoonStarter) size 2 took 416ms 
+[Info   :   Console] 23-01:18:00.897 20_18 -LOG- Task Type=firstMessage ThreadId=6376 ManagedId=36
+[Info   :   Console] 23-01:18:01.018 20_18 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:False
+[Info   :   Console] 23-01:18:01.019 20_18 -LOG- {EmpyrionScripting} InitGameDependedData [ForceInit:False]:
+AppFolder.Content:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content
+AppFolder.Mod:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content/Mods
+AppFolder.Root:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival
+AppFolder.SaveGame:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/Ascension_AR_111726b
+AppFolder.Dedicated:
+AppFolder.Cache:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Cache
+AppFolder.ActiveScenario: -> CurrentScenario:
+[Info   :   Console] 23-01:18:01.020 20_18 -LOG- {EmpyrionScripting} LocalisationData from 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Extras\Localization.csv'
+[Info   :   Console] 23-01:18:01.165 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario:
+[Info   :   Console] 23-01:18:01.166 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting ReadConfigEcf: ContentPath:F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content Scenario: -> 
+[Info   :   Console] 23-01:18:01.168 20_18 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping API:[5619]
+[Info   :   Console] 23-01:18:01.168 20_18 -LOG- {EmpyrionScripting} ReadBlockMappingFile: BlockIdMapping FileF:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/Ascension_AR_111726b\blocksmap.dat:[5619]
+[Info   :   Console] 23-01:18:01.169 20_18 -LOG- {EmpyrionScripting} ReadEcfFiles
+[Info   :   Console] 23-01:18:01.170 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: start
+[Info   :   Console] 23-01:18:01.188 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\Templates.ecf: #515
+[Info   :   Console] 23-01:18:01.188 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: start
+[Info   :   Console] 23-01:18:01.313 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\BlocksConfig.ecf: #2554
+[Info   :   Console] 23-01:18:01.314 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: start
+[Info   :   Console] 23-01:18:01.376 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\ItemsConfig.ecf: #701
+[Info   :   Console] 23-01:18:01.376 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: start
+[Info   :   Console] 23-01:18:01.377 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Content\Configuration\TokenConfig.ecf: #56
+[Info   :   Console] 23-01:18:01.378 20_18 -LOG- {EmpyrionScripting} MergeEcfFiles
+[Info   :   Console] 23-01:18:07.626 20_18 -LOG- {EmpyrionScripting} BuildIdAndNameAccess
+[Info   :   Console] 23-01:18:07.633 20_18 -LOG- {EmpyrionScripting} FlatEcfConfigData
+[Info   :   Console] 23-01:18:07.914 20_18 -LOG- {EmpyrionScripting} CalcBlockRessources
+[Info   :   Console] 23-01:18:07.951 20_18 -LOG- {EmpyrionScripting} GetHarvestBlockData
+[Info   :   Console] 23-01:18:07.962 20_18 -LOG- {EmpyrionScripting} EmpyrionScripting Configuration_Ecf: #3770 BlockById: #3211 BlockByName: #3255 ParentBlockNames: #1694 BlockIdMapping:[5619] F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/Ascension_AR_111726b\blocksmap.dat takes:00:00:06.7955989
+[Info   :   Console] 23-01:18:07.978 20_18 -LOG- {EmpyrionNetAPITools} ConfigurationManager save 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:18:07.978 20_18 -LOG- {EmpyrionNetAPITools} ConfigurationManager no change 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:18:07.978 20_18 -LOG- {EmpyrionNetAPITools} ConfigurationManager saved 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival/Saves/Games/New Game\Mods\EmpyrionScripting\Configuration.json'
+[Info   :   Console] 23-01:18:07.985 20_18 -LOG- {EmpyrionScripting} StartScripts for NEO Scotia pending
+[Info   :   Console] 23-01:18:07.988 20_18 -LOG- Playfield 'NEO Scotia' with type 'planet' class=5 and playfield seed 598803 loaded (15172 ms)
+[Info   :   Console] 23-01:18:08.920 20_18 -ERR- {EmpyrionScripting} CurrentDomain_AssemblyResolve: (F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory) Unity Root Domain:System.Memory for  -> System.IO.FileNotFoundException: Could not load file or assembly 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory' or one of its dependencies.
+File name: 'F:\SteamLibrary\steamapps\common\Empyrion - Galactic Survival\Content\Mods\EmpyrionScripting\System.Memory'
+  at (wrapper managed-to-native) System.Reflection.Assembly.LoadFile_internal(string,System.Threading.StackCrawlMark&)
+  at System.Reflection.Assembly.LoadFile (System.String path, System.Security.Policy.Evidence securityEvidence) [0x0002d] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at (wrapper dynamic-method) BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.DMD<BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix::LoadFile>(string)
+  at BepInEx.Preloader.RuntimeFixes.HarmonyInteropFix.OnAssemblyLoad (System.Reflection.Assembly& __result, System.String __0) [0x0001d] in <df4576ae44f448bdb4452f19439d284c>:0 
+  at (wrapper dynamic-method) System.Reflection.Assembly.DMD<System.Reflection.Assembly::LoadFrom>(string)
+  at (wrapper dynamic-method) EmpyrionScripting.CsCompiler.CsCompiler.DMD<EmpyrionScripting.CsCompiler.CsCompiler::CurrentDomain_AssemblyResolve>(EmpyrionScripting.CsCompiler.CsCompiler,object,System.ResolveEventArgs)
+[Info   :   Console] 23-01:18:09.246 20_18 -LOG- {EmpyrionScripting} Application_GameEntered True
+[Info   :   Console] 23-01:18:09.247 20_18 -LOG- {EmpyrionScripting} InitGameDependedData: forceInit:False
+[Info   :   Console] 23-01:18:09.247 20_18 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+[Info   :Hullwalker] Tracking the camera.
+[Info   :Hullwalker] No hull under avatar.
+[Info   :Hullwalker] HULLWALKER searching
+[Info   :   Console] 23-01:18:11.105 20_18 -WRN- Signal read: Noticeable Rx count: 199
+[Info   :   Console] 23-01:18:11.105 20_18 -WRN- Signal read: Noticeable Rx count: 139
+[Info   :Hullwalker] Boots locked to blocksCollider
+[Info   :Hullwalker] HULLWALKER boots  blocksCollider
+[Info   :   Console] 23-01:18:37.987 20_18 -LOG- {EmpyrionScripting} StartScripts for NEO Scotia
+[Info   :   Console] 23-01:18:54.818 20_18 -LOG- Weather: RainHeavy
+[Info   :   Console] 23-01:18:55.586 20_18 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:19:29.703 20_19 -LOG- Weather: Clouds
+[Info   :   Console] 23-01:19:55.589 20_19 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:20:20.377 20_20 -LOG- Weather: Clear
+[Info   :   Console] 23-01:20:55.590 20_20 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:21:55.591 20_21 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:22:55.592 20_22 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:23:55.592 20_23 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:24:55.593 20_24 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:25:55.594 20_25 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:26:55.594 20_26 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:27:55.595 20_27 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:28:55.595 20_28 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:29:55.596 20_29 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:30:55.596 20_30 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:31:55.597 20_31 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:32:35.782 20_32 -LOG- Weather: CloudsLight
+[Info   :   Console] 23-01:32:55.598 20_32 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:33:55.598 20_33 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:34:55.599 20_34 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:35:55.599 20_35 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:36:55.600 20_36 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:37:38.639 20_37 -LOG- Weather: Clear
+[Info   :   Console] 23-01:37:55.601 20_37 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:38:55.602 20_38 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:39:55.602 20_39 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:40:55.603 20_40 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:41:55.604 20_41 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:42:55.604 20_42 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :   Console] 23-01:43:55.604 20_43 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:44:55.605 20_44 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:45:55.605 20_45 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :   Console] 23-01:46:55.605 20_46 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:47:55.605 20_47 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:48:55.606 20_48 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:49:55.607 20_49 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:50:55.623 20_50 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :   Console] 23-01:51:35.804 20_51 -LOG- Weather: Clear
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :   Console] 23-01:51:55.624 20_51 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :   Console] 23-01:52:55.624 20_52 -LOG- {EmpyrionScripting} ScriptInfos[NEO Scotia]: RunCount:0 ExecQueue:0 WaitForExec:0 BackgroundWorkerToDoCount:0 Sync:0 GameUpdateTimeLimitReached:0 Total:0 LostItems:
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :Hullwalker] Ignored a seat exit snap.
+[Info   :   Console] 23-01:53:04.306 20_53 -LOG- Disconnect clicked by user
+[Info   :   Console] 23-01:53:05.114 20_53 -LOG- {EmpyrionScripting} Application_GameEntered False
+[Info   :   Console] 23-01:53:05.114 20_53 -LOG- {EmpyrionScripting} Application_GameEntered init finish
+[Info   :   Console] 23-01:53:05.210 20_53 -LOG- Cleanup playfield (loaded with 'NEO Scotia')
+[Info   :   Console] 23-01:53:05.216 20_53 -LOG- Unloading playfield 'NEO Scotia'
+[Info   :   Console] 23-01:53:05.216 20_53 -LOG- {EmpyrionScripting} PauseScripts for NEO Scotia scripts running
+[Info   :   Console] 23-01:53:05.782 20_53 -LOG- Unloading playfield done (566ms)
+[Info   :   Console] 23-01:53:05.836 20_53 -LOG- Cleanup done (626 ms)
+[Info   :   Console] 23-01:53:06.156 20_53 -LOG- Steam: CancelAuthTicket 12
+[Info   :Hullwalker] HULLWALKER: no local avatar yet
