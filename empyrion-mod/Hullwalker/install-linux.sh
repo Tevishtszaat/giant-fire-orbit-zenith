@@ -78,6 +78,54 @@ else
   say "BepInEx     already installed"
 fi
 
+version_gt() {
+  awk -v a="$1" -v b="$2" 'BEGIN {
+    n = split(a, A, "."); m = split(b, B, ".");
+    c = n; if (m > c) c = m;
+    for (i = 1; i <= c; i++) {
+      x = A[i] + 0; y = B[i] + 0;
+      if (x > y) exit 0;
+      if (x < y) exit 1;
+    }
+    exit 1
+  }'
+}
+
+update_self() {
+  local_ver=0
+  [ -f "$HERE/VERSION" ] && local_ver=$(tr -d '[:space:]' < "$HERE/VERSION")
+  base=""
+  [ -f "$HERE/installer/update.url" ] && base=$(tr -d '[:space:]' < "$HERE/installer/update.url")
+  base=${base%/}
+  case "$base" in
+    http://*|https://*) ;;
+    *) say "Update      keeping $local_ver (this copy has no update address)"; return ;;
+  esac
+  command -v curl >/dev/null 2>&1 || { say "Update      curl missing, keeping $local_ver"; return; }
+  meta=$(curl -fsSL --max-time 20 "$base/hullwalker/version.json" 2>/dev/null || true)
+  remote=$(printf '%s' "$meta" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+  if [ -z "$remote" ]; then
+    say "Update      site unreachable, keeping $local_ver"
+    return
+  fi
+  if ! version_gt "$remote" "$local_ver"; then
+    say "Update      already $local_ver"
+    return
+  fi
+  say "Update      $local_ver -> $remote"
+  tmp=$(mktemp)
+  if curl -fsSL --max-time 60 -o "$tmp" "$base/hullwalker/HullwalkerPlugin.cs"; then
+    mv "$tmp" "$CLIENT/HullwalkerPlugin.cs"
+    printf '%s\n' "$remote" > "$HERE/VERSION"
+    say "Update      plugin imported"
+  else
+    rm -f "$tmp"
+    say "Update      download failed, keeping $local_ver"
+  fi
+}
+
+update_self
+
 if ! command -v dotnet >/dev/null 2>&1 || [ -z "$(dotnet --list-sdks 2>/dev/null || true)" ]; then
   command -v curl >/dev/null 2>&1 || die "curl is required to download the .NET SDK."
   say "Downloading the .NET SDK into ~/.hullwalker (used only to compile)…"

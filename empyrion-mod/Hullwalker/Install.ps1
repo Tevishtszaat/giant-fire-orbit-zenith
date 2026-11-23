@@ -161,12 +161,59 @@ function Hide-Manager($Game) {
     }
 }
 
+function Version-Newer([string]$Remote, [string]$Local) {
+    $r = $Remote.Trim().Split('.')
+    $l = $Local.Trim().Split('.')
+    $n = [Math]::Max($r.Length, $l.Length)
+    for ($i = 0; $i -lt $n; $i++) {
+        $rv = 0
+        $lv = 0
+        if ($i -lt $r.Length) { [void][int]::TryParse($r[$i], [ref]$rv) }
+        if ($i -lt $l.Length) { [void][int]::TryParse($l[$i], [ref]$lv) }
+        if ($rv -gt $lv) { return $true }
+        if ($rv -lt $lv) { return $false }
+    }
+    return $false
+}
+
+function Update-Self {
+    $verFile = Join-Path $Here 'VERSION'
+    $local = '0'
+    if (Test-Path $verFile) { $local = (Get-Content -Raw $verFile).Trim() }
+    $urlFile = Join-Path $Here 'installer\update.url'
+    if (-not (Test-Path $urlFile)) {
+        Say "Update      keeping $local (this copy has no update address)"
+        return
+    }
+    $base = (Get-Content -Raw $urlFile).Trim().TrimEnd('/')
+    if ($base -notmatch '^https?://') {
+        Say "Update      keeping $local (this copy has no update address)"
+        return
+    }
+    try {
+        $meta = Invoke-RestMethod -Uri "$base/hullwalker/version.json" -UseBasicParsing
+        $remote = [string]$meta.version
+        if (-not (Version-Newer $remote $local)) {
+            Say "Update      already $local"
+            return
+        }
+        Say "Update      $local -> $remote"
+        $dest = Join-Path $Here 'client\HullwalkerPlugin.cs'
+        Invoke-WebRequest -Uri "$base/hullwalker/HullwalkerPlugin.cs" -OutFile $dest -UseBasicParsing
+        [IO.File]::WriteAllText($verFile, $remote.Trim() + "`n")
+        Say 'Update      plugin imported'
+    } catch {
+        Say "Update      site unreachable, keeping $local"
+    }
+}
+
 try {
     if (Get-Process -Name 'Empyrion' -ErrorAction SilentlyContinue) {
         throw 'Empyrion is running. Quit it, then run this installer again.'
     }
     $game = Find-Empyrion
     Say "Game        $game"
+    Update-Self
     Install-BepInEx $game
     Hide-Manager $game
     Build-Plugin $game

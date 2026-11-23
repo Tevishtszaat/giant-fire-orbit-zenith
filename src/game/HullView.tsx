@@ -682,7 +682,7 @@ export function HullView() {
               <RotateCcw className="mr-1 inline size-4" />R
             </button>
             <a
-              href="/hullwalker.zip"
+              href="/download"
               className="border border-line bg-panel px-3 py-2 font-display text-sm tracking-wide text-teal"
             >
               <Download className="mr-1 inline size-4" />
