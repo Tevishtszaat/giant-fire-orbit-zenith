@@ -44,7 +44,6 @@ export class DeckSim {
   private lookDy = 0;
   private strafeSample = 0;
   private shipYawAngle = 0;
-  private orbit = 0.4;
   private roll = 0;
 
   constructor() {
@@ -96,9 +95,9 @@ export class DeckSim {
     this.pitch = 0.12;
     this.local = v(0, DECK.y, -2);
     this.drift = v(0, 0, 0);
-    this.orbit = 0.4;
     this.shipYawAngle = 0;
     this.roll = 0;
+    this.ship = { p: v(0, 28, 0), q: qYXZ(0, 0, 0) };
     this.asteroid = v(0, -6, 0);
     this.integrateShip(0);
     this.feet = shipToWorld(this.ship, this.local);
@@ -166,10 +165,12 @@ export class DeckSim {
     this.recenter();
   }
 
+  /**
+   * The CV flies itself on an automatic path: a pilot you never control. Gentle,
+   * slowly changing turns and speed, so the walker only walks, as in Empyrion
+   * where someone else flies the ship. No input reaches the ship.
+   */
   private integrateShip(dt: number) {
-    let steer = 0;
-    if (this.held("KeyQ")) steer += 1;
-    if (this.held("KeyE")) steer -= 1;
     if (this.qaFreeze) {
       this.shipSpeed = 0;
       this.roll = 0;
@@ -177,20 +178,17 @@ export class DeckSim {
       this.ship = { p: this.ship.p, q: qYXZ(0, 0, 0) };
       return;
     }
-    const boost = this.held("ShiftLeft") || this.held("ShiftRight");
-    this.shipSpeed = boost ? SHIP_CRUISE * 2.1 : SHIP_CRUISE;
-    const radius = 140;
-    this.orbit += (this.shipSpeed / radius + steer * 0.28) * dt;
-    const a = this.orbit;
-    // Tangent (cos a, 0, -sin a) matches yaw where forward is (−sin yaw, 0, −cos yaw).
-    this.shipYawAngle = Math.atan2(-Math.cos(a), Math.sin(a));
-    this.roll = Math.sin(this.time * 0.33) * 0.1;
-    const pitch = Math.sin(this.time * 0.2) * 0.04;
+    const t = this.time;
+    this.shipSpeed = Math.max(8, SHIP_CRUISE + Math.sin(t * 0.07) * 8 + Math.sin(t * 0.19 + 1.3) * 3);
+    const turn = Math.sin(t * 0.09) * 0.11 + Math.sin(t * 0.23 + 0.7) * 0.04;
+    this.shipYawAngle += turn * dt;
+    const nose = v(-Math.sin(this.shipYawAngle), 0, -Math.cos(this.shipYawAngle));
+    const flat = vadd(v(this.ship.p.x, 0, this.ship.p.z), vscale(nose, this.shipSpeed * dt));
+    // Bank into the turn a little, plus a slow swell.
+    this.roll = -turn * 0.9 + Math.sin(t * 0.33) * 0.04;
+    const pitch = Math.sin(t * 0.2) * 0.04;
     const q = qYXZ(this.shipYawAngle, pitch, this.roll);
-    this.ship = {
-      p: v(Math.sin(a) * radius, 28 + Math.sin(this.time * 0.25) * 6, Math.cos(a) * radius),
-      q,
-    };
+    this.ship = { p: v(flat.x, 28 + Math.sin(t * 0.25) * 6, flat.z), q };
   }
 
   private release(jump: boolean) {

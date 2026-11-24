@@ -230,7 +230,8 @@ function runSoftwareView(
   };
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.repeat) return;
-    if (e.code === "KeyF") {
+    if (e.code === "KeyF" || e.code === "F9") {
+      e.preventDefault();
       sim.toggleMode();
       return;
     }
@@ -457,7 +458,8 @@ export function HullView() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
-      if (e.code === "KeyF") {
+      if (e.code === "KeyF" || e.code === "F9") {
+        e.preventDefault();
         sim.toggleMode();
         return;
       }
@@ -632,7 +634,7 @@ export function HullView() {
           <div>
             <p className="font-display text-2xl leading-none tracking-widest text-amber sm:text-3xl">HULLWALKER</p>
             <p className="mt-1 max-w-xs font-mono text-xs text-muted">
-              Boots stay on the hull while the CV moves. F drops the lock.
+              Walk the deck while someone else flies the CV. F toggles the lock here; in game it is F9. Sit down for warps.
             </p>
             {software && (
               <p className="mt-1 max-w-xs font-mono text-xs text-amber">
@@ -646,7 +648,7 @@ export function HullView() {
             >
               {hud.mode === "vanilla" ? "VANILLA · LEFT BEHIND" : hud.planted ? "PLANTED ON DECK" : "DRIFTING"}
             </span>
-            <span className="font-mono text-xs text-muted">CV {hud.shipSpeed.toFixed(0)} m/s</span>
+            <span className="font-mono text-xs text-muted">CV {hud.shipSpeed.toFixed(0)} m/s · autopilot</span>
           </div>
         </header>
 
@@ -690,7 +692,7 @@ export function HullView() {
             </a>
           </div>
           <p className="max-w-sm text-right font-mono text-xs leading-relaxed text-muted">
-            WASD walk · mouse look · Q/E yaw the hull · Shift boosts the ship · Space hops off
+            WASD walk · Alt run · mouse look · Space jump · the pilot flies the ship
           </p>
         </footer>
       </div>
