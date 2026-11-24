@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { K as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { G as require_jsx_runtime, K as require_react } from "../_libs/@tanstack/react-router+[...].mjs";
 import { i as Download, n as RotateCcw, r as Eye } from "../_libs/lucide-react.mjs";
 import { C as SpriteMaterial, S as Sprite, _ as PointsMaterial, a as BufferGeometry, b as Scene, c as CylinderGeometry, d as Group, f as IcosahedronGeometry, g as Points, h as PerspectiveCamera, i as BufferAttribute, l as DirectionalLight, m as MeshStandardMaterial, n as AmbientLight, o as CanvasTexture, p as Mesh, r as BoxGeometry, s as CapsuleGeometry, t as WebGLRenderer, u as FogExp2, v as RepeatWrapping, x as SphereGeometry, y as SRGBColorSpace } from "../_libs/three.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-isZHvcJJ.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-K2txaQT7.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function v(x, y, z) {
@@ -167,7 +167,6 @@ var DeckSim = class {
 	lookDy = 0;
 	strafeSample = 0;
 	shipYawAngle = 0;
-	orbit = .4;
 	roll = 0;
 	constructor() {
 		this.feet = shipToWorld(this.ship, this.local);
@@ -214,9 +213,12 @@ var DeckSim = class {
 		this.pitch = .12;
 		this.local = v(0, DECK.y, -2);
 		this.drift = v(0, 0, 0);
-		this.orbit = .4;
 		this.shipYawAngle = 0;
 		this.roll = 0;
+		this.ship = {
+			p: v(0, 28, 0),
+			q: qYXZ(0, 0, 0)
+		};
 		this.asteroid = v(0, -6, 0);
 		this.integrateShip(0);
 		this.feet = shipToWorld(this.ship, this.local);
@@ -272,10 +274,12 @@ var DeckSim = class {
 		}
 		this.recenter();
 	}
+	/**
+	* The CV flies itself on an automatic path: a pilot you never control. Gentle,
+	* slowly changing turns and speed, so the walker only walks, as in Empyrion
+	* where someone else flies the ship. No input reaches the ship.
+	*/
 	integrateShip(dt) {
-		let steer = 0;
-		if (this.held("KeyQ")) steer += 1;
-		if (this.held("KeyE")) steer -= 1;
 		if (this.qaFreeze) {
 			this.shipSpeed = 0;
 			this.roll = 0;
@@ -286,17 +290,17 @@ var DeckSim = class {
 			};
 			return;
 		}
-		const boost = this.held("ShiftLeft") || this.held("ShiftRight");
-		this.shipSpeed = boost ? SHIP_CRUISE * 2.1 : SHIP_CRUISE;
-		const radius = 140;
-		this.orbit += (this.shipSpeed / radius + steer * .28) * dt;
-		const a = this.orbit;
-		this.shipYawAngle = Math.atan2(-Math.cos(a), Math.sin(a));
-		this.roll = Math.sin(this.time * .33) * .1;
-		const pitch = Math.sin(this.time * .2) * .04;
+		const t = this.time;
+		this.shipSpeed = Math.max(8, SHIP_CRUISE + Math.sin(t * .07) * 8 + Math.sin(t * .19 + 1.3) * 3);
+		const turn = Math.sin(t * .09) * .11 + Math.sin(t * .23 + .7) * .04;
+		this.shipYawAngle += turn * dt;
+		const nose = v(-Math.sin(this.shipYawAngle), 0, -Math.cos(this.shipYawAngle));
+		const flat = vadd(v(this.ship.p.x, 0, this.ship.p.z), vscale(nose, this.shipSpeed * dt));
+		this.roll = -turn * .9 + Math.sin(t * .33) * .04;
+		const pitch = Math.sin(t * .2) * .04;
 		const q = qYXZ(this.shipYawAngle, pitch, this.roll);
 		this.ship = {
-			p: v(Math.sin(a) * radius, 28 + Math.sin(this.time * .25) * 6, Math.cos(a) * radius),
+			p: v(flat.x, 28 + Math.sin(t * .25) * 6, flat.z),
 			q
 		};
 	}
@@ -513,6 +517,180 @@ function buildRock() {
 		metalness: .05
 	}));
 }
+function openRenderer() {
+	for (const attrs of [{
+		alpha: false,
+		antialias: true,
+		depth: true,
+		failIfMajorPerformanceCaveat: false,
+		powerPreference: "default"
+	}, {
+		alpha: false,
+		antialias: false,
+		depth: true,
+		failIfMajorPerformanceCaveat: false,
+		powerPreference: "low-power"
+	}]) {
+		const canvas = document.createElement("canvas");
+		const gl = canvas.getContext("webgl2", attrs) || canvas.getContext("webgl", attrs);
+		if (!gl) continue;
+		try {
+			return new WebGLRenderer({
+				canvas,
+				context: gl,
+				antialias: !!attrs.antialias,
+				alpha: false
+			});
+		} catch {
+			gl.getExtension("WEBGL_lose_context")?.loseContext();
+		}
+	}
+	return null;
+}
+function runSoftwareView(host, sim, stick, setHud) {
+	const canvas = document.createElement("canvas");
+	canvas.style.cssText = "width:100%;height:100%;display:block;";
+	host.appendChild(canvas);
+	const ctx = canvas.getContext("2d");
+	const keys = /* @__PURE__ */ new Set();
+	const applyKeys = () => {
+		if (stick.current.active) {
+			if (stick.current.y > .35) keys.add("KeyW");
+			else keys.delete("KeyW");
+			if (stick.current.y < -.35) keys.add("KeyS");
+			else keys.delete("KeyS");
+			if (stick.current.x < -.35) keys.add("KeyA");
+			else keys.delete("KeyA");
+			if (stick.current.x > .35) keys.add("KeyD");
+			else keys.delete("KeyD");
+		}
+		sim.setKeys([...keys]);
+	};
+	const onKeyDown = (e) => {
+		if (e.repeat) return;
+		if (e.code === "KeyF" || e.code === "F9") {
+			e.preventDefault();
+			sim.toggleMode();
+			return;
+		}
+		if (e.code === "KeyC") {
+			sim.cam = sim.cam === "chase" ? "deck" : "chase";
+			return;
+		}
+		if (e.code === "KeyR") {
+			sim.reset();
+			return;
+		}
+		keys.add(e.code);
+		if (e.code === "Space") e.preventDefault();
+		applyKeys();
+	};
+	const onKeyUp = (e) => {
+		keys.delete(e.code);
+		applyKeys();
+	};
+	const onBlur = () => {
+		keys.clear();
+		sim.setKeys([]);
+	};
+	window.addEventListener("keydown", onKeyDown);
+	window.addEventListener("keyup", onKeyUp);
+	window.addEventListener("blur", onBlur);
+	const resize = () => {
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		canvas.width = Math.max(1, Math.floor(host.clientWidth * dpr));
+		canvas.height = Math.max(1, Math.floor(host.clientHeight * dpr));
+	};
+	resize();
+	window.addEventListener("resize", resize);
+	window.__controlsTest = {
+		getYaw: () => sim.getYaw(),
+		getSpeed: () => sim.getSpeed(),
+		getLocalX: () => sim.getLocalX(),
+		getPlanted: () => sim.planted,
+		setKeys: (codes) => {
+			keys.clear();
+			for (const c of codes) keys.add(c);
+			sim.setKeys(codes);
+		},
+		freezeShip: (on) => {
+			sim.qaFreeze = on;
+		}
+	};
+	let raf = 0;
+	let last = performance.now();
+	let hudAcc = 0;
+	const loop = (now) => {
+		const dt = Math.min(.05, (now - last) / 1e3);
+		last = now;
+		applyKeys();
+		sim.step(dt);
+		if (ctx) drawFlat(ctx, canvas.width, canvas.height, sim);
+		hudAcc += dt;
+		if (hudAcc > .15) {
+			hudAcc = 0;
+			setHud({
+				mode: sim.mode,
+				cam: sim.cam,
+				planted: sim.planted,
+				shipSpeed: sim.shipSpeed,
+				walkSpeed: sim.walkSpeed
+			});
+		}
+		raf = requestAnimationFrame(loop);
+	};
+	raf = requestAnimationFrame(loop);
+	return () => {
+		cancelAnimationFrame(raf);
+		window.removeEventListener("keydown", onKeyDown);
+		window.removeEventListener("keyup", onKeyUp);
+		window.removeEventListener("blur", onBlur);
+		window.removeEventListener("resize", resize);
+		delete window.__controlsTest;
+		if (canvas.parentNode === host) host.removeChild(canvas);
+	};
+}
+function drawFlat(ctx, w, h, sim) {
+	ctx.setTransform(1, 0, 0, 1, 0, 0);
+	ctx.fillStyle = "#07080c";
+	ctx.fillRect(0, 0, w, h);
+	const scale = Math.min(w, h) / 78;
+	const origin = sim.ship.p;
+	const to = (p) => ({
+		x: w / 2 + (p.x - origin.x) * scale,
+		y: h / 2 + (p.z - origin.z) * scale
+	});
+	const deck = [
+		v(-DECK.halfX, DECK.y, DECK.halfZ),
+		v(DECK.halfX, DECK.y, DECK.halfZ),
+		v(DECK.halfX, DECK.y, -DECK.halfZ),
+		v(-DECK.halfX, DECK.y, -DECK.halfZ)
+	].map((p) => to(shipToWorld(sim.ship, p)));
+	ctx.beginPath();
+	ctx.moveTo(deck[0].x, deck[0].y);
+	for (let i = 1; i < deck.length; i++) ctx.lineTo(deck[i].x, deck[i].y);
+	ctx.closePath();
+	ctx.fillStyle = "#3a4452";
+	ctx.fill();
+	ctx.strokeStyle = "#e3a008";
+	ctx.lineWidth = Math.max(2, scale * .15);
+	ctx.stroke();
+	const nose = to(shipToWorld(sim.ship, v(0, DECK.y, -DECK.halfZ)));
+	const mid = to(shipToWorld(sim.ship, v(0, DECK.y, 0)));
+	ctx.beginPath();
+	ctx.moveTo(mid.x, mid.y);
+	ctx.lineTo(nose.x, nose.y);
+	ctx.strokeStyle = "#3ddecb";
+	ctx.stroke();
+	const feet = to(sim.feet);
+	ctx.beginPath();
+	ctx.arc(feet.x, feet.y, Math.max(6, scale * .7), 0, Math.PI * 2);
+	ctx.fillStyle = sim.planted && sim.mode === "hull" ? "#3ddecb" : "#e23b3b";
+	ctx.fill();
+	const rock = to(sim.asteroid);
+	ctx.fillStyle = "#6b6258";
+	ctx.fillRect(rock.x - 10, rock.y - 10, 20, 20);
+}
 function HullView() {
 	const mount = (0, import_react.useRef)(null);
 	const simRef = (0, import_react.useRef)(null);
@@ -521,6 +699,7 @@ function HullView() {
 		y: 0,
 		active: false
 	});
+	const [software, setSoftware] = (0, import_react.useState)(false);
 	const [hud, setHud] = (0, import_react.useState)({
 		mode: "hull",
 		cam: "chase",
@@ -534,11 +713,17 @@ function HullView() {
 		const sim = new DeckSim();
 		sim.reset();
 		simRef.current = sim;
-		const renderer = new WebGLRenderer({
-			antialias: true,
-			alpha: false
-		});
-		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+		const renderer = openRenderer();
+		if (!renderer) {
+			setSoftware(true);
+			const stop = runSoftwareView(host, sim, stick, setHud);
+			return () => {
+				stop();
+				simRef.current = null;
+			};
+		}
+		setSoftware(false);
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 		renderer.setSize(host.clientWidth, host.clientHeight);
 		renderer.setClearColor(460812, 1);
 		host.appendChild(renderer.domElement);
@@ -609,7 +794,8 @@ function HullView() {
 		};
 		const onKeyDown = (e) => {
 			if (e.repeat) return;
-			if (e.code === "KeyF") {
+			if (e.code === "KeyF" || e.code === "F9") {
+				e.preventDefault();
 				sim.toggleMode();
 				return;
 			}
@@ -774,13 +960,20 @@ function HullView() {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 						className: "flex items-start justify-between gap-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "font-display text-2xl leading-none tracking-widest text-amber sm:text-3xl",
-							children: "HULLWALKER"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-1 max-w-xs font-mono text-xs text-muted",
-							children: "Boots stay on the hull while the CV moves. F drops the lock."
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "font-display text-2xl leading-none tracking-widest text-amber sm:text-3xl",
+								children: "HULLWALKER"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 max-w-xs font-mono text-xs text-muted",
+								children: "Walk the deck while someone else flies the CV. F toggles the lock here; in game it is F9. Sit down for warps."
+							}),
+							software && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 max-w-xs font-mono text-xs text-amber",
+								children: "2D view. This browser could not create a WebGL context."
+							})
+						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "pointer-events-auto flex flex-col items-end gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: `font-mono text-xs tracking-widest ${hud.planted && hud.mode === "hull" ? "text-teal" : "text-danger"}`,
@@ -790,7 +983,7 @@ function HullView() {
 								children: [
 									"CV ",
 									hud.shipSpeed.toFixed(0),
-									" m/s"
+									" m/s · autopilot"
 								]
 							})]
 						})]
@@ -828,14 +1021,14 @@ function HullView() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "mr-1 inline size-4" }), "R"]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-									href: "/hullwalker.zip",
+									href: "/download",
 									className: "border border-line bg-panel px-3 py-2 font-display text-sm tracking-wide text-teal",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "mr-1 inline size-4" }), "Mod"]
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "mr-1 inline size-4" }), "Installer"]
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "max-w-sm text-right font-mono text-xs leading-relaxed text-muted",
-							children: "WASD walk · mouse look · Q/E yaw the hull · Shift boosts the ship · Space hops off"
+							children: "WASD walk · Alt run · mouse look · Space jump · the pilot flies the ship"
 						})]
 					})
 				]
