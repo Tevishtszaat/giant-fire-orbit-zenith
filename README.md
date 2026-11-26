@@ -1,0 +1,1 @@
+Magnetic Lock Boots:  Allows user to traverse the hull of any moving ship.  Walk up walls or on Ceilings.  Debugged for transitions and activated / deactivated with F9 key.  This is intended to be used with the game Empyrion Galactic Survival and requires EAC to be off.  It is Linux Compatible as well as a Windows Installer.  Client is automatically detected for installation.
