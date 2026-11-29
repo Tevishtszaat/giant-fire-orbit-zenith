@@ -1,0 +1,27 @@
+Hullwalker 1.3.10 - changes from 1.3.9 (by Zero-G Forge, Nov 28 2026)
+All changes are in client/HullwalkerPlugin.cs. Full diff: hullwalker-1.3.10.diff
+
+WHY: With thelock on, Hullwalker re-attached to a non-ship collider ("Physics") during the
+playfield swap, kept running during the load, and its HUD always showed.
+
+1. Version bumped to 1.3.10 (BepInPlugin attribute and load message).
+2. Awake: no longer forces the lock back on at every launch. If the lock is
+   saved off it logs "Lock is saved off. F9 turns it on."
+3. OnCamera render hook: Tick()/TickLate() wrapped in try/catch. On an error
+   it detaches and logs "Tick failed: ..." instead of breaking the frame.
+4. Pause after warps: new suspendUntil / SuspendSeconds (5s), Suspend() and
+   Suspended() helpers. Detach("teleport") and a camera change in
+   ResolvePlayer() start the pause. TickLate() returns early while paused.
+5. Teleport branch now returns right after Detach("teleport"), so it can't
+   re-plant on whatever it hits in the same frame.
+6. HullRoot(): returns only a Rigidbody root (real vessels). Doors, base
+   blocks and plain physics colliders no longer count as a hull.
+7. Performance: Suit() only runs while attached, and rescans at most every
+   0.5s (suitNext) instead of every frame.
+8. HUD: new HullwalkActive() and SetHud(bool). The bar only shows while
+   planted on a vessel (ShowLabel && Enabled && attached && ship != null &&
+   Camera.main != null && not paused), in cyan. Hidden while searching,
+   off, loading, or with no avatar. Unused TickGui uses the same check.
+
+Build: client/build.sh (0 errors). Output DLL sha256:
+8bf7343a9ca57ce5ea6619c60eccf52bb9fa28db03163fe0518427948d50d387

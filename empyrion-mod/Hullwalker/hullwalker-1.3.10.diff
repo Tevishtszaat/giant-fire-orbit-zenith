@@ -1,0 +1,194 @@
+--- HullwalkerPlugin.cs.orig	2026-11-28 01:40:19.748807165 -0600
++++ HullwalkerPlugin.cs	2026-11-28 01:40:27.850464164 -0600
+@@ -14,7 +14,7 @@
+     /// Deck lock for Empyrion. LateUpdate, after the vessel and the player motor
+     /// have both stepped, rewrites the local avatar so the feet stay in ship space.
+     /// </summary>
+-    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.9")]
++    [BepInPlugin(PluginGuid, "Hullwalker", "1.3.10")]
+     [DefaultExecutionOrder(32000)]
+     public class HullwalkerPlugin : BaseUnityPlugin
+     {
+@@ -49,6 +49,9 @@
+         static string loggedStatus;
+         static bool loggedMiss;
+         static Text hudText;
++        // After a warp, a playfield change or a new camera, stay hands-off for a moment.
++        static float suspendUntil;
++        const float SuspendSeconds = 5f;
+         static readonly RaycastHit[] hits = new RaycastHit[16];
+ 
+         // Doorstop only searches the game and BepInEx directories. Empyrion's main-menu
+@@ -600,17 +603,14 @@
+             StickDistance = Config.Bind("General", "StickDistance", 2.0f, "How far under the pivot still counts as standing on the hull.");
+             MissFrames = Config.Bind("General", "MissFrames", 8, "Ray misses before detach.");
+             if (!Enabled.Value)
+-            {
+-                Enabled.Value = true;
+-                Logger.LogInfo("Lock was saved off by F8. Turning it back on.");
+-            }
++                Logger.LogInfo("Lock is saved off. " + ToggleKey.Value + " turns it on.");
+             AppDomain.CurrentDomain.AssemblyLoad += OnAssemblyLoad;
+             PreloadModDlls();
+             try { TryPatchRoslyn(); }
+             catch (Exception ex) { Logger.LogWarning("Roslyn patch failed: " + ex.Message); }
+             try { TryPatchScriptResolve(); }
+             catch (Exception ex) { Logger.LogWarning("Resolve patch failed: " + ex.Message); }
+-            Logger.LogInfo("Hullwalker 1.3.9 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
++            Logger.LogInfo("Hullwalker 1.3.10 loaded. Stand on a vessel. " + ToggleKey.Value + " toggles.");
+             HookCamera();
+         }
+ 
+@@ -638,8 +638,16 @@
+                 HookAnnounced = true;
+                 LogEarly().LogInfo("Camera hook live.");
+             }
+-            Tick();
+-            TickLate();
++            try
++            {
++                Tick();
++                TickLate();
++            }
++            catch (Exception ex)
++            {
++                Detach("error");
++                LogEarly().LogWarning("Tick failed: " + ex.Message);
++            }
+         }
+ 
+         public class Runner : MonoBehaviour
+@@ -696,6 +704,13 @@
+                 return;
+             }
+ 
++            if (Suspended())
++            {
++                SetStatus("HULLWALKER paused after warp");
++                Paint();
++                return;
++            }
++
+             if (attached && ship != null)
+             {
+                 Camera cam = Camera.main;
+@@ -705,6 +720,8 @@
+                 if (own.sqrMagnitude > 64f)
+                 {
+                     Detach("teleport");
++                    Paint();
++                    return;
+                 }
+                 else if (body != null)
+                 {
+@@ -740,7 +757,7 @@
+                 prevShipPos = ship.position;
+                 SetStatus("HULLWALKER planted  " + ship.name);
+             }
+-            Transform suitEnd = Suit();
++            Transform suitEnd = attached ? Suit() : null;
+             if (suitEnd != null)
+             {
+                 lastSuitPos = suitEnd.position;
+@@ -767,18 +784,21 @@
+                 player = cam.transform;
+                 loggedMiss = false;
+                 Detach("camera");
++                Suspend();
+                 LogEarly().LogInfo("Tracking the camera.");
+             }
+             return true;
+         }
+ 
+-        static int suitFrame = -1;
++        static float suitNext;
+         static Transform suitCache;
+ 
++        // FindSuit scans every SkinnedMeshRenderer in the scene. Twice a second is plenty.
+         static Transform Suit()
+         {
+-            if (suitFrame == Time.frameCount) return suitCache;
+-            suitFrame = Time.frameCount;
++            float now = Time.realtimeSinceStartup;
++            if (now < suitNext) return suitCache;
++            suitNext = now + 0.5f;
+             Camera cam = Camera.main;
+             suitCache = cam != null ? FindSuit(cam) : null;
+             return suitCache;
+@@ -956,7 +976,9 @@
+                 if (body != null) rigid = t;
+                 t = t.parent;
+             }
+-            return rigid != null ? rigid : col.transform;
++            // Static colliders (doors, base blocks, playfield physics) never move,
++            // so there is nothing to carry. Only a Rigidbody vessel is a hull.
++            return rigid;
+         }
+ 
+         static bool IsMeshHull(Collider col)
+@@ -1004,19 +1026,54 @@
+             haveLast = false;
+             misses = 0;
+             status = "HULLWALKER " + why;
++            if (why == "teleport") Suspend();
++        }
++
++        static void Suspend()
++        {
++            suspendUntil = Time.realtimeSinceStartup + SuspendSeconds;
++            suitCache = null;
++            suitNext = 0f;
++        }
++
++        static bool Suspended()
++        {
++            return Time.realtimeSinceStartup < suspendUntil;
++        }
++
++        static bool HullwalkActive()
++        {
++            return ShowLabel != null && ShowLabel.Value
++                && Enabled != null && Enabled.Value
++                && attached && ship != null
++                && Camera.main != null
++                && !Suspended();
++        }
++
++        static void SetHud(bool on)
++        {
++            if (hudText == null || hudText.transform.parent == null) return;
++            GameObject bar = hudText.transform.parent.gameObject;
++            if (bar.activeSelf != on) bar.SetActive(on);
+         }
+ 
++        // The bar only shows while you are actually planted on a vessel.
+         static void Paint()
+         {
+-            if (ShowLabel == null || !ShowLabel.Value) return;
++            if (!HullwalkActive())
++            {
++                SetHud(false);
++                return;
++            }
+             if (hudText == null)
+             {
+                 try { BuildHud(); }
+                 catch (Exception ex) { LogEarly().LogWarning("HUD: " + ex.Message); return; }
+             }
+             if (hudText == null) return;
++            SetHud(true);
+             hudText.text = status;
+-            hudText.color = attached ? new Color(0.45f, 1f, 0.95f) : new Color(1f, 0.78f, 0.25f);
++            hudText.color = new Color(0.45f, 1f, 0.95f);
+         }
+ 
+         static void BuildHud()
+@@ -1074,7 +1131,7 @@
+ 
+         static void TickGui()
+         {
+-            if (ShowLabel == null || !ShowLabel.Value || string.IsNullOrEmpty(status)) return;
++            if (!HullwalkActive() || string.IsNullOrEmpty(status)) return;
+             if (GUI.skin == null) return;
+             var style = new GUIStyle(GUI.skin.box);
+             style.fontSize = 18;
